@@ -23,9 +23,11 @@ export type Database = {
           guest_type: Database["public"]["Enums"]["guest_type"]
           id: string
           invitation_code: string | null
+          invited_to_ceremony: boolean
+          invited_to_reception: boolean
           is_primary_contact: boolean
           last_name: string
-          plus_one_allowed: boolean
+          notes: string | null
           updated_at: string
         }
         Insert: {
@@ -36,9 +38,11 @@ export type Database = {
           guest_type?: Database["public"]["Enums"]["guest_type"]
           id?: string
           invitation_code?: string | null
+          invited_to_ceremony?: boolean
+          invited_to_reception?: boolean
           is_primary_contact?: boolean
           last_name: string
-          plus_one_allowed?: boolean
+          notes?: string | null
           updated_at?: string
         }
         Update: {
@@ -49,9 +53,11 @@ export type Database = {
           guest_type?: Database["public"]["Enums"]["guest_type"]
           id?: string
           invitation_code?: string | null
+          invited_to_ceremony?: boolean
+          invited_to_reception?: boolean
           is_primary_contact?: boolean
           last_name?: string
-          plus_one_allowed?: boolean
+          notes?: string | null
           updated_at?: string
         }
         Relationships: []
@@ -117,6 +123,7 @@ export type Database = {
           invitation_code: string | null
           last_name: string
           meal_preference: string | null
+          notes: string | null
           submitted_at: string
         }
         Insert: {
@@ -131,6 +138,7 @@ export type Database = {
           invitation_code?: string | null
           last_name: string
           meal_preference?: string | null
+          notes?: string | null
           submitted_at?: string
         }
         Update: {
@@ -145,6 +153,7 @@ export type Database = {
           invitation_code?: string | null
           last_name?: string
           meal_preference?: string | null
+          notes?: string | null
           submitted_at?: string
         }
         Relationships: [
