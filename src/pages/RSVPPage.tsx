@@ -45,7 +45,7 @@ const RSVPPage = () => {
               A confirmation email will be sent shortly.
             </p>
             <div className="w-12 h-px bg-primary mx-auto my-8" />
-            <p className="font-display text-lg italic text-primary">Keerthi & Bravean</p>
+            <p className="font-display text-lg italic text-primary">Bravean & Keerthi</p>
           </AnimatedSection>
         </section>
         <Footer />

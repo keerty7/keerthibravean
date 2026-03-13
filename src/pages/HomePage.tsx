@@ -19,7 +19,7 @@ const HomePage = () => {
       {/* Hero */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
-          <img src={heroImage} alt="Keerthi and Bravean" className="w-full h-full object-cover object-top" />
+          <img src={heroImage} alt="Bravean and Keerthi" className="w-full h-full object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/50" />
         </div>
         <motion.div

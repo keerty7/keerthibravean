@@ -67,7 +67,7 @@ const RegistryPage = () => {
               Whether you choose to give a gift or simply share in our joy, your presence means 
               everything to us. Thank you from the bottom of our hearts.
             </p>
-            <p className="font-display text-lg italic text-primary mt-8">Keerthi & Bravean</p>
+            <p className="font-display text-lg italic text-primary mt-8">Bravean & Keerthi</p>
           </div>
         </AnimatedSection>
       </section>
