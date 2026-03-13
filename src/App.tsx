@@ -1,25 +1,51 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Route, Routes, Navigate } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Index from "./pages/Index.tsx";
-import NotFound from "./pages/NotFound.tsx";
+import { GuestProvider, useGuest } from "@/contexts/GuestContext";
+import WeddingNav from "@/components/wedding/WeddingNav";
+import HomePage from "./pages/HomePage";
+import EventsPage from "./pages/EventsPage";
+import TravelPage from "./pages/TravelPage";
+import RegistryPage from "./pages/RegistryPage";
+import RSVPPage from "./pages/RSVPPage";
+import GalleryPage from "./pages/GalleryPage";
+import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
+
+const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
+  const { isAuthenticated } = useGuest();
+  if (!isAuthenticated) return <Navigate to="/" replace />;
+  return <>{children}</>;
+};
+
+const AppRoutes = () => (
+  <>
+    <WeddingNav />
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/events" element={<ProtectedRoute><EventsPage /></ProtectedRoute>} />
+      <Route path="/travel" element={<ProtectedRoute><TravelPage /></ProtectedRoute>} />
+      <Route path="/registry" element={<ProtectedRoute><RegistryPage /></ProtectedRoute>} />
+      <Route path="/rsvp" element={<ProtectedRoute><RSVPPage /></ProtectedRoute>} />
+      <Route path="/gallery" element={<ProtectedRoute><GalleryPage /></ProtectedRoute>} />
+      <Route path="*" element={<NotFound />} />
+    </Routes>
+  </>
+);
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
+      <GuestProvider>
+        <BrowserRouter>
+          <AppRoutes />
+        </BrowserRouter>
+      </GuestProvider>
     </TooltipProvider>
   </QueryClientProvider>
 );
