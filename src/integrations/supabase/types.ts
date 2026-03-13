@@ -19,9 +19,11 @@ export type Database = {
           created_at: string
           email: string | null
           first_name: string
+          group_name: string | null
           guest_type: Database["public"]["Enums"]["guest_type"]
           id: string
           invitation_code: string | null
+          is_primary_contact: boolean
           last_name: string
           plus_one_allowed: boolean
           updated_at: string
@@ -30,9 +32,11 @@ export type Database = {
           created_at?: string
           email?: string | null
           first_name: string
+          group_name?: string | null
           guest_type?: Database["public"]["Enums"]["guest_type"]
           id?: string
           invitation_code?: string | null
+          is_primary_contact?: boolean
           last_name: string
           plus_one_allowed?: boolean
           updated_at?: string
@@ -41,14 +45,64 @@ export type Database = {
           created_at?: string
           email?: string | null
           first_name?: string
+          group_name?: string | null
           guest_type?: Database["public"]["Enums"]["guest_type"]
           id?: string
           invitation_code?: string | null
+          is_primary_contact?: boolean
           last_name?: string
           plus_one_allowed?: boolean
           updated_at?: string
         }
         Relationships: []
+      }
+      rsvp_members: {
+        Row: {
+          attending_ceremony: string | null
+          attending_reception: string | null
+          dietary_restrictions: string | null
+          guest_id: string | null
+          id: string
+          meal_preference: string | null
+          name: string
+          rsvp_id: string
+        }
+        Insert: {
+          attending_ceremony?: string | null
+          attending_reception?: string | null
+          dietary_restrictions?: string | null
+          guest_id?: string | null
+          id?: string
+          meal_preference?: string | null
+          name: string
+          rsvp_id: string
+        }
+        Update: {
+          attending_ceremony?: string | null
+          attending_reception?: string | null
+          dietary_restrictions?: string | null
+          guest_id?: string | null
+          id?: string
+          meal_preference?: string | null
+          name?: string
+          rsvp_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rsvp_members_guest_id_fkey"
+            columns: ["guest_id"]
+            isOneToOne: false
+            referencedRelation: "guests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rsvp_members_rsvp_id_fkey"
+            columns: ["rsvp_id"]
+            isOneToOne: false
+            referencedRelation: "rsvps"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       rsvps: {
         Row: {
