@@ -14,16 +14,129 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      guests: {
+        Row: {
+          created_at: string
+          email: string | null
+          first_name: string
+          guest_type: Database["public"]["Enums"]["guest_type"]
+          id: string
+          invitation_code: string | null
+          last_name: string
+          plus_one_allowed: boolean
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          first_name: string
+          guest_type?: Database["public"]["Enums"]["guest_type"]
+          id?: string
+          invitation_code?: string | null
+          last_name: string
+          plus_one_allowed?: boolean
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          first_name?: string
+          guest_type?: Database["public"]["Enums"]["guest_type"]
+          id?: string
+          invitation_code?: string | null
+          last_name?: string
+          plus_one_allowed?: boolean
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      rsvps: {
+        Row: {
+          attending_ceremony: string | null
+          attending_reception: string | null
+          dietary_restrictions: string | null
+          email: string
+          first_name: string
+          guest_count: number
+          guest_id: string | null
+          id: string
+          invitation_code: string | null
+          last_name: string
+          meal_preference: string | null
+          submitted_at: string
+        }
+        Insert: {
+          attending_ceremony?: string | null
+          attending_reception?: string | null
+          dietary_restrictions?: string | null
+          email: string
+          first_name: string
+          guest_count?: number
+          guest_id?: string | null
+          id?: string
+          invitation_code?: string | null
+          last_name: string
+          meal_preference?: string | null
+          submitted_at?: string
+        }
+        Update: {
+          attending_ceremony?: string | null
+          attending_reception?: string | null
+          dietary_restrictions?: string | null
+          email?: string
+          first_name?: string
+          guest_count?: number
+          guest_id?: string | null
+          id?: string
+          invitation_code?: string | null
+          last_name?: string
+          meal_preference?: string | null
+          submitted_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rsvps_guest_id_fkey"
+            columns: ["guest_id"]
+            isOneToOne: false
+            referencedRelation: "guests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
+      guest_type: "wedding" | "reception"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +263,9 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+      guest_type: ["wedding", "reception"],
+    },
   },
 } as const
