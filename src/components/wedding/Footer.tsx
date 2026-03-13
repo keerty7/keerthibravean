@@ -1,13 +1,11 @@
-import monogram from '@/assets/monogram-kb.png';
-
 const Footer = () => (
-  <footer className="section-padding bg-card text-center border-t border-gold-light/20">
-    <img src={monogram} alt="K&B" className="h-16 w-16 object-contain mx-auto mb-4 opacity-60" />
-    <p className="font-serif text-lg text-foreground">Keerthi & Bravean</p>
-    <p className="font-sans text-xs tracking-[0.2em] uppercase text-muted-foreground mt-2">
+  <footer className="py-16 px-6 bg-foreground text-center">
+    <p className="font-display text-2xl text-background/90 tracking-wider">Keerthi & Bravean</p>
+    <div className="w-8 h-px bg-background/20 mx-auto my-4" />
+    <p className="font-sans text-[10px] tracking-[0.4em] uppercase text-background/50">
       27th October 2026
     </p>
-    <p className="font-sans text-xs text-muted-foreground mt-6">
+    <p className="font-sans text-[10px] text-background/30 mt-8">
       Made with love
     </p>
   </footer>
