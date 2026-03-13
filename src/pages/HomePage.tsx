@@ -7,12 +7,19 @@ import gallery2 from '@/assets/gallery-2.jpg';
 import gallery3 from '@/assets/gallery-3.jpg';
 import gallery4 from '@/assets/gallery-4.jpg';
 import CountdownTimer from '@/components/wedding/CountdownTimer';
-import PasswordGate from '@/components/wedding/PasswordGate';
+import HouseholdLookup from '@/components/wedding/HouseholdLookup';
 import AnimatedSection from '@/components/wedding/AnimatedSection';
 import Footer from '@/components/wedding/Footer';
 
 const HomePage = () => {
-  const { isAuthenticated } = useGuest();
+  const { isAuthenticated, household, isInvitedToCeremony, isInvitedToReception } = useGuest();
+
+  const navLinks = [
+    ...(isInvitedToCeremony || isInvitedToReception ? [{ to: '/events', label: 'Events' }] : []),
+    ...(isInvitedToCeremony || isInvitedToReception ? [{ to: '/travel', label: 'Travel' }] : []),
+    { to: '/registry', label: 'Registry' },
+    { to: '/rsvp', label: 'RSVP' },
+  ];
 
   return (
     <div className="scroll-smooth">
@@ -74,7 +81,6 @@ const HomePage = () => {
             </p>
           </motion.div>
         </motion.div>
-
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -131,22 +137,19 @@ const HomePage = () => {
         </AnimatedSection>
       </section>
 
-      {/* Password Gate or Quick Links */}
+      {/* Guest Lookup / Personalised Links */}
       <section id="rsvp-gate" className="py-24 md:py-32 px-6 bg-card border-y border-border/40">
         <AnimatedSection className="max-w-3xl mx-auto">
           {!isAuthenticated ? (
-            <PasswordGate />
+            <HouseholdLookup />
           ) : (
             <div className="text-center">
-              <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-4">Explore</p>
+              <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-4">
+                Welcome, {household?.householdName}
+              </p>
               <h2 className="font-display text-3xl text-foreground mb-10">Your Wedding Details</h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-2xl mx-auto">
-                {[
-                  { to: '/events', label: 'Events' },
-                  { to: '/travel', label: 'Travel' },
-                  { to: '/registry', label: 'Registry' },
-                  { to: '/rsvp', label: 'RSVP' },
-                ].map(link => (
+                {navLinks.map(link => (
                   <Link
                     key={link.to}
                     to={link.to}

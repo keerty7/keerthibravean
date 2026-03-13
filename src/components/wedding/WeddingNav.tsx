@@ -7,7 +7,7 @@ const WeddingNav = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
-  const { isAuthenticated, logout } = useGuest();
+  const { isAuthenticated, isInvitedToCeremony, isInvitedToReception, logout } = useGuest();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -18,8 +18,10 @@ const WeddingNav = () => {
   const links = [
     { to: '/', label: 'Home' },
     ...(isAuthenticated ? [
-      { to: '/events', label: 'Events' },
-      { to: '/travel', label: 'Travel' },
+      ...(isInvitedToCeremony || isInvitedToReception ? [
+        { to: '/events', label: 'Events' },
+        { to: '/travel', label: 'Travel' },
+      ] : []),
       { to: '/registry', label: 'Registry' },
       { to: '/gallery', label: 'Gallery' },
       { to: '/rsvp', label: 'RSVP' },

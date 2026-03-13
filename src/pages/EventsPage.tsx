@@ -5,64 +5,66 @@ import Footer from '@/components/wedding/Footer';
 import { Clock, MapPin, Shirt } from 'lucide-react';
 
 const EventsPage = () => {
-  const { isReceptionGuest } = useGuest();
+  const { isInvitedToCeremony, isInvitedToReception } = useGuest();
 
   return (
     <div className="pt-16">
       {/* Hindu Wedding Ceremony */}
-      <section className="py-24 md:py-32 px-6 bg-background">
-        <AnimatedSection className="max-w-5xl mx-auto">
-          <div className="text-center mb-16">
-            <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-4">Ceremony</p>
-            <h2 className="font-display text-4xl md:text-5xl text-foreground">Hindu Wedding Ceremony</h2>
-            <p className="font-display text-lg italic text-muted-foreground mt-3">Thirumanam</p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-16 items-start">
-            <div className="space-y-8">
-              <div className="flex items-start gap-4">
-                <Clock className="text-primary mt-1 shrink-0" size={18} />
-                <div>
-                  <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">Date & Time</h4>
-                  <p className="font-display text-lg text-foreground mt-1">Tuesday, 27th October 2026</p>
-                  <p className="font-sans text-sm text-muted-foreground">Ceremony begins at 10:00 AM</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <MapPin className="text-primary mt-1 shrink-0" size={18} />
-                <div>
-                  <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">Venue</h4>
-                  <p className="font-display text-lg text-foreground mt-1">Oshwal Centre</p>
-                  <p className="font-sans text-sm text-muted-foreground">Coopers Lane Road, Potters Bar EN6 4DG</p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <Shirt className="text-primary mt-1 shrink-0" size={18} />
-                <div>
-                  <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">Dress Code</h4>
-                  <p className="font-sans text-sm text-muted-foreground mt-1">Cultural attire — we encourage you to wear traditional clothing to honour the ceremony.</p>
-                </div>
-              </div>
-
-              <div className="border-t border-border pt-6">
-                <p className="font-sans text-sm text-muted-foreground leading-[1.8]">
-                  Join us for a traditional Tamil Hindu wedding ceremony, rich with sacred rituals and blessings. 
-                  The ceremony will include the tying of the Thali and the sacred walk around the holy fire, 
-                  uniting our families in love and tradition.
-                </p>
-              </div>
+      {isInvitedToCeremony && (
+        <section className="py-24 md:py-32 px-6 bg-background">
+          <AnimatedSection className="max-w-5xl mx-auto">
+            <div className="text-center mb-16">
+              <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-4">Ceremony</p>
+              <h2 className="font-display text-4xl md:text-5xl text-foreground">Hindu Wedding Ceremony</h2>
+              <p className="font-display text-lg italic text-muted-foreground mt-3">Thirumanam</p>
             </div>
 
-            <MapEmbed query="Oshwal Centre, Coopers Lane Road, Potters Bar EN6 4DG" title="Oshwal Centre" />
-          </div>
-        </AnimatedSection>
-      </section>
+            <div className="grid md:grid-cols-2 gap-16 items-start">
+              <div className="space-y-8">
+                <div className="flex items-start gap-4">
+                  <Clock className="text-primary mt-1 shrink-0" size={18} />
+                  <div>
+                    <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">Date & Time</h4>
+                    <p className="font-display text-lg text-foreground mt-1">Tuesday, 27th October 2026</p>
+                    <p className="font-sans text-sm text-muted-foreground">Ceremony begins at 10:00 AM</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <MapPin className="text-primary mt-1 shrink-0" size={18} />
+                  <div>
+                    <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">Venue</h4>
+                    <p className="font-display text-lg text-foreground mt-1">Oshwal Centre</p>
+                    <p className="font-sans text-sm text-muted-foreground">Coopers Lane Road, Potters Bar EN6 4DG</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <Shirt className="text-primary mt-1 shrink-0" size={18} />
+                  <div>
+                    <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">Dress Code</h4>
+                    <p className="font-sans text-sm text-muted-foreground mt-1">Cultural attire — we encourage you to wear traditional clothing to honour the ceremony.</p>
+                  </div>
+                </div>
+
+                <div className="border-t border-border pt-6">
+                  <p className="font-sans text-sm text-muted-foreground leading-[1.8]">
+                    Join us for a traditional Tamil Hindu wedding ceremony, rich with sacred rituals and blessings. 
+                    The ceremony will include the tying of the Thali and the sacred walk around the holy fire, 
+                    uniting our families in love and tradition.
+                  </p>
+                </div>
+              </div>
+
+              <MapEmbed query="Oshwal Centre, Coopers Lane Road, Potters Bar EN6 4DG" title="Oshwal Centre" />
+            </div>
+          </AnimatedSection>
+        </section>
+      )}
 
       {/* Wedding Reception */}
-      {isReceptionGuest && (
-        <section className="py-24 md:py-32 px-6 bg-card border-y border-border/40">
+      {isInvitedToReception && (
+        <section className={`py-24 md:py-32 px-6 ${isInvitedToCeremony ? 'bg-card border-y border-border/40' : 'bg-background'}`}>
           <AnimatedSection className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
               <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-4">Reception</p>
