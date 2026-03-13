@@ -98,12 +98,11 @@ const HomePage = () => {
         <AnimatedSection className="max-w-2xl mx-auto text-center">
           <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-6">Our Wedding</p>
           <h2 className="font-display text-3xl md:text-5xl text-foreground leading-tight mb-8">
-            We're Getting Married
+            Our Love Story
           </h2>
           <div className="w-12 h-px bg-primary mx-auto mb-8" />
           <p className="font-sans text-sm md:text-base text-muted-foreground leading-[1.9] max-w-xl mx-auto">
-            With hearts full of joy, we invite you to celebrate our love and the beginning of our 
-            journey together as one. Your presence would make our special day truly unforgettable.
+            Our love story started with a spark and grew stronger with every cup of chai we shared. What began as simple moments together slowly became a journey filled with laughter, warmth, and countless memories. We can't wait to celebrate this next chapter surrounded by the people who mean the most to us.
           </p>
         </AnimatedSection>
       </section>
