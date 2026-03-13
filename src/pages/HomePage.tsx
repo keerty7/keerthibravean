@@ -19,7 +19,7 @@ const HomePage = () => {
       {/* Hero */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0">
-          <img src={heroImage} alt="Keerthi and Bravean" className="w-full h-full object-cover object-top" />
+          <img src={heroImage} alt="Bravean and Keerthi" className="w-full h-full object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/20 to-black/50" />
         </div>
         <motion.div
@@ -42,7 +42,7 @@ const HomePage = () => {
             transition={{ delay: 0.8, duration: 1 }}
             className="font-display text-6xl md:text-8xl lg:text-9xl text-white tracking-wider leading-none"
           >
-            Keerthi
+            Bravean
           </motion.h1>
           <motion.p
             initial={{ opacity: 0 }}
@@ -58,7 +58,7 @@ const HomePage = () => {
             transition={{ delay: 1, duration: 1 }}
             className="font-display text-6xl md:text-8xl lg:text-9xl text-white tracking-wider leading-none"
           >
-            Bravean
+            Keerthi
           </motion.h1>
           <motion.div
             initial={{ opacity: 0 }}
