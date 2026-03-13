@@ -1,58 +1,55 @@
 import React, { createContext, useContext, useState, useCallback } from 'react';
 
-export type GuestType = 'wedding' | 'reception' | null;
+export type HouseholdGuest = {
+  id: string;
+  first_name: string;
+  last_name: string;
+  guest_type: 'wedding' | 'reception';
+};
+
+export type HouseholdData = {
+  householdName: string;
+  guests: HouseholdGuest[];
+  invitedToCeremony: boolean;
+  invitedToReception: boolean;
+  primaryContactEmail: string | null;
+};
 
 interface GuestContextType {
-  guestType: GuestType;
   isAuthenticated: boolean;
-  guestName: string;
-  setGuestAccess: (type: GuestType, name: string) => void;
+  household: HouseholdData | null;
+  setHousehold: (data: HouseholdData) => void;
   logout: () => void;
-  isReceptionGuest: boolean;
-  isWeddingGuest: boolean;
+  isInvitedToCeremony: boolean;
+  isInvitedToReception: boolean;
 }
 
 const GuestContext = createContext<GuestContextType | undefined>(undefined);
 
 export const GuestProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [guestType, setGuestType] = useState<GuestType>(() => {
-    const saved = localStorage.getItem('wedding_guest_type');
-    return saved as GuestType;
-  });
-  const [isAuthenticated, setIsAuthenticated] = useState(() => {
-    return localStorage.getItem('wedding_authenticated') === 'true';
-  });
-  const [guestName, setGuestName] = useState(() => {
-    return localStorage.getItem('wedding_guest_name') || '';
+  const [household, setHouseholdState] = useState<HouseholdData | null>(() => {
+    const saved = localStorage.getItem('wedding_household');
+    return saved ? JSON.parse(saved) : null;
   });
 
-  const setGuestAccess = useCallback((type: GuestType, name: string) => {
-    setGuestType(type);
-    setIsAuthenticated(true);
-    setGuestName(name);
-    localStorage.setItem('wedding_guest_type', type || '');
-    localStorage.setItem('wedding_authenticated', 'true');
-    localStorage.setItem('wedding_guest_name', name);
+  const setHousehold = useCallback((data: HouseholdData) => {
+    setHouseholdState(data);
+    localStorage.setItem('wedding_household', JSON.stringify(data));
   }, []);
 
   const logout = useCallback(() => {
-    setGuestType(null);
-    setIsAuthenticated(false);
-    setGuestName('');
-    localStorage.removeItem('wedding_guest_type');
-    localStorage.removeItem('wedding_authenticated');
-    localStorage.removeItem('wedding_guest_name');
+    setHouseholdState(null);
+    localStorage.removeItem('wedding_household');
   }, []);
 
   return (
     <GuestContext.Provider value={{
-      guestType,
-      isAuthenticated,
-      guestName,
-      setGuestAccess,
+      isAuthenticated: !!household,
+      household,
+      setHousehold,
       logout,
-      isReceptionGuest: guestType === 'reception',
-      isWeddingGuest: guestType === 'wedding',
+      isInvitedToCeremony: household?.invitedToCeremony ?? false,
+      isInvitedToReception: household?.invitedToReception ?? false,
     }}>
       {children}
     </GuestContext.Provider>

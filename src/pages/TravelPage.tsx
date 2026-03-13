@@ -5,69 +5,71 @@ import Footer from '@/components/wedding/Footer';
 import { Car, Train, ParkingCircle, Hotel, Bus } from 'lucide-react';
 
 const TravelPage = () => {
-  const { isReceptionGuest } = useGuest();
+  const { isInvitedToCeremony, isInvitedToReception } = useGuest();
 
   return (
     <div className="pt-16">
-      <section className="py-24 md:py-32 px-6 bg-background">
-        <AnimatedSection className="max-w-5xl mx-auto">
-          <div className="text-center mb-16">
-            <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-4">Getting There</p>
-            <h2 className="font-display text-4xl md:text-5xl text-foreground">Ceremony Travel</h2>
-            <p className="font-sans text-sm text-muted-foreground mt-3">Getting to Oshwal Centre</p>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-16">
-            <div className="space-y-8">
-              <div className="flex items-start gap-4">
-                <Car className="text-primary mt-1 shrink-0" size={18} />
-                <div>
-                  <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">By Car</h4>
-                  <p className="font-sans text-sm text-muted-foreground mt-1 leading-relaxed">
-                    Oshwal Centre is located just off Junction 24 of the M25. Follow signs for Potters Bar 
-                    and continue along Coopers Lane Road.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <Train className="text-primary mt-1 shrink-0" size={18} />
-                <div>
-                  <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">By Train</h4>
-                  <p className="font-sans text-sm text-muted-foreground mt-1 leading-relaxed">
-                    The nearest station is Potters Bar (Great Northern line from King's Cross, approx. 20 minutes). 
-                    A taxi from the station takes approximately 5 minutes.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <ParkingCircle className="text-primary mt-1 shrink-0" size={18} />
-                <div>
-                  <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">Parking</h4>
-                  <p className="font-sans text-sm text-muted-foreground mt-1 leading-relaxed">
-                    Free parking is available on site with ample space. Please follow the marshals' directions on arrival.
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-6 bg-card border border-border">
-                <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium mb-3">Travel Tips</h4>
-                <ul className="font-sans text-sm text-muted-foreground space-y-2">
-                  <li>• Please arrive 15 minutes before the ceremony</li>
-                  <li>• Remove shoes before entering the ceremony hall</li>
-                  <li>• Photography is welcome during the ceremony</li>
-                </ul>
-              </div>
+      {isInvitedToCeremony && (
+        <section className="py-24 md:py-32 px-6 bg-background">
+          <AnimatedSection className="max-w-5xl mx-auto">
+            <div className="text-center mb-16">
+              <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-4">Getting There</p>
+              <h2 className="font-display text-4xl md:text-5xl text-foreground">Ceremony Travel</h2>
+              <p className="font-sans text-sm text-muted-foreground mt-3">Getting to Oshwal Centre</p>
             </div>
 
-            <MapEmbed query="Oshwal Centre, Coopers Lane Road, Potters Bar EN6 4DG" title="Oshwal Centre" />
-          </div>
-        </AnimatedSection>
-      </section>
+            <div className="grid md:grid-cols-2 gap-16">
+              <div className="space-y-8">
+                <div className="flex items-start gap-4">
+                  <Car className="text-primary mt-1 shrink-0" size={18} />
+                  <div>
+                    <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">By Car</h4>
+                    <p className="font-sans text-sm text-muted-foreground mt-1 leading-relaxed">
+                      Oshwal Centre is located just off Junction 24 of the M25. Follow signs for Potters Bar 
+                      and continue along Coopers Lane Road.
+                    </p>
+                  </div>
+                </div>
 
-      {isReceptionGuest && (
-        <section className="py-24 md:py-32 px-6 bg-card border-y border-border/40">
+                <div className="flex items-start gap-4">
+                  <Train className="text-primary mt-1 shrink-0" size={18} />
+                  <div>
+                    <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">By Train</h4>
+                    <p className="font-sans text-sm text-muted-foreground mt-1 leading-relaxed">
+                      The nearest station is Potters Bar (Great Northern line from King's Cross, approx. 20 minutes). 
+                      A taxi from the station takes approximately 5 minutes.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
+                  <ParkingCircle className="text-primary mt-1 shrink-0" size={18} />
+                  <div>
+                    <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">Parking</h4>
+                    <p className="font-sans text-sm text-muted-foreground mt-1 leading-relaxed">
+                      Free parking is available on site with ample space. Please follow the marshals' directions on arrival.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="p-6 bg-card border border-border">
+                  <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium mb-3">Travel Tips</h4>
+                  <ul className="font-sans text-sm text-muted-foreground space-y-2">
+                    <li>• Please arrive 15 minutes before the ceremony</li>
+                    <li>• Remove shoes before entering the ceremony hall</li>
+                    <li>• Photography is welcome during the ceremony</li>
+                  </ul>
+                </div>
+              </div>
+
+              <MapEmbed query="Oshwal Centre, Coopers Lane Road, Potters Bar EN6 4DG" title="Oshwal Centre" />
+            </div>
+          </AnimatedSection>
+        </section>
+      )}
+
+      {isInvitedToReception && (
+        <section className={`py-24 md:py-32 px-6 ${isInvitedToCeremony ? 'bg-card border-y border-border/40' : 'bg-background'}`}>
           <AnimatedSection className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
               <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-4">Reception</p>
