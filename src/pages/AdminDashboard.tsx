@@ -4,7 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { LogOut, Upload, Download, Trash2, Search } from 'lucide-react';
+import { LogOut, Upload, Download, Trash2, Search, ChevronDown, ChevronRight } from 'lucide-react';
 
 type Guest = {
   id: string;
@@ -14,6 +14,8 @@ type Guest = {
   guest_type: 'wedding' | 'reception';
   plus_one_allowed: boolean;
   invitation_code: string | null;
+  group_name: string | null;
+  is_primary_contact: boolean;
 };
 
 type RSVP = {
@@ -21,21 +23,30 @@ type RSVP = {
   first_name: string;
   last_name: string;
   email: string;
-  invitation_code: string | null;
   attending_ceremony: string | null;
   attending_reception: string | null;
   guest_count: number;
+  submitted_at: string;
+};
+
+type RsvpMember = {
+  id: string;
+  rsvp_id: string;
+  name: string;
+  attending_ceremony: string | null;
+  attending_reception: string | null;
   meal_preference: string | null;
   dietary_restrictions: string | null;
-  submitted_at: string;
 };
 
 const AdminDashboard = () => {
   const [guests, setGuests] = useState<Guest[]>([]);
   const [rsvps, setRsvps] = useState<RSVP[]>([]);
-  const [tab, setTab] = useState<'guests' | 'rsvps'>('rsvps');
+  const [rsvpMembers, setRsvpMembers] = useState<RsvpMember[]>([]);
+  const [tab, setTab] = useState<'rsvps' | 'guests'>('rsvps');
   const [search, setSearch] = useState('');
   const [filterType, setFilterType] = useState<'all' | 'wedding' | 'reception'>('all');
+  const [expandedRsvp, setExpandedRsvp] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
@@ -55,12 +66,14 @@ const AdminDashboard = () => {
 
   const fetchData = async () => {
     setLoading(true);
-    const [guestsRes, rsvpsRes] = await Promise.all([
-      supabase.from('guests').select('*').order('last_name'),
+    const [guestsRes, rsvpsRes, membersRes] = await Promise.all([
+      supabase.from('guests').select('*').order('group_name').order('last_name'),
       supabase.from('rsvps').select('*').order('submitted_at', { ascending: false }),
+      supabase.from('rsvp_members').select('*'),
     ]);
     if (guestsRes.data) setGuests(guestsRes.data);
     if (rsvpsRes.data) setRsvps(rsvpsRes.data);
+    if (membersRes.data) setRsvpMembers(membersRes.data);
     setLoading(false);
   };
 
@@ -74,11 +87,21 @@ const AdminDashboard = () => {
     if (!file) return;
     const text = await file.text();
     const lines = text.split('\n').filter(l => l.trim());
-    const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+    const headers = lines[0].split(',').map(h => h.trim().toLowerCase().replace(/['"]/g, ''));
 
     const rows = lines.slice(1).map(line => {
-      const values = line.split(',').map(v => v.trim());
-      const row: any = {};
+      // Handle quoted CSV values
+      const values: string[] = [];
+      let current = '';
+      let inQuotes = false;
+      for (const char of line) {
+        if (char === '"') { inQuotes = !inQuotes; }
+        else if (char === ',' && !inQuotes) { values.push(current.trim()); current = ''; }
+        else { current += char; }
+      }
+      values.push(current.trim());
+
+      const row: Record<string, string> = {};
       headers.forEach((h, i) => { row[h] = values[i] || ''; });
       return {
         first_name: row['first_name'] || row['first name'] || '',
@@ -87,11 +110,13 @@ const AdminDashboard = () => {
         guest_type: (row['guest_type'] || row['type'] || 'wedding').toLowerCase() as 'wedding' | 'reception',
         plus_one_allowed: row['plus_one'] === 'true' || row['plus_one_allowed'] === 'true',
         invitation_code: row['invitation_code'] || row['code'] || null,
+        group_name: row['group_name'] || row['group'] || row['family'] || null,
+        is_primary_contact: row['primary'] === 'true' || row['is_primary_contact'] === 'true' || row['primary_contact'] === 'true',
       };
     }).filter(r => r.first_name && r.last_name);
 
     if (rows.length === 0) {
-      toast({ title: 'Error', description: 'No valid rows found in CSV', variant: 'destructive' });
+      toast({ title: 'Error', description: 'No valid rows found', variant: 'destructive' });
       return;
     }
 
@@ -126,8 +151,16 @@ const AdminDashboard = () => {
     fetchData();
   };
 
+  // Group guests by group_name
+  const groupedGuests = guests.reduce<Record<string, Guest[]>>((acc, g) => {
+    const key = g.group_name || `${g.first_name} ${g.last_name}`;
+    if (!acc[key]) acc[key] = [];
+    acc[key].push(g);
+    return acc;
+  }, {});
+
   const filteredGuests = guests.filter(g => {
-    const matchesSearch = `${g.first_name} ${g.last_name} ${g.email || ''}`.toLowerCase().includes(search.toLowerCase());
+    const matchesSearch = `${g.first_name} ${g.last_name} ${g.email || ''} ${g.group_name || ''}`.toLowerCase().includes(search.toLowerCase());
     const matchesType = filterType === 'all' || g.guest_type === filterType;
     return matchesSearch && matchesType;
   });
@@ -138,12 +171,10 @@ const AdminDashboard = () => {
 
   const stats = {
     totalGuests: guests.length,
-    weddingGuests: guests.filter(g => g.guest_type === 'wedding').length,
-    receptionGuests: guests.filter(g => g.guest_type === 'reception').length,
+    totalFamilies: Object.keys(groupedGuests).length,
     totalRsvps: rsvps.length,
-    ceremonyAccepted: rsvps.filter(r => r.attending_ceremony === 'Joyfully Accept').length,
-    receptionAccepted: rsvps.filter(r => r.attending_reception === 'Joyfully Accept').length,
-    totalAttending: rsvps.reduce((sum, r) => sum + (r.attending_ceremony === 'Joyfully Accept' ? r.guest_count : 0), 0),
+    ceremonyAccepted: rsvpMembers.filter(m => m.attending_ceremony === 'Joyfully Accept').length,
+    receptionAccepted: rsvpMembers.filter(m => m.attending_reception === 'Joyfully Accept').length,
   };
 
   if (loading) return <div className="min-h-screen bg-background flex items-center justify-center"><p className="text-muted-foreground">Loading...</p></div>;
@@ -157,12 +188,13 @@ const AdminDashboard = () => {
 
       <div className="max-w-6xl mx-auto p-6 space-y-8">
         {/* Stats */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
           {[
             { label: 'Total Guests', value: stats.totalGuests },
+            { label: 'Families/Groups', value: stats.totalFamilies },
             { label: 'RSVPs Received', value: stats.totalRsvps },
-            { label: 'Ceremony Accepted', value: stats.ceremonyAccepted },
-            { label: 'Total Attending', value: stats.totalAttending },
+            { label: 'Ceremony Yes', value: stats.ceremonyAccepted },
+            { label: 'Reception Yes', value: stats.receptionAccepted },
           ].map(s => (
             <div key={s.label} className="bg-card border border-border p-5 text-center">
               <p className="font-display text-3xl text-foreground">{s.value}</p>
@@ -189,7 +221,7 @@ const AdminDashboard = () => {
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <Input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search..." className="pl-9 h-10 bg-card border-border" />
           </div>
-          <div className="flex gap-2">
+          <div className="flex gap-2 flex-wrap">
             {tab === 'guests' && (
               <>
                 <select value={filterType} onChange={e => setFilterType(e.target.value as any)}
@@ -202,16 +234,11 @@ const AdminDashboard = () => {
                   <Upload size={14} className="mr-1" /> Import CSV
                 </Button>
                 <input ref={fileInputRef} type="file" accept=".csv" className="hidden" onChange={handleCSVUpload} />
-                <Button variant="outline" size="sm" onClick={() => exportCSV(guests, 'guests.csv')}>
-                  <Download size={14} className="mr-1" /> Export
-                </Button>
               </>
             )}
-            {tab === 'rsvps' && (
-              <Button variant="outline" size="sm" onClick={() => exportCSV(rsvps, 'rsvps.csv')}>
-                <Download size={14} className="mr-1" /> Export
-              </Button>
-            )}
+            <Button variant="outline" size="sm" onClick={() => exportCSV(tab === 'guests' ? guests : rsvps, `${tab}.csv`)}>
+              <Download size={14} className="mr-1" /> Export
+            </Button>
           </div>
         </div>
 
@@ -221,33 +248,49 @@ const AdminDashboard = () => {
             <table className="w-full text-left">
               <thead className="bg-card">
                 <tr className="font-sans text-[10px] tracking-[0.15em] uppercase text-muted-foreground">
-                  <th className="p-3">Name</th>
+                  <th className="p-3"></th>
+                  <th className="p-3">Group / Name</th>
                   <th className="p-3">Email</th>
                   <th className="p-3">Ceremony</th>
                   <th className="p-3">Reception</th>
                   <th className="p-3">Guests</th>
-                  <th className="p-3">Meal</th>
-                  <th className="p-3">Dietary</th>
                   <th className="p-3">Date</th>
                   <th className="p-3"></th>
                 </tr>
               </thead>
               <tbody>
-                {filteredRsvps.map(r => (
-                  <tr key={r.id} className="border-t border-border font-sans text-sm">
-                    <td className="p-3 font-medium">{r.first_name} {r.last_name}</td>
-                    <td className="p-3 text-muted-foreground">{r.email}</td>
-                    <td className="p-3"><span className={r.attending_ceremony === 'Joyfully Accept' ? 'text-accent' : 'text-muted-foreground'}>{r.attending_ceremony || '—'}</span></td>
-                    <td className="p-3"><span className={r.attending_reception === 'Joyfully Accept' ? 'text-accent' : 'text-muted-foreground'}>{r.attending_reception || '—'}</span></td>
-                    <td className="p-3">{r.guest_count}</td>
-                    <td className="p-3">{r.meal_preference || '—'}</td>
-                    <td className="p-3 text-muted-foreground">{r.dietary_restrictions || '—'}</td>
-                    <td className="p-3 text-muted-foreground text-xs">{new Date(r.submitted_at).toLocaleDateString()}</td>
-                    <td className="p-3"><button onClick={() => deleteRsvp(r.id)} className="text-muted-foreground hover:text-destructive"><Trash2 size={14} /></button></td>
-                  </tr>
-                ))}
+                {filteredRsvps.map(r => {
+                  const members = rsvpMembers.filter(m => m.rsvp_id === r.id);
+                  const isExpanded = expandedRsvp === r.id;
+                  return (
+                    <>
+                      <tr key={r.id} className="border-t border-border font-sans text-sm cursor-pointer hover:bg-card/50" onClick={() => setExpandedRsvp(isExpanded ? null : r.id)}>
+                        <td className="p-3 w-8">{members.length > 0 ? (isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />) : null}</td>
+                        <td className="p-3 font-medium">{r.first_name} {r.last_name}</td>
+                        <td className="p-3 text-muted-foreground">{r.email}</td>
+                        <td className="p-3"><span className={r.attending_ceremony === 'Joyfully Accept' ? 'text-accent' : 'text-muted-foreground'}>{r.attending_ceremony || '—'}</span></td>
+                        <td className="p-3"><span className={r.attending_reception === 'Joyfully Accept' ? 'text-accent' : 'text-muted-foreground'}>{r.attending_reception || '—'}</span></td>
+                        <td className="p-3">{r.guest_count}</td>
+                        <td className="p-3 text-muted-foreground text-xs">{new Date(r.submitted_at).toLocaleDateString()}</td>
+                        <td className="p-3"><button onClick={(e) => { e.stopPropagation(); deleteRsvp(r.id); }} className="text-muted-foreground hover:text-destructive"><Trash2 size={14} /></button></td>
+                      </tr>
+                      {isExpanded && members.map(m => (
+                        <tr key={m.id} className="bg-muted/30 font-sans text-xs border-t border-border/50">
+                          <td className="p-2"></td>
+                          <td className="p-2 pl-6 text-foreground">{m.name}</td>
+                          <td className="p-2"></td>
+                          <td className="p-2"><span className={m.attending_ceremony === 'Joyfully Accept' ? 'text-accent' : 'text-muted-foreground'}>{m.attending_ceremony || '—'}</span></td>
+                          <td className="p-2"><span className={m.attending_reception === 'Joyfully Accept' ? 'text-accent' : 'text-muted-foreground'}>{m.attending_reception || '—'}</span></td>
+                          <td className="p-2">{m.meal_preference || '—'}</td>
+                          <td className="p-2 text-muted-foreground">{m.dietary_restrictions || '—'}</td>
+                          <td className="p-2"></td>
+                        </tr>
+                      ))}
+                    </>
+                  );
+                })}
                 {filteredRsvps.length === 0 && (
-                  <tr><td colSpan={9} className="p-8 text-center text-muted-foreground font-sans text-sm">No RSVPs yet</td></tr>
+                  <tr><td colSpan={8} className="p-8 text-center text-muted-foreground font-sans text-sm">No RSVPs yet</td></tr>
                 )}
               </tbody>
             </table>
@@ -256,9 +299,10 @@ const AdminDashboard = () => {
               <thead className="bg-card">
                 <tr className="font-sans text-[10px] tracking-[0.15em] uppercase text-muted-foreground">
                   <th className="p-3">Name</th>
+                  <th className="p-3">Group / Family</th>
                   <th className="p-3">Email</th>
                   <th className="p-3">Type</th>
-                  <th className="p-3">Plus One</th>
+                  <th className="p-3">Primary</th>
                   <th className="p-3">Code</th>
                   <th className="p-3"></th>
                 </tr>
@@ -267,15 +311,16 @@ const AdminDashboard = () => {
                 {filteredGuests.map(g => (
                   <tr key={g.id} className="border-t border-border font-sans text-sm">
                     <td className="p-3 font-medium">{g.first_name} {g.last_name}</td>
+                    <td className="p-3 text-muted-foreground">{g.group_name || '—'}</td>
                     <td className="p-3 text-muted-foreground">{g.email || '—'}</td>
                     <td className="p-3"><span className="px-2 py-0.5 bg-muted text-muted-foreground text-xs rounded">{g.guest_type}</span></td>
-                    <td className="p-3">{g.plus_one_allowed ? 'Yes' : 'No'}</td>
+                    <td className="p-3">{g.is_primary_contact ? '✓' : ''}</td>
                     <td className="p-3 text-muted-foreground font-mono text-xs">{g.invitation_code || '—'}</td>
                     <td className="p-3"><button onClick={() => deleteGuest(g.id)} className="text-muted-foreground hover:text-destructive"><Trash2 size={14} /></button></td>
                   </tr>
                 ))}
                 {filteredGuests.length === 0 && (
-                  <tr><td colSpan={6} className="p-8 text-center text-muted-foreground font-sans text-sm">No guests yet. Import a CSV to get started.</td></tr>
+                  <tr><td colSpan={7} className="p-8 text-center text-muted-foreground font-sans text-sm">No guests yet. Import a CSV to get started.</td></tr>
                 )}
               </tbody>
             </table>
