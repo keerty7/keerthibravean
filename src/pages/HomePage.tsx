@@ -108,35 +108,10 @@ const HomePage = () => {
       </section>
 
       {/* Countdown */}
-      <section className="py-20 md:py-28 px-6 bg-card border-y border-border/40">
+      <section className="py-24 md:py-32 px-6 bg-card border-y border-border/40">
         <AnimatedSection className="max-w-3xl mx-auto text-center">
           <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-8">Counting Down</p>
           <CountdownTimer />
-        </AnimatedSection>
-      </section>
-
-      {/* Photo slideshow */}
-      <section className="py-24 md:py-32 px-6 bg-background">
-        <AnimatedSection className="max-w-4xl mx-auto">
-          <Carousel
-            opts={{ loop: true }}
-            plugins={[Autoplay({ delay: 4000, stopOnInteraction: false })]}
-            className="w-full"
-          >
-            <CarouselContent>
-              {[gallery1, gallery2, gallery3, gallery4].map((img, i) => (
-                <CarouselItem key={i}>
-                  <div className="overflow-hidden aspect-[4/3] md:aspect-[16/9]">
-                    <img
-                      src={img}
-                      alt={`Bravean and Keerthi ${i + 1}`}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </CarouselItem>
-              ))}
-            </CarouselContent>
-          </Carousel>
         </AnimatedSection>
       </section>
 
