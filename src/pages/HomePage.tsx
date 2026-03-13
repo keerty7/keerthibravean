@@ -42,7 +42,7 @@ const HomePage = () => {
             transition={{ delay: 0.8, duration: 1 }}
             className="font-display text-6xl md:text-8xl lg:text-9xl text-white tracking-wider leading-none"
           >
-            Keerthi
+            Bravean
           </motion.h1>
           <motion.p
             initial={{ opacity: 0 }}
@@ -58,7 +58,7 @@ const HomePage = () => {
             transition={{ delay: 1, duration: 1 }}
             className="font-display text-6xl md:text-8xl lg:text-9xl text-white tracking-wider leading-none"
           >
-            Bravean
+            Keerthi
           </motion.h1>
           <motion.div
             initial={{ opacity: 0 }}
