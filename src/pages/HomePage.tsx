@@ -7,6 +7,8 @@ import gallery2 from '@/assets/gallery-2.jpg';
 import gallery3 from '@/assets/gallery-3.jpg';
 import gallery4 from '@/assets/gallery-4.jpg';
 import CountdownTimer from '@/components/wedding/CountdownTimer';
+import Autoplay from 'embla-carousel-autoplay';
+import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carousel';
 import HouseholdLookup from '@/components/wedding/HouseholdLookup';
 import AnimatedSection from '@/components/wedding/AnimatedSection';
 import Footer from '@/components/wedding/Footer';
@@ -107,33 +109,35 @@ const HomePage = () => {
       </section>
 
       {/* Countdown */}
-      <section className="py-16 px-6 bg-card border-y border-border/40">
+      <section className="py-20 md:py-28 px-6 bg-card border-y border-border/40">
         <AnimatedSection className="max-w-3xl mx-auto text-center">
+          <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-8">Counting Down</p>
           <CountdownTimer />
         </AnimatedSection>
       </section>
 
-      {/* Photo strip */}
+      {/* Photo slideshow */}
       <section className="py-24 md:py-32 px-6 bg-background">
-        <AnimatedSection className="max-w-5xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3">
-            {[gallery1, gallery2, gallery3, gallery4].map((img, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.7, delay: i * 0.1 }}
-                className="overflow-hidden aspect-[3/4]"
-              >
-                <img
-                  src={img}
-                  alt={`Keerthi and Bravean ${i + 1}`}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-1000"
-                />
-              </motion.div>
-            ))}
-          </div>
+        <AnimatedSection className="max-w-4xl mx-auto">
+          <Carousel
+            opts={{ loop: true }}
+            plugins={[Autoplay({ delay: 4000, stopOnInteraction: false })]}
+            className="w-full"
+          >
+            <CarouselContent>
+              {[gallery1, gallery2, gallery3, gallery4].map((img, i) => (
+                <CarouselItem key={i}>
+                  <div className="overflow-hidden aspect-[4/3] md:aspect-[16/9]">
+                    <img
+                      src={img}
+                      alt={`Bravean and Keerthi ${i + 1}`}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </Carousel>
         </AnimatedSection>
       </section>
 
