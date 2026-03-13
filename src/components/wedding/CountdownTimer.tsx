@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 
-const WEDDING_DATE = new Date('2026-10-27T10:00:00').getTime();
+const WEDDING_DATE = new Date(2026, 9, 27, 10, 0, 0).getTime(); // Oct 27, 2026 10:00 local
 
 const CountdownTimer = () => {
   const [timeLeft, setTimeLeft] = useState(getTimeLeft());
@@ -29,15 +29,22 @@ const CountdownTimer = () => {
   ];
 
   return (
-    <div className="flex gap-6 md:gap-10 justify-center">
-      {units.map(unit => (
-        <div key={unit.label} className="text-center">
-          <div className="font-serif text-3xl md:text-5xl text-primary-foreground">
-            {String(unit.value).padStart(2, '0')}
+    <div className="flex gap-4 md:gap-8 justify-center">
+      {units.map((unit, i) => (
+        <div key={unit.label} className="flex items-center gap-4 md:gap-8">
+          <div className="text-center">
+            <div className="w-20 h-20 md:w-28 md:h-28 border border-border/60 bg-background flex items-center justify-center mb-3">
+              <span className="font-serif text-3xl md:text-5xl text-foreground tabular-nums">
+                {String(unit.value).padStart(2, '0')}
+              </span>
+            </div>
+            <span className="font-sans text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-muted-foreground">
+              {unit.label}
+            </span>
           </div>
-          <div className="font-sans text-[10px] md:text-xs tracking-[0.3em] uppercase text-primary-foreground/70 mt-1">
-            {unit.label}
-          </div>
+          {i < units.length - 1 && (
+            <span className="font-serif text-xl md:text-2xl text-muted-foreground/40 mb-8 hidden md:block">:</span>
+          )}
         </div>
       ))}
     </div>
