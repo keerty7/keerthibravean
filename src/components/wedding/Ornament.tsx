@@ -1,6 +1,6 @@
 const Ornament = ({ className = '' }: { className?: string }) => (
-  <div className={`divider-ornament ${className}`}>
-    <span className="text-gold text-lg font-serif">✦</span>
+  <div className={`flex items-center justify-center my-8 ${className}`}>
+    <div className="w-12 h-px bg-primary" />
   </div>
 );
 

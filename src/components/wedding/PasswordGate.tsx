@@ -2,9 +2,7 @@ import { useState } from 'react';
 import { useGuest, GuestType } from '@/contexts/GuestContext';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
-import Ornament from './Ornament';
 
-// Simple password gate - in production, this would validate against the database
 const PASSWORDS: Record<string, { type: GuestType; name: string }> = {
   'wedding2026': { type: 'wedding', name: 'Wedding Guest' },
   'reception2026': { type: 'reception', name: 'Reception Guest' },
@@ -28,22 +26,22 @@ const PasswordGate = () => {
   };
 
   return (
-    <div className="text-center max-w-md mx-auto">
-      <h3 className="font-serif text-2xl text-foreground mb-2">Enter Your Invitation Code</h3>
-      <p className="font-sans text-sm text-muted-foreground mb-6">
+    <div className="text-center max-w-sm mx-auto">
+      <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-4">Welcome</p>
+      <h3 className="font-display text-2xl md:text-3xl text-foreground mb-3">Enter Your Invitation Code</h3>
+      <p className="font-sans text-sm text-muted-foreground mb-8 leading-relaxed">
         Please enter the password from your invitation to access the wedding details.
       </p>
-      <Ornament />
-      <form onSubmit={handleSubmit} className="flex flex-col gap-4 mt-6">
+      <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <Input
           type="password"
           placeholder="Invitation password"
           value={password}
           onChange={e => setPassword(e.target.value)}
-          className="text-center bg-card border-gold-light/50 font-sans tracking-widest"
+          className="text-center bg-background border-border font-sans tracking-[0.15em] h-12"
         />
         {error && <p className="text-destructive text-sm font-sans">{error}</p>}
-        <Button type="submit" className="bg-primary text-primary-foreground hover:bg-primary/90 font-sans text-xs tracking-[0.2em] uppercase">
+        <Button type="submit" className="bg-foreground text-background hover:bg-foreground/90 font-sans text-[11px] tracking-[0.25em] uppercase h-12">
           Enter
         </Button>
       </form>
