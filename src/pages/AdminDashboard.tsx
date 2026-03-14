@@ -456,7 +456,7 @@ const AdminDashboard = () => {
                   </tr>
                 ))}
                 {filteredGuests.length === 0 && (
-                  <tr><td colSpan={7} className="p-8 text-center text-muted-foreground font-sans text-sm">No guests yet. Import a CSV to get started.</td></tr>
+                  <tr><td colSpan={8} className="p-8 text-center text-muted-foreground font-sans text-sm">No guests yet. Import a CSV to get started.</td></tr>
                 )}
               </tbody>
             </table>
