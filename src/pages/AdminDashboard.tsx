@@ -55,7 +55,7 @@ const AdminDashboard = () => {
   const [expandedRsvp, setExpandedRsvp] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [showAddRow, setShowAddRow] = useState(false);
-  const [newGuest, setNewGuest] = useState({ first_name: '', last_name: '', email: '', group_name: '', guest_type: 'wedding' as 'wedding' | 'reception', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false });
+  const [newGuest, setNewGuest] = useState({ first_name: '', last_name: '', email: '', phone: '', group_name: '', guest_type: 'wedding' as 'wedding' | 'reception', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false });
   const [editingGuest, setEditingGuest] = useState<string | null>(null);
   const [editValues, setEditValues] = useState<{ first_name: string; last_name: string; group_name: string }>({ first_name: '', last_name: '', group_name: '' });
   const fileInputRef = useRef<HTMLInputElement>(null);
