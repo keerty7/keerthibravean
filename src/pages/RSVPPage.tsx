@@ -229,7 +229,7 @@ const RSVPPage = () => {
       <section className="py-24 md:py-32 px-6 bg-background">
         <AnimatedSection className="max-w-2xl mx-auto">
           <div className="text-center mb-14">
-            <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-4">Respond</p>
+            <p className="font-sans text-xs tracking-[0.5em] uppercase text-muted-foreground mb-4 font-medium">Respond</p>
             <h2 className="font-display text-4xl md:text-5xl text-foreground mb-4">RSVP</h2>
             <p className="font-sans text-sm text-muted-foreground">
               Kindly respond by 15th July 2026
