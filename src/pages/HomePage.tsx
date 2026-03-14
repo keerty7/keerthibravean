@@ -44,7 +44,7 @@ const HomePage = () => {
             initial={{ opacity: 0, letterSpacing: '0.2em' }}
             animate={{ opacity: 1, letterSpacing: '0.6em' }}
             transition={{ delay: 0.3, duration: 1.8, ease: 'easeOut' }}
-            className="font-sans text-xs md:text-sm uppercase text-gold-light/80 mb-10 font-medium"
+            className="font-sans text-xs md:text-sm uppercase text-gold-light/80 mb-10"
           >
             Together with their families
           </motion.p>
@@ -78,10 +78,10 @@ const HomePage = () => {
             transition={{ delay: 1.6, duration: 1.2 }}
             className="mt-14"
           >
-            <p className="font-sans text-sm md:text-base tracking-[0.5em] uppercase text-gold-light/80 font-medium">
+            <p className="font-sans text-sm md:text-base tracking-[0.5em] uppercase text-gold-light/80">
               27th October 2026
             </p>
-            <p className="font-sans text-xs tracking-[0.35em] uppercase text-white/50 mt-3 font-medium">
+            <p className="font-sans text-xs tracking-[0.35em] uppercase text-white/50 mt-3">
               Oshwal Centre · Potters Bar
             </p>
           </motion.div>
@@ -102,7 +102,6 @@ const HomePage = () => {
 
       {/* Love Story */}
       <section className="py-32 md:py-44 px-6 bg-background relative overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-40 bg-gradient-to-b from-foreground/[0.02] to-transparent" />
         <AnimatedSection className="max-w-2xl mx-auto text-center relative z-10">
           <h2 className="font-display text-4xl md:text-6xl text-foreground leading-tight mb-12">
             Our Love Story
@@ -110,7 +109,7 @@ const HomePage = () => {
           <div className="divider-ornament max-w-[200px] mx-auto mb-12">
             <span className="font-display text-gold italic text-sm">✦</span>
           </div>
-          <p className="font-sans text-sm md:text-base text-muted-foreground leading-[2.2] max-w-lg mx-auto font-normal">
+          <p className="font-sans text-sm md:text-base text-muted-foreground leading-[2.2] max-w-lg mx-auto">
             Our love story started with a spark and grew stronger with every cup of chai we shared. What began as simple moments together slowly became a journey filled with laughter, warmth, and countless memories. We can't wait to celebrate this next chapter surrounded by the people who mean the most to us.
           </p>
         </AnimatedSection>
@@ -143,7 +142,7 @@ const HomePage = () => {
             whileInView={{ opacity: 1, letterSpacing: '0.6em' }}
             viewport={{ once: true }}
             transition={{ duration: 1.2 }}
-            className="font-sans text-xs uppercase text-gold mb-12 font-medium"
+            className="font-sans text-xs uppercase text-gold mb-12"
           >
             Counting Down
           </motion.p>
@@ -172,7 +171,7 @@ const HomePage = () => {
                       to={link.to}
                       className="block py-7 px-4 border border-gold-light/40 bg-card hover:border-gold/60 hover:shadow-lg transition-all duration-500 text-center group ring-1 ring-transparent hover:ring-gold/10"
                     >
-                      <span className="font-sans text-xs tracking-[0.25em] uppercase text-muted-foreground group-hover:text-gold transition-colors duration-300 font-medium">
+                      <span className="font-sans text-xs tracking-[0.25em] uppercase text-muted-foreground group-hover:text-gold transition-colors duration-300">
                         {link.label}
                       </span>
                     </Link>
