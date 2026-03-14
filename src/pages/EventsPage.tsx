@@ -1,10 +1,11 @@
 import { motion } from 'framer-motion';
 import { useGuest } from '@/contexts/GuestContext';
 import AnimatedSection from '@/components/wedding/AnimatedSection';
-import MapEmbed from '@/components/wedding/MapEmbed';
 import Footer from '@/components/wedding/Footer';
 import { Clock, MapPin, Sparkles } from 'lucide-react';
 import coupleGarden from '@/assets/couple-garden.jpg';
+import oshwalCentre from '@/assets/oshwal-centre.jpg';
+import warbrookHouse from '@/assets/warbrook-house.jpg';
 
 const IconBadge = ({ children }: { children: React.ReactNode }) => (
   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/15 to-primary/5 flex items-center justify-center shrink-0 mt-0.5 ring-1 ring-primary/10">
