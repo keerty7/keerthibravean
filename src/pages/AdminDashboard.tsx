@@ -4,7 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { LogOut, Upload, Download, Trash2, Search, ChevronDown, ChevronRight, Plus } from 'lucide-react';
+import { LogOut, Upload, Download, Trash2, Search, ChevronDown, ChevronRight, Plus, Pencil } from 'lucide-react';
 
 type Guest = {
   id: string;
