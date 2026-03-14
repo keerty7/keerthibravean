@@ -35,6 +35,7 @@ const ScrollToTop = () => {
 const WeddingRoutes = () => (
   <>
     <ScrollToTop />
+    <MusicPlayer />
     <WeddingNav />
     <Routes>
       <Route path="/" element={<HomePage />} />
