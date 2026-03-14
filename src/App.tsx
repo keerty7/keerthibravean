@@ -43,6 +43,7 @@ const WeddingRoutes = () => (
       <Route path="/registry" element={<ProtectedRoute><RegistryPage /></ProtectedRoute>} />
       <Route path="/rsvp" element={<ProtectedRoute><RSVPPage /></ProtectedRoute>} />
       <Route path="/faq" element={<ProtectedRoute><FAQPage /></ProtectedRoute>} />
+      <Route path="/moments" element={<ProtectedRoute><GalleryPage /></ProtectedRoute>} />
       
       <Route path="/admin/login" element={<AdminLogin />} />
       <Route path="/admin" element={<AdminDashboard />} />

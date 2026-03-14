@@ -23,6 +23,7 @@ const WeddingNav = () => {
         { to: '/events', label: 'Events' },
         { to: '/travel', label: 'Travel' },
       ] : []),
+      { to: '/moments', label: 'Moments' },
       { to: '/registry', label: 'Registry' },
       { to: '/faq', label: 'FAQs' },
       { to: '/rsvp', label: 'RSVP' },
