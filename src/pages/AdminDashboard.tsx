@@ -247,14 +247,14 @@ const AdminDashboard = () => {
             <table className="w-full text-left">
               <thead className="bg-card">
                 <tr className="font-sans text-[10px] tracking-[0.15em] uppercase text-muted-foreground">
-                  <th className="p-3"></th>
-                  <th className="p-3">Household</th>
-                  <th className="p-3">Email</th>
-                  <th className="p-3">Ceremony</th>
-                  <th className="p-3">Reception</th>
-                  <th className="p-3">Attending</th>
-                  <th className="p-3">Date</th>
-                  <th className="p-3"></th>
+                  <th className="p-3 w-10"></th>
+                  <th className="p-3 w-32">Household</th>
+                  <th className="p-3 w-48">Email</th>
+                  <th className="p-3 w-24">Ceremony</th>
+                  <th className="p-3 w-24">Reception</th>
+                  <th className="p-3 w-20">Attending</th>
+                  <th className="p-3 w-28">Date</th>
+                  <th className="p-3 w-10"></th>
                 </tr>
               </thead>
               <tbody>
