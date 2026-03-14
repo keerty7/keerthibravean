@@ -27,6 +27,7 @@ type RSVP = {
   email: string;
   attending_ceremony: string | null;
   attending_reception: string | null;
+  dietary_restrictions: string | null;
   guest_count: number;
   submitted_at: string;
   notes: string | null;
@@ -248,10 +249,11 @@ const AdminDashboard = () => {
               <colgroup>
                 <col className="w-10" />
                 <col className="w-32" />
-                <col className="w-48" />
+                <col className="w-44" />
                 <col className="w-24" />
                 <col className="w-24" />
                 <col className="w-20" />
+                <col className="w-32" />
                 <col className="w-28" />
                 <col className="w-10" />
               </colgroup>
@@ -263,6 +265,7 @@ const AdminDashboard = () => {
                   <th className="p-3">Ceremony</th>
                   <th className="p-3">Reception</th>
                   <th className="p-3">Attending</th>
+                  <th className="p-3">Dietary Req.</th>
                   <th className="p-3">Date</th>
                   <th className="p-3"></th>
                 </tr>
@@ -279,6 +282,7 @@ const AdminDashboard = () => {
                       <td className="p-3"><span className={r.attending_ceremony === 'Attending' ? 'text-accent' : 'text-muted-foreground'}>{r.attending_ceremony || '—'}</span></td>
                       <td className="p-3"><span className={r.attending_reception === 'Attending' ? 'text-accent' : 'text-muted-foreground'}>{r.attending_reception || '—'}</span></td>
                       <td className="p-3">{r.guest_count}</td>
+                      <td className="p-3 text-muted-foreground text-xs">{r.dietary_restrictions || '—'}</td>
                       <td className="p-3 text-muted-foreground text-xs">{new Date(r.submitted_at).toLocaleDateString()}</td>
                       <td className="p-3"><button onClick={(e) => { e.stopPropagation(); deleteRsvp(r.id); }} className="text-muted-foreground hover:text-destructive"><Trash2 size={14} /></button></td>
                     </tr>
@@ -289,6 +293,7 @@ const AdminDashboard = () => {
                         <td className="p-2"></td>
                         <td className="p-2"><span className={m.attending_ceremony === 'Attending' ? 'text-accent' : 'text-muted-foreground'}>{m.attending_ceremony || '—'}</span></td>
                         <td className="p-2"><span className={m.attending_reception === 'Attending' ? 'text-accent' : 'text-muted-foreground'}>{m.attending_reception || '—'}</span></td>
+                        <td className="p-2"></td>
                         <td className="p-2 text-muted-foreground">{m.dietary_restrictions || '—'}</td>
                         <td className="p-2"></td>
                         <td className="p-2"></td>
@@ -297,7 +302,7 @@ const AdminDashboard = () => {
                     {isExpanded && r.notes && (
                       <tr className="bg-muted/30 font-sans text-xs border-t border-border/50">
                         <td className="p-2"></td>
-                        <td colSpan={7} className="p-2 pl-6 text-muted-foreground italic">Note: {r.notes}</td>
+                        <td colSpan={8} className="p-2 pl-6 text-muted-foreground italic">Note: {r.notes}</td>
                       </tr>
                     )}
                   </tbody>
@@ -305,7 +310,7 @@ const AdminDashboard = () => {
               })}
               {filteredRsvps.length === 0 && (
                 <tbody>
-                  <tr><td colSpan={8} className="p-8 text-center text-muted-foreground font-sans text-sm">No RSVPs yet</td></tr>
+                  <tr><td colSpan={9} className="p-8 text-center text-muted-foreground font-sans text-sm">No RSVPs yet</td></tr>
                 </tbody>
               )}
             </table>
