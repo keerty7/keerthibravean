@@ -158,8 +158,8 @@ const AdminDashboard = () => {
     fetchData();
   };
 
-  const toggleGuestInvite = async (id: string, field: 'invited_to_ceremony' | 'invited_to_reception' | 'is_primary_contact', current: boolean) => {
-    const { error } = await supabase.from('guests').update({ [field]: !current }).eq('id', id);
+  const toggleGuestField = async (id: string, field: 'invited_to_ceremony' | 'invited_to_reception' | 'is_primary_contact' | 'invitation_sent', current: boolean) => {
+    const { error } = await supabase.from('guests').update({ [field]: !current } as any).eq('id', id);
     if (error) {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
     } else {
