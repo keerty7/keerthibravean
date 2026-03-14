@@ -194,6 +194,25 @@ const AdminDashboard = () => {
     fetchData();
   };
 
+  const startEditGuest = (g: Guest) => {
+    setEditingGuest(g.id);
+    setEditValues({ first_name: g.first_name, last_name: g.last_name, group_name: g.group_name || '' });
+  };
+
+  const saveEditGuest = async (id: string) => {
+    const { error } = await supabase.from('guests').update({
+      first_name: editValues.first_name.trim(),
+      last_name: editValues.last_name.trim(),
+      group_name: editValues.group_name.trim() || null,
+    }).eq('id', id);
+    if (error) {
+      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+    } else {
+      setGuests(prev => prev.map(g => g.id === id ? { ...g, first_name: editValues.first_name.trim(), last_name: editValues.last_name.trim(), group_name: editValues.group_name.trim() || null } : g));
+      setEditingGuest(null);
+    }
+  };
+
   const groupedGuests = guests.reduce<Record<string, Guest[]>>((acc, g) => {
     const key = g.group_name || `${g.first_name} ${g.last_name}`;
     if (!acc[key]) acc[key] = [];
