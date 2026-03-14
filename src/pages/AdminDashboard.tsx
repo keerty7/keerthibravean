@@ -381,7 +381,7 @@ const AdminDashboard = () => {
               })}
               {filteredRsvps.length === 0 && (
                 <tbody>
-                  <tr><td colSpan={9} className="p-8 text-center text-muted-foreground font-sans text-sm">No RSVPs yet</td></tr>
+                  <tr><td colSpan={10} className="p-8 text-center text-muted-foreground font-sans text-sm">No RSVPs yet</td></tr>
                 </tbody>
               )}
             </table>
