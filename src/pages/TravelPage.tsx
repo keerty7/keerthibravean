@@ -1,8 +1,15 @@
+import { motion } from 'framer-motion';
 import { useGuest } from '@/contexts/GuestContext';
 import AnimatedSection from '@/components/wedding/AnimatedSection';
 import MapEmbed from '@/components/wedding/MapEmbed';
 import Footer from '@/components/wedding/Footer';
 import { Car, Train, ParkingCircle, Hotel } from 'lucide-react';
+
+const IconBadge = ({ children }: { children: React.ReactNode }) => (
+  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/15 to-primary/5 flex items-center justify-center shrink-0 mt-0.5 ring-1 ring-primary/10">
+    {children}
+  </div>
+);
 
 const TravelPage = () => {
   const { isInvitedToCeremony, isInvitedToReception } = useGuest();
@@ -10,109 +17,156 @@ const TravelPage = () => {
   return (
     <div className="pt-16">
       {isInvitedToCeremony && (
-        <section className="py-24 md:py-32 px-6 bg-background">
-          <AnimatedSection className="max-w-5xl mx-auto">
-            <div className="text-center mb-16">
-              <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-4">Getting There</p>
-              <h2 className="font-display text-4xl md:text-5xl text-foreground">Ceremony Travel</h2>
-              <p className="font-sans text-sm text-muted-foreground mt-3">Getting to Oshwal Centre</p>
+        <section className="py-28 md:py-36 px-6 bg-background relative overflow-hidden">
+          <div className="absolute top-0 left-0 right-0 h-40 bg-gradient-to-b from-foreground/[0.015] to-transparent" />
+          <AnimatedSection className="max-w-5xl mx-auto relative z-10">
+            <div className="text-center mb-20">
+              <motion.p
+                initial={{ opacity: 0, letterSpacing: '0.3em' }}
+                whileInView={{ opacity: 1, letterSpacing: '0.6em' }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.2 }}
+                className="font-sans text-[10px] uppercase text-primary mb-5"
+              >
+                Getting There
+              </motion.p>
+              <h2 className="font-display text-4xl md:text-6xl text-foreground">Ceremony Travel</h2>
+              <p className="font-sans text-sm text-muted-foreground/70 mt-4">Getting to Oshwal Centre</p>
+              <div className="divider-ornament max-w-[200px] mx-auto mt-8">
+                <span className="font-display text-primary/60 italic text-xs">✦</span>
+              </div>
             </div>
 
             <div className="grid md:grid-cols-2 gap-16">
-              <div className="space-y-8">
-                <div className="flex items-start gap-4">
-                  <Car className="text-primary mt-1 shrink-0" size={18} />
-                  <div>
-                    <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">By Car</h4>
-                    <p className="font-sans text-sm text-muted-foreground mt-1 leading-relaxed">
-                      Oshwal Centre is located just off Junction 24 of the M25. Follow signs for Potters Bar 
-                      and continue along Coopers Lane Road.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <Train className="text-primary mt-1 shrink-0" size={18} />
-                  <div>
-                    <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">By Train</h4>
-                    <p className="font-sans text-sm text-muted-foreground mt-1 leading-relaxed">
-                      The nearest station is Potters Bar (Great Northern line from King's Cross, approx. 20 minutes). 
-                      A taxi from the station takes approximately 5 minutes.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <ParkingCircle className="text-primary mt-1 shrink-0" size={18} />
-                  <div>
-                    <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">Parking</h4>
-                    <p className="font-sans text-sm text-muted-foreground mt-1 leading-relaxed">
-                      Free parking is available on site with ample space. Please follow the marshals' directions on arrival.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="p-6 bg-card border border-border">
-                  <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium mb-3">Travel Tips</h4>
-                  <ul className="font-sans text-sm text-muted-foreground space-y-2">
-                    <li>• Please arrive 15 minutes before the ceremony</li>
-                    <li>• Remove shoes before entering the ceremony hall</li>
-                    <li>• Photography is welcome during the ceremony</li>
-                  </ul>
-                </div>
+              <div className="space-y-10">
+                {[
+                  {
+                    icon: <Car className="text-primary" size={16} />,
+                    title: 'By Car',
+                    desc: 'Oshwal Centre is located just off Junction 24 of the M25. Follow signs for Potters Bar and continue along Coopers Lane Road.',
+                  },
+                  {
+                    icon: <Train className="text-primary" size={16} />,
+                    title: 'By Train',
+                    desc: 'The nearest station is Potters Bar (Great Northern line from King\'s Cross, approx. 20 minutes). A taxi from the station takes approximately 5 minutes.',
+                  },
+                  {
+                    icon: <ParkingCircle className="text-primary" size={16} />,
+                    title: 'Parking',
+                    desc: 'Free parking is available on site with ample space. Please follow the marshals\' directions on arrival.',
+                  },
+                ].map((item, i) => (
+                  <AnimatedSection key={i} delay={i * 0.12} direction="left">
+                    <div className="flex items-start gap-5">
+                      <IconBadge>{item.icon}</IconBadge>
+                      <div>
+                        <h4 className="font-sans text-[10px] tracking-[0.25em] uppercase text-foreground font-medium">{item.title}</h4>
+                        <p className="font-sans text-sm text-muted-foreground mt-1.5 leading-[1.9]">{item.desc}</p>
+                      </div>
+                    </div>
+                  </AnimatedSection>
+                ))}
               </div>
 
-              <MapEmbed query="Oshwal Centre, Coopers Lane Road, Potters Bar EN6 4DG" title="Oshwal Centre" />
+              <AnimatedSection direction="right">
+                <MapEmbed query="Oshwal Centre, Coopers Lane Road, Potters Bar EN6 4DG" title="Oshwal Centre" />
+              </AnimatedSection>
             </div>
           </AnimatedSection>
         </section>
       )}
 
       {isInvitedToReception && (
-        <section className={`py-24 md:py-32 px-6 ${isInvitedToCeremony ? 'bg-card border-y border-border/40' : 'bg-background'}`}>
-          <AnimatedSection className="max-w-5xl mx-auto">
-            <div className="text-center mb-16">
-              <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-4">Reception</p>
-              <h2 className="font-display text-4xl md:text-5xl text-foreground">Reception Travel</h2>
-              <p className="font-sans text-sm text-muted-foreground mt-3">Getting to Warbrook House</p>
+        <section className={`py-28 md:py-36 px-6 ${isInvitedToCeremony ? 'bg-card border-y border-border/20' : 'bg-background'} relative overflow-hidden`}>
+          <AnimatedSection className="max-w-5xl mx-auto relative z-10">
+            <div className="text-center mb-20">
+              <motion.p
+                initial={{ opacity: 0, letterSpacing: '0.3em' }}
+                whileInView={{ opacity: 1, letterSpacing: '0.6em' }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.2 }}
+                className="font-sans text-[10px] uppercase text-primary mb-5"
+              >
+                Reception
+              </motion.p>
+              <h2 className="font-display text-4xl md:text-6xl text-foreground">Reception Travel</h2>
+              <p className="font-sans text-sm text-muted-foreground/70 mt-4">Getting to Warbrook House</p>
+              <div className="divider-ornament max-w-[200px] mx-auto mt-8">
+                <span className="font-display text-primary/60 italic text-xs">✦</span>
+              </div>
             </div>
 
             <div className="grid md:grid-cols-2 gap-16">
-              <div className="space-y-8">
-                <div className="flex items-start gap-4">
-                  <Car className="text-primary mt-1 shrink-0" size={18} />
-                  <div>
-                    <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">By Car</h4>
-                    <p className="font-sans text-sm text-muted-foreground mt-1 leading-relaxed">
-                      From the M3, take Junction 4A and follow the A327 towards Eversley. Approximately 1 hour from central London.
-                    </p>
+              <div className="space-y-10">
+                <AnimatedSection delay={0} direction="left">
+                  <div className="flex items-start gap-5">
+                    <IconBadge><Car className="text-primary" size={16} /></IconBadge>
+                    <div>
+                      <h4 className="font-sans text-[10px] tracking-[0.25em] uppercase text-foreground font-medium">By Car</h4>
+                      <p className="font-sans text-sm text-muted-foreground mt-1.5 leading-[1.9]">
+                        From the M3, take Junction 4A and follow the A327 towards Eversley. Approximately 1 hour from central London.
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </AnimatedSection>
 
-                <div>
-                  <div className="flex items-start gap-4 mb-6">
-                    <Hotel className="text-primary mt-1 shrink-0" size={18} />
-                    <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">Recommended Hotels</h4>
+                <AnimatedSection delay={0.12} direction="left">
+                  <div className="flex items-start gap-5">
+                    <IconBadge><Train className="text-primary" size={16} /></IconBadge>
+                    <div>
+                      <h4 className="font-sans text-[10px] tracking-[0.25em] uppercase text-foreground font-medium">Public Transport</h4>
+                      <p className="font-sans text-sm text-muted-foreground mt-1.5 leading-[1.9]">
+                        The nearest station is Winchfield (South Western Railway from London Waterloo, approx. 45 minutes). 
+                        A taxi from the station takes approximately 10 minutes.
+                      </p>
+                    </div>
                   </div>
-                  <div className="space-y-3">
-                    {[
-                      { name: 'Warbrook House Hotel', desc: 'Stay at the reception venue. Limited rooms.', link: '#' },
-                      { name: 'The Elvetham Hotel', desc: '10 minutes from the venue.', link: '#' },
-                      { name: 'Holiday Inn Fleet', desc: '15 minutes drive, budget-friendly.', link: '#' },
-                    ].map((hotel, i) => (
-                      <div key={i} className="p-5 bg-background border border-border">
-                        <h5 className="font-display text-base text-foreground">{hotel.name}</h5>
-                        <p className="font-sans text-sm text-muted-foreground mt-1">{hotel.desc}</p>
-                        <a href={hotel.link} className="inline-block mt-2 font-sans text-[10px] tracking-[0.2em] uppercase text-foreground hover:text-primary transition-colors">
-                          Book Now →
-                        </a>
-                      </div>
-                    ))}
+                </AnimatedSection>
+
+                <AnimatedSection delay={0.24} direction="left">
+                  <div className="flex items-start gap-5">
+                    <IconBadge><ParkingCircle className="text-primary" size={16} /></IconBadge>
+                    <div>
+                      <h4 className="font-sans text-[10px] tracking-[0.25em] uppercase text-foreground font-medium">Parking</h4>
+                      <p className="font-sans text-sm text-muted-foreground mt-1.5 leading-[1.9]">
+                        There's plenty of free parking on site.
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </AnimatedSection>
+
+                <AnimatedSection delay={0.36} direction="left">
+                  <div>
+                    <div className="flex items-start gap-5 mb-7">
+                      <IconBadge><Hotel className="text-primary" size={16} /></IconBadge>
+                      <h4 className="font-sans text-[10px] tracking-[0.25em] uppercase text-foreground font-medium mt-3">Recommended Hotels</h4>
+                    </div>
+                    <div className="space-y-3 ml-[60px]">
+                      {[
+                        { name: 'Warbrook House Hotel', desc: 'Stay at the reception venue. Limited rooms.' },
+                        { name: 'The Elvetham Hotel', desc: '10 minutes from the venue.' },
+                        { name: 'Holiday Inn Fleet', desc: '15 minutes drive, budget-friendly.' },
+                      ].map((hotel, i) => (
+                        <motion.div
+                          key={i}
+                          initial={{ opacity: 0, y: 10 }}
+                          whileInView={{ opacity: 1, y: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ delay: 0.4 + i * 0.1, duration: 0.6 }}
+                          className="p-5 bg-background/80 border border-border/50 hover:border-primary/30 transition-all duration-500"
+                        >
+                          <h5 className="font-display text-base text-foreground">{hotel.name}</h5>
+                          <p className="font-sans text-sm text-muted-foreground mt-1">{hotel.desc}</p>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
+                </AnimatedSection>
               </div>
 
-              <MapEmbed query="Warbrook House, Eversley, Hook RG27 0PL" title="Warbrook House" />
+              <AnimatedSection direction="right">
+                <MapEmbed query="Warbrook House, Eversley, Hook RG27 0PL" title="Warbrook House" />
+              </AnimatedSection>
             </div>
           </AnimatedSection>
         </section>
