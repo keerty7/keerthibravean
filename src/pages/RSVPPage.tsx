@@ -232,7 +232,7 @@ const RSVPPage = () => {
             <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-4">Respond</p>
             <h2 className="font-display text-4xl md:text-5xl text-foreground mb-4">RSVP</h2>
             <p className="font-sans text-sm text-muted-foreground">
-              Kindly respond by 1st September 2026
+              Kindly respond by 15th July 2026
             </p>
           </div>
 
