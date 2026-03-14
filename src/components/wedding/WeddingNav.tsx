@@ -20,7 +20,7 @@ const WeddingNav = () => {
     { to: '/', label: 'Home' },
     ...(isAuthenticated ? [
       ...(isInvitedToCeremony || isInvitedToReception ? [
-        { to: '/events', label: 'Events' },
+        { to: '/events', label: 'Schedule' },
         { to: '/travel', label: 'Travel' },
       ] : []),
       { to: '/moments', label: 'Moments' },
