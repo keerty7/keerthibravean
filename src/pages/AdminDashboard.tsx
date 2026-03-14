@@ -400,6 +400,7 @@ const AdminDashboard = () => {
                   <th className="p-3">Ceremony</th>
                   <th className="p-3">Reception</th>
                   <th className="p-3">Primary</th>
+                  <th className="p-3">Invite Sent</th>
                   <th className="p-3"></th>
                 </tr>
               </thead>
