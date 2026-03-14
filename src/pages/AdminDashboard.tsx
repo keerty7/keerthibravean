@@ -316,7 +316,8 @@ const AdminDashboard = () => {
               <colgroup>
                 <col className="w-10" />
                 <col className="w-32" />
-                <col className="w-44" />
+                <col className="w-40" />
+                <col className="w-28" />
                 <col className="w-24" />
                 <col className="w-24" />
                 <col className="w-20" />
@@ -329,6 +330,7 @@ const AdminDashboard = () => {
                   <th className="p-3"></th>
                   <th className="p-3">Household</th>
                   <th className="p-3">Email</th>
+                  <th className="p-3">Phone</th>
                   <th className="p-3">Ceremony</th>
                   <th className="p-3">Reception</th>
                   <th className="p-3">Attending</th>
