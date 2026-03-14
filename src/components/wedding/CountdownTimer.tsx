@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 
-const WEDDING_DATE = new Date(2026, 9, 27, 10, 0, 0).getTime(); // Oct 27, 2026 10:00 local
+const WEDDING_DATE = new Date(2026, 9, 27, 10, 0, 0).getTime();
 
 const CountdownTimer = () => {
   const [timeLeft, setTimeLeft] = useState(getTimeLeft());
@@ -29,23 +30,32 @@ const CountdownTimer = () => {
   ];
 
   return (
-    <div className="flex gap-4 md:gap-8 justify-center">
+    <div className="flex gap-3 md:gap-6 justify-center">
       {units.map((unit, i) => (
-        <div key={unit.label} className="flex items-center gap-4 md:gap-8">
-          <div className="text-center">
-            <div className="w-20 h-20 md:w-28 md:h-28 border border-border/60 bg-background flex items-center justify-center mb-3">
-              <span className="font-serif text-3xl md:text-5xl text-foreground tabular-nums">
-                {String(unit.value).padStart(2, '0')}
-              </span>
-            </div>
-            <span className="font-sans text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-muted-foreground">
-              {unit.label}
-            </span>
+        <motion.div
+          key={unit.label}
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: i * 0.1, duration: 0.8, ease: [0.25, 0.4, 0.25, 1] }}
+          className="text-center"
+        >
+          <div className="w-[72px] h-[72px] md:w-28 md:h-28 border border-primary/20 bg-background/50 backdrop-blur-sm flex items-center justify-center mb-3 relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-to-b from-primary/[0.03] to-transparent" />
+            <motion.span
+              key={unit.value}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="font-display text-3xl md:text-5xl text-foreground tabular-nums relative z-10"
+            >
+              {String(unit.value).padStart(2, '0')}
+            </motion.span>
           </div>
-          {i < units.length - 1 && (
-            <span className="font-serif text-xl md:text-2xl text-muted-foreground/40 mb-8 hidden md:block">:</span>
-          )}
-        </div>
+          <span className="font-sans text-[8px] md:text-[10px] tracking-[0.4em] uppercase text-muted-foreground">
+            {unit.label}
+          </span>
+        </motion.div>
       ))}
     </div>
   );

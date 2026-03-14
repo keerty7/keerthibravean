@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { useGuest } from '@/contexts/GuestContext';
 
@@ -29,68 +30,97 @@ const WeddingNav = () => {
 
   const isHome = location.pathname === '/';
   const navBg = scrolled || !isHome
-    ? 'bg-background/95 backdrop-blur-md border-b border-border/40'
+    ? 'bg-background/90 backdrop-blur-xl border-b border-border/30 shadow-sm'
     : 'bg-transparent';
   const textColor = scrolled || !isHome ? 'text-foreground' : 'text-primary-foreground';
-  const mutedColor = scrolled || !isHome ? 'text-muted-foreground' : 'text-primary-foreground/70';
+  const mutedColor = scrolled || !isHome ? 'text-muted-foreground' : 'text-primary-foreground/60';
 
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${navBg}`}>
-      <div className="max-w-6xl mx-auto flex items-center justify-between py-4 px-6">
-        <Link to="/" className={`font-display text-xl tracking-[0.15em] ${textColor} transition-colors`}>
-          B <span className="text-sm italic">&</span> K
+    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${navBg}`}>
+      <div className="max-w-6xl mx-auto flex items-center justify-between py-5 px-6">
+        <Link to="/" className={`font-display text-xl tracking-[0.2em] ${textColor} transition-colors duration-500`}>
+          B <span className="text-sm italic opacity-60">&</span> K
         </Link>
 
         {/* Desktop */}
-        <div className="hidden md:flex items-center gap-10">
+        <div className="hidden md:flex items-center gap-12">
           {links.map(link => (
             <Link
               key={link.to}
               to={link.to}
-              className={`font-sans text-[11px] tracking-[0.25em] uppercase transition-colors duration-300 hover:opacity-100 ${
-                location.pathname === link.to ? `${textColor} opacity-100` : `${mutedColor} opacity-80`
+              className={`relative font-sans text-[11px] tracking-[0.25em] uppercase transition-all duration-500 hover:opacity-100 ${
+                location.pathname === link.to
+                  ? `${textColor} opacity-100`
+                  : `${mutedColor} opacity-70`
               }`}
             >
               {link.label}
+              {location.pathname === link.to && (
+                <motion.div
+                  layoutId="nav-underline"
+                  className="absolute -bottom-1.5 left-0 right-0 h-px bg-primary"
+                  transition={{ duration: 0.3 }}
+                />
+              )}
             </Link>
           ))}
           {isAuthenticated && (
-            <button onClick={logout} className={`font-sans text-[11px] tracking-[0.2em] uppercase ${mutedColor} opacity-60 hover:opacity-100 transition-opacity`}>
+            <button onClick={logout} className={`font-sans text-[11px] tracking-[0.2em] uppercase ${mutedColor} opacity-50 hover:opacity-100 transition-all duration-500`}>
               Logout
             </button>
           )}
         </div>
 
         {/* Mobile toggle */}
-        <button onClick={() => setIsOpen(!isOpen)} className={`md:hidden ${textColor}`}>
+        <button onClick={() => setIsOpen(!isOpen)} className={`md:hidden ${textColor} transition-colors`}>
           {isOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
       </div>
 
       {/* Mobile menu */}
-      {isOpen && (
-        <div className="md:hidden bg-background border-b border-border/40 animate-fade-in">
-          <div className="flex flex-col items-center gap-6 py-10">
-            {links.map(link => (
-              <Link
-                key={link.to}
-                to={link.to}
-                onClick={() => setIsOpen(false)}
-                className={`font-sans text-[11px] tracking-[0.25em] uppercase transition-colors ${
-                  location.pathname === link.to ? 'text-foreground' : 'text-muted-foreground'
-                }`}
-              >
-                {link.label}
-              </Link>
-            ))}
-            {isAuthenticated && (
-              <button onClick={() => { logout(); setIsOpen(false); }} className="font-sans text-[11px] tracking-[0.2em] uppercase text-muted-foreground">
-                Logout
-              </button>
-            )}
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.4, ease: [0.25, 0.4, 0.25, 1] }}
+            className="md:hidden bg-background/95 backdrop-blur-xl border-b border-border/30 overflow-hidden"
+          >
+            <div className="flex flex-col items-center gap-7 py-12">
+              {links.map((link, i) => (
+                <motion.div
+                  key={link.to}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.05, duration: 0.3 }}
+                >
+                  <Link
+                    to={link.to}
+                    onClick={() => setIsOpen(false)}
+                    className={`font-sans text-[11px] tracking-[0.3em] uppercase transition-colors ${
+                      location.pathname === link.to ? 'text-foreground' : 'text-muted-foreground'
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                </motion.div>
+              ))}
+              {isAuthenticated && (
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: links.length * 0.05, duration: 0.3 }}
+                >
+                  <button onClick={() => { logout(); setIsOpen(false); }} className="font-sans text-[11px] tracking-[0.2em] uppercase text-muted-foreground">
+                    Logout
+                  </button>
+                </motion.div>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 };
