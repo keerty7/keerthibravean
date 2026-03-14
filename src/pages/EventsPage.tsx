@@ -109,7 +109,7 @@ const EventsPage = () => {
                   <MapPin className="text-primary mt-1 shrink-0" size={18} />
                   <div>
                     <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">Venue</h4>
-                    <p className="font-display text-lg text-foreground mt-1">Warbrook House</p>
+                    <p className="font-display text-lg text-foreground mt-1">Warbrook House Marquee</p>
                     <p className="font-sans text-sm text-muted-foreground">The Street, Eversley, Hook RG27 0PL</p>
                   </div>
                 </div>
