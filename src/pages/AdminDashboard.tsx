@@ -302,7 +302,7 @@ const AdminDashboard = () => {
                     {isExpanded && r.notes && (
                       <tr className="bg-muted/30 font-sans text-xs border-t border-border/50">
                         <td className="p-2"></td>
-                        <td colSpan={7} className="p-2 pl-6 text-muted-foreground italic">Note: {r.notes}</td>
+                        <td colSpan={8} className="p-2 pl-6 text-muted-foreground italic">Note: {r.notes}</td>
                       </tr>
                     )}
                   </tbody>
