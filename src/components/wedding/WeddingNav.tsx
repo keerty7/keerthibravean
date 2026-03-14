@@ -31,8 +31,8 @@ const WeddingNav = () => {
 
   const isHome = location.pathname === '/';
   const navBg = scrolled || !isHome
-    ? 'bg-background/90 backdrop-blur-xl border-b border-gold-light/20 shadow-sm'
-    : 'bg-transparent';
+    ? 'bg-background/80 backdrop-blur-2xl border-b border-gold-light/15 shadow-sm'
+    : 'bg-background/10 backdrop-blur-md';
   const textColor = scrolled || !isHome ? 'text-foreground' : 'text-primary-foreground';
   const mutedColor = scrolled || !isHome ? 'text-muted-foreground' : 'text-primary-foreground/60';
 

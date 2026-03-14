@@ -49,9 +49,9 @@ const HomePage = () => {
             Together with our families
           </motion.p>
           <motion.h1
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.6, duration: 1.4, ease: [0.25, 0.4, 0.25, 1] }}
+            transition={{ delay: 0.6, duration: 1.6, ease: [0.25, 0.4, 0.25, 1] }}
             className="font-display text-5xl md:text-7xl lg:text-8xl text-white tracking-wider leading-none"
           >
             Bravean
