@@ -16,7 +16,7 @@ const moments = [
   { src: moments1, caption: 'Our first moments together' },
   { src: moments5, caption: 'With our beloved grandparents' },
   { src: moments2, caption: 'Under the night sky together' },
-  { src: moments4, caption: 'Pizza nights with our favourite people' },
+  { src: moments4, caption: 'Pizza nights with our siblings' },
   { src: moments9, caption: 'Date nights in the city' },
   { src: moments6, caption: 'Celebrating together, always' },
   { src: moments7, caption: 'Our engagement day' },
