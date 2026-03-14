@@ -171,7 +171,7 @@ const HomePage = () => {
                       to={link.to}
                       className="block py-7 px-4 border border-gold-light/40 bg-card hover:border-gold/60 hover:shadow-lg transition-all duration-500 text-center group ring-1 ring-transparent hover:ring-gold/10"
                     >
-                      <span className="font-sans text-xs tracking-[0.25em] uppercase text-muted-foreground group-hover:text-gold transition-colors duration-300 font-medium">
+                      <span className="font-sans text-xs tracking-[0.25em] uppercase text-muted-foreground group-hover:text-gold transition-colors duration-300">
                         {link.label}
                       </span>
                     </Link>
