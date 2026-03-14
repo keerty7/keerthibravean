@@ -3,7 +3,7 @@ import AnimatedSection from '@/components/wedding/AnimatedSection';
 import MapEmbed from '@/components/wedding/MapEmbed';
 import Footer from '@/components/wedding/Footer';
 import { Clock, MapPin, Shirt } from 'lucide-react';
-import gallery3 from '@/assets/gallery-3.jpg';
+import coupleGarden from '@/assets/couple-garden.jpg';
 
 const EventsPage = () => {
   const { isInvitedToCeremony, isInvitedToReception } = useGuest();
@@ -68,7 +68,7 @@ const EventsPage = () => {
         <section className="bg-card border-y border-border/40">
           <div className="grid md:grid-cols-2 min-h-[50vh]">
             <div className="relative min-h-[40vh] md:min-h-0">
-              <img src={gallery3} alt="Bravean and Keerthi" className="absolute inset-0 w-full h-full object-cover object-top" />
+              <img src={coupleGarden} alt="Bravean and Keerthi" className="absolute inset-0 w-full h-full object-cover object-top" />
             </div>
             <AnimatedSection className="flex items-center justify-center px-8 py-16 md:px-16">
               <div className="max-w-sm text-center">
