@@ -2,10 +2,18 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, Send } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useGuest } from '@/contexts/GuestContext';
 import AnimatedSection from '@/components/wedding/AnimatedSection';
 import Footer from '@/components/wedding/Footer';
 
-const faqs = [
+const getDressCodeAnswer = (invitedToReception: boolean) => {
+  if (invitedToReception) {
+    return "For the ceremony, we encourage cultural attire to honour the tradition. For the reception, the dress code is black tie — lehengas, dresses, sarees, and suits are all welcome. The main thing is that you're comfortable!";
+  }
+  return "For the ceremony, we encourage cultural attire to honour the tradition. The main thing is that you're comfortable!";
+};
+
+const baseFaqs = [
   {
     question: "When's the RSVP deadline?",
     answer: "Please RSVP by 15th July so we can have an accurate headcount. We can't wait to celebrate together!",
@@ -17,10 +25,6 @@ const faqs = [
   {
     question: 'Where can I park?',
     answer: "There's plenty of free parking on site.",
-  },
-  {
-    question: "What's the dress code?",
-    answer: "For the ceremony, we encourage cultural attire to honour the tradition. For the reception, the dress code is black tie — lehengas, dresses, sarees, and suits are all welcome. The main thing is that you're comfortable!",
   },
 ];
 
@@ -156,6 +160,16 @@ const AskQuestionForm = () => {
 };
 
 const FAQPage = () => {
+  const { isInvitedToReception } = useGuest();
+
+  const faqs = [
+    ...baseFaqs,
+    {
+      question: "What's the dress code?",
+      answer: getDressCodeAnswer(isInvitedToReception),
+    },
+  ];
+
   return (
     <div className="pt-16">
       <section className="py-28 md:py-36 px-6 bg-background relative overflow-hidden">
