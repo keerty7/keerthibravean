@@ -152,7 +152,7 @@ const HomePage = () => {
       </section>
 
       {/* Guest Lookup */}
-      <section id="rsvp-gate" className="py-32 md:py-44 px-6 bg-background">
+      <section id="rsvp-gate" className="py-20 md:py-28 px-6 bg-background">
         <AnimatedSection className="max-w-3xl mx-auto">
           {!isAuthenticated ? (
             <HouseholdLookup />
