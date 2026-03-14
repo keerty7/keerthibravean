@@ -2,7 +2,7 @@ import { useGuest } from '@/contexts/GuestContext';
 import AnimatedSection from '@/components/wedding/AnimatedSection';
 import MapEmbed from '@/components/wedding/MapEmbed';
 import Footer from '@/components/wedding/Footer';
-import { Car, Train, ParkingCircle, Hotel, Bus } from 'lucide-react';
+import { Car, Train, ParkingCircle, Hotel } from 'lucide-react';
 
 const TravelPage = () => {
   const { isInvitedToCeremony, isInvitedToReception } = useGuest();
