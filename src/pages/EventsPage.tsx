@@ -68,7 +68,7 @@ const EventsPage = () => {
         <section className="bg-card border-y border-border/40">
           <div className="grid md:grid-cols-2 min-h-[50vh]">
             <div className="relative min-h-[40vh] md:min-h-0">
-              <img src={coupleGarden} alt="Bravean and Keerthi" className="absolute inset-0 w-full h-full object-cover object-top" />
+              <img src={coupleGarden} alt="Bravean and Keerthi" className="absolute inset-0 w-full h-full object-cover object-[center_20%]" />
             </div>
             <AnimatedSection className="flex items-center justify-center px-8 py-16 md:px-16">
               <div className="max-w-sm text-center">
@@ -109,7 +109,7 @@ const EventsPage = () => {
                   <MapPin className="text-primary mt-1 shrink-0" size={18} />
                   <div>
                     <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">Venue</h4>
-                    <p className="font-display text-lg text-foreground mt-1">Warbrook House</p>
+                    <p className="font-display text-lg text-foreground mt-1">Warbrook House Marquee</p>
                     <p className="font-sans text-sm text-muted-foreground">The Street, Eversley, Hook RG27 0PL</p>
                   </div>
                 </div>
@@ -118,8 +118,8 @@ const EventsPage = () => {
                   <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium mb-6">Evening Schedule</h4>
                   <div className="space-y-5">
                     {[
-                      { time: '5:00 PM – 7:00 PM', event: 'Canapés & Welcome Drinks', desc: 'Mingle and enjoy canapés on the terrace' },
-                      { time: '7:00 PM – 9:30 PM', event: 'Wedding Dinner', desc: 'Three-course dinner in the grand hall' },
+                      { time: '5:00 PM – 7:00 PM', event: 'Canapés & Welcome Drinks', desc: 'Mingle and enjoy canapés in the marquee' },
+                      { time: '7:00 PM – 9:30 PM', event: 'Wedding Dinner', desc: 'Three-course dinner in the marquee' },
                       { time: '9:30 PM onwards', event: 'Dance Floor Opens', desc: 'Dance the night away with us' },
                     ].map((item, i) => (
                       <div key={i} className="flex gap-4 items-start pl-5 border-l border-primary/40">
