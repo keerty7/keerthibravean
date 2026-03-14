@@ -60,23 +60,27 @@ const RegistryPage = () => {
           ))}
         </div>
 
-        {/* Photo Break */}
-        <div className="relative h-[40vh] md:h-[50vh] overflow-hidden my-20 max-w-5xl mx-auto">
-          <img src={gallery4} alt="Bravean and Keerthi" className="w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-black/10" />
-        </div>
+      </section>
 
-        <AnimatedSection className="max-w-5xl mx-auto">
-          <div className="bg-card border border-border p-10 md:p-14 text-center">
-            <h3 className="font-display text-2xl text-foreground mb-4">A Personal Note</h3>
-            <p className="font-sans text-sm text-muted-foreground max-w-lg mx-auto leading-[1.9]">
-              We are so grateful for your love and support as we begin this new chapter together. 
-              Whether you choose to give a gift or simply share in our joy, your presence means 
-              everything to us. Thank you from the bottom of our hearts.
-            </p>
-            <p className="font-display text-lg italic text-primary mt-8">Bravean & Keerthi</p>
+      {/* Photo + Personal Note Split */}
+      <section className="bg-card border-y border-border/40">
+        <div className="grid md:grid-cols-2 min-h-[50vh]">
+          <div className="relative min-h-[40vh] md:min-h-0 order-last md:order-first">
+            <img src={gallery4} alt="Bravean and Keerthi" className="absolute inset-0 w-full h-full object-cover" />
           </div>
-        </AnimatedSection>
+          <AnimatedSection className="flex items-center justify-center px-8 py-16 md:px-16">
+            <div className="max-w-sm text-center">
+              <h3 className="font-display text-2xl text-foreground mb-4">A Personal Note</h3>
+              <div className="w-12 h-px bg-primary mx-auto mb-6" />
+              <p className="font-sans text-sm text-muted-foreground leading-[1.9]">
+                We are so grateful for your love and support as we begin this new chapter together. 
+                Whether you choose to give a gift or simply share in our joy, your presence means 
+                everything to us. Thank you from the bottom of our hearts.
+              </p>
+              <p className="font-display text-lg italic text-primary mt-8">Bravean & Keerthi</p>
+            </div>
+          </AnimatedSection>
+        </div>
       </section>
 
       <Footer />

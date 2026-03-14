@@ -146,7 +146,9 @@ const HomePage = () => {
               </div>
             </div>
           )}
-        </AnimatedSection>
+            </AnimatedSection>
+          </div>
+        </div>
       </section>
 
       <Footer />
