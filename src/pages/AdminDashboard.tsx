@@ -186,7 +186,7 @@ const AdminDashboard = () => {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
     } else {
       toast({ title: 'Success', description: 'Guest added' });
-      setNewGuest({ first_name: '', last_name: '', email: '', group_name: '', guest_type: 'wedding', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false });
+      setNewGuest({ first_name: '', last_name: '', email: '', phone: '', group_name: '', guest_type: 'wedding', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false });
       setShowAddRow(false);
       fetchData();
     }
