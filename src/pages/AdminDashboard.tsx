@@ -366,6 +366,25 @@ const AdminDashboard = () => {
                 </tr>
               </thead>
               <tbody>
+                {showAddRow && (
+                  <tr className="border-t border-border font-sans text-sm bg-muted/30">
+                    <td className="p-2">
+                      <div className="flex gap-1">
+                        <Input value={newGuest.first_name} onChange={e => setNewGuest(p => ({ ...p, first_name: e.target.value }))} placeholder="First" className="h-8 text-xs bg-card" />
+                        <Input value={newGuest.last_name} onChange={e => setNewGuest(p => ({ ...p, last_name: e.target.value }))} placeholder="Last" className="h-8 text-xs bg-card" />
+                      </div>
+                    </td>
+                    <td className="p-2"><Input value={newGuest.group_name} onChange={e => setNewGuest(p => ({ ...p, group_name: e.target.value }))} placeholder="Household" className="h-8 text-xs bg-card" /></td>
+                    <td className="p-2"><Input value={newGuest.email} onChange={e => setNewGuest(p => ({ ...p, email: e.target.value }))} placeholder="Email" className="h-8 text-xs bg-card" /></td>
+                    <td className="p-2"><button onClick={() => setNewGuest(p => ({ ...p, invited_to_ceremony: !p.invited_to_ceremony }))} className={`px-2 py-1 rounded text-xs font-medium ${newGuest.invited_to_ceremony ? 'bg-accent/20 text-accent' : 'bg-muted text-muted-foreground'}`}>{newGuest.invited_to_ceremony ? '✓ Yes' : '✗ No'}</button></td>
+                    <td className="p-2"><button onClick={() => setNewGuest(p => ({ ...p, invited_to_reception: !p.invited_to_reception }))} className={`px-2 py-1 rounded text-xs font-medium ${newGuest.invited_to_reception ? 'bg-accent/20 text-accent' : 'bg-muted text-muted-foreground'}`}>{newGuest.invited_to_reception ? '✓ Yes' : '✗ No'}</button></td>
+                    <td className="p-2"></td>
+                    <td className="p-2 flex gap-1">
+                      <Button size="sm" variant="default" className="h-7 text-xs" onClick={addGuest}>Save</Button>
+                      <Button size="sm" variant="ghost" className="h-7 text-xs" onClick={() => setShowAddRow(false)}>Cancel</Button>
+                    </td>
+                  </tr>
+                )}
                 {filteredGuests.map(g => (
                   <tr key={g.id} className="border-t border-border font-sans text-sm">
                     <td className="p-3 font-medium">{g.first_name} {g.last_name}</td>
