@@ -270,6 +270,9 @@ const AdminDashboard = () => {
                   <Upload size={14} className="mr-1" /> Import CSV
                 </Button>
                 <input ref={fileInputRef} type="file" accept=".csv" className="hidden" onChange={handleCSVUpload} />
+                <Button variant="outline" size="sm" onClick={() => setShowAddRow(true)}>
+                  <Plus size={14} className="mr-1" /> Add Guest
+                </Button>
               </>
             )}
             <Button variant="outline" size="sm" onClick={() => exportCSV(tab === 'guests' ? guests : rsvps, `${tab}.csv`)}>
