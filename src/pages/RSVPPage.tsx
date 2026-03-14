@@ -284,7 +284,7 @@ const RSVPPage = () => {
             ))}
 
             <div>
-              <label className="font-sans text-[10px] tracking-[0.2em] uppercase text-foreground mb-2 block">Additional Notes</label>
+              <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Additional Notes</label>
               <Textarea value={notes} onChange={e => setNotes(e.target.value)} placeholder="Any other information you'd like us to know" className="bg-card border-border" rows={3} />
             </div>
 
