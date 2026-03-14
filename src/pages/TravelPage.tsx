@@ -139,7 +139,7 @@ const TravelPage = () => {
                   <div>
                     <div className="flex items-start gap-5 mb-7">
                       <IconBadge><Hotel className="text-primary" size={16} /></IconBadge>
-                      <h4 className="font-sans text-[10px] tracking-[0.25em] uppercase text-foreground font-medium mt-3">Recommended Hotels</h4>
+                      <h4 className="font-sans text-xs tracking-[0.25em] uppercase text-foreground font-medium mt-3">Recommended Hotels</h4>
                     </div>
                     <div className="space-y-3 ml-[60px]">
                       {[
