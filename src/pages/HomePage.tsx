@@ -44,7 +44,7 @@ const HomePage = () => {
             initial={{ opacity: 0, letterSpacing: '0.2em' }}
             animate={{ opacity: 1, letterSpacing: '0.6em' }}
             transition={{ delay: 0.3, duration: 1.8, ease: 'easeOut' }}
-            className="font-sans text-[10px] md:text-xs uppercase text-white/50 mb-10"
+            className="font-sans text-[10px] md:text-xs font-semibold uppercase text-white/70 mb-10"
           >
             Together with their families
           </motion.p>
@@ -78,10 +78,10 @@ const HomePage = () => {
             transition={{ delay: 1.6, duration: 1.2 }}
             className="mt-14"
           >
-            <p className="font-sans text-xs md:text-sm tracking-[0.5em] uppercase text-white/60">
+            <p className="font-sans text-xs md:text-sm font-semibold tracking-[0.5em] uppercase text-white/80">
               27th October 2026
             </p>
-            <p className="font-sans text-[10px] tracking-[0.35em] uppercase text-white/30 mt-3">
+            <p className="font-sans text-[10px] font-medium tracking-[0.35em] uppercase text-white/50 mt-3">
               Oshwal Centre · Potters Bar
             </p>
           </motion.div>
@@ -104,15 +104,6 @@ const HomePage = () => {
       <section className="py-32 md:py-44 px-6 bg-background relative overflow-hidden">
         <div className="absolute top-0 left-0 right-0 h-40 bg-gradient-to-b from-foreground/[0.02] to-transparent" />
         <AnimatedSection className="max-w-2xl mx-auto text-center relative z-10">
-          <motion.p
-            initial={{ opacity: 0, letterSpacing: '0.3em' }}
-            whileInView={{ opacity: 1, letterSpacing: '0.6em' }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2 }}
-            className="font-sans text-[10px] uppercase text-primary mb-7"
-          >
-            Our Wedding
-          </motion.p>
           <h2 className="font-display text-4xl md:text-6xl text-foreground leading-tight mb-12">
             Our Love Story
           </h2>
