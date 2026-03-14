@@ -32,7 +32,7 @@ const WeddingNav = () => {
   const isHome = location.pathname === '/';
   const navBg = scrolled || !isHome
     ? 'bg-background/80 backdrop-blur-2xl border-b border-gold-light/15 shadow-sm'
-    : 'bg-background/10 backdrop-blur-md';
+    : 'bg-transparent';
   const textColor = scrolled || !isHome ? 'text-foreground' : 'text-primary-foreground';
   const mutedColor = scrolled || !isHome ? 'text-muted-foreground' : 'text-primary-foreground/60';
 
