@@ -188,7 +188,7 @@ const EventsPage = () => {
 
                 <AnimatedSection delay={0.35} direction="left">
                   <div>
-                    <h4 className="font-sans text-[10px] tracking-[0.25em] uppercase text-muted-foreground font-medium mb-7">Evening Schedule</h4>
+                    <h4 className="font-sans text-xs tracking-[0.25em] uppercase text-muted-foreground font-medium mb-7">Evening Schedule</h4>
                     <div className="space-y-6">
                       {[
                         { time: '5:00 PM – 7:00 PM', event: 'Canapés & Welcome Drinks', desc: 'Mingle and enjoy canapés in the marquee' },
