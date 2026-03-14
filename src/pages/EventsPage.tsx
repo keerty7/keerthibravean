@@ -178,7 +178,7 @@ const EventsPage = () => {
                     <div className="flex items-start gap-5">
                       <IconBadge>{item.icon}</IconBadge>
                       <div>
-                        <h4 className="font-sans text-[10px] tracking-[0.25em] uppercase text-muted-foreground font-medium">{item.title}</h4>
+                        <h4 className="font-sans text-xs tracking-[0.25em] uppercase text-muted-foreground font-medium">{item.title}</h4>
                         <p className="font-display text-lg text-foreground mt-1.5">{item.main}</p>
                         <p className="font-sans text-sm text-muted-foreground mt-0.5 leading-relaxed">{item.sub}</p>
                       </div>
