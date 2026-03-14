@@ -11,6 +11,7 @@ type Guest = {
   first_name: string;
   last_name: string;
   email: string | null;
+  phone: string | null;
   guest_type: 'wedding' | 'reception';
   invitation_code: string | null;
   group_name: string | null;
