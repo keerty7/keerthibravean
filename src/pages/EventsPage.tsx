@@ -86,7 +86,15 @@ const EventsPage = () => {
               </div>
 
               <AnimatedSection direction="right">
-                <MapEmbed query="Oshwal Centre, Coopers Lane Road, Potters Bar EN6 4DG" title="Oshwal Centre" />
+                <motion.img
+                  src={oshwalCentre}
+                  alt="Oshwal Centre"
+                  className="w-full h-64 md:h-80 object-cover rounded-lg shadow-lg"
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.2, ease: [0.25, 0.4, 0.25, 1] }}
+                />
               </AnimatedSection>
             </div>
           </AnimatedSection>
