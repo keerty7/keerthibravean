@@ -186,6 +186,7 @@ const AdminDashboard = () => {
     }
   };
 
+  const deleteRsvp = async (id: string) => {
     await supabase.from('rsvps').delete().eq('id', id);
     fetchData();
   };
