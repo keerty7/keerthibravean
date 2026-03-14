@@ -12,6 +12,7 @@ import TravelPage from "./pages/TravelPage";
 import RegistryPage from "./pages/RegistryPage";
 import RSVPPage from "./pages/RSVPPage";
 import FAQPage from "./pages/FAQPage";
+import GalleryPage from "./pages/GalleryPage";
 
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
