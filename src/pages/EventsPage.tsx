@@ -201,7 +201,7 @@ const EventsPage = () => {
                           whileInView={{ opacity: 1, x: 0 }}
                           viewport={{ once: true }}
                           transition={{ delay: 0.4 + i * 0.12, duration: 0.7, ease: [0.25, 0.4, 0.25, 1] }}
-                          className="group flex gap-4 items-start pl-6 border-l-2 border-primary/20 hover:border-primary/60 transition-all duration-500"
+                          className="group flex gap-4 items-start pl-6 border-l-2 border-gold/20 hover:border-gold/60 transition-all duration-500"
                         >
                           <div>
                             <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-primary/80 font-medium group-hover:text-primary transition-colors duration-300">{item.time}</p>
