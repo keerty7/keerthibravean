@@ -26,14 +26,14 @@ const TravelPage = () => {
                 whileInView={{ opacity: 1, letterSpacing: '0.6em' }}
                 viewport={{ once: true }}
                 transition={{ duration: 1.2 }}
-                className="font-sans text-[10px] uppercase text-primary mb-5"
+                className="font-sans text-xs uppercase text-gold mb-5 font-medium"
               >
                 Getting There
               </motion.p>
               <h2 className="font-display text-4xl md:text-6xl text-foreground">Ceremony Travel</h2>
               <p className="font-sans text-sm text-muted-foreground/70 mt-4">Getting to Oshwal Centre</p>
               <div className="divider-ornament max-w-[200px] mx-auto mt-8">
-                <span className="font-display text-primary/60 italic text-xs">✦</span>
+                <span className="font-display text-gold/60 italic text-sm">✦</span>
               </div>
             </div>
 
@@ -60,7 +60,7 @@ const TravelPage = () => {
                     <div className="flex items-start gap-5">
                       <IconBadge>{item.icon}</IconBadge>
                       <div>
-                        <h4 className="font-sans text-[10px] tracking-[0.25em] uppercase text-foreground font-medium">{item.title}</h4>
+                        <h4 className="font-sans text-xs tracking-[0.25em] uppercase text-foreground font-medium">{item.title}</h4>
                         <p className="font-sans text-sm text-muted-foreground mt-1.5 leading-[1.9]">{item.desc}</p>
                       </div>
                     </div>
@@ -85,14 +85,14 @@ const TravelPage = () => {
                 whileInView={{ opacity: 1, letterSpacing: '0.6em' }}
                 viewport={{ once: true }}
                 transition={{ duration: 1.2 }}
-                className="font-sans text-[10px] uppercase text-primary mb-5"
+                className="font-sans text-xs uppercase text-gold mb-5 font-medium"
               >
                 Reception
               </motion.p>
               <h2 className="font-display text-4xl md:text-6xl text-foreground">Reception Travel</h2>
               <p className="font-sans text-sm text-muted-foreground/70 mt-4">Getting to Warbrook House</p>
               <div className="divider-ornament max-w-[200px] mx-auto mt-8">
-                <span className="font-display text-primary/60 italic text-xs">✦</span>
+                <span className="font-display text-gold/60 italic text-sm">✦</span>
               </div>
             </div>
 
@@ -102,7 +102,7 @@ const TravelPage = () => {
                   <div className="flex items-start gap-5">
                     <IconBadge><Car className="text-primary" size={16} /></IconBadge>
                     <div>
-                      <h4 className="font-sans text-[10px] tracking-[0.25em] uppercase text-foreground font-medium">By Car</h4>
+                      <h4 className="font-sans text-xs tracking-[0.25em] uppercase text-foreground font-medium">By Car</h4>
                       <p className="font-sans text-sm text-muted-foreground mt-1.5 leading-[1.9]">
                         From the M3, take Junction 4A and follow the A327 towards Eversley. Approximately 1 hour from central London.
                       </p>
@@ -114,7 +114,7 @@ const TravelPage = () => {
                   <div className="flex items-start gap-5">
                     <IconBadge><Train className="text-primary" size={16} /></IconBadge>
                     <div>
-                      <h4 className="font-sans text-[10px] tracking-[0.25em] uppercase text-foreground font-medium">Public Transport</h4>
+                      <h4 className="font-sans text-xs tracking-[0.25em] uppercase text-foreground font-medium">Public Transport</h4>
                       <p className="font-sans text-sm text-muted-foreground mt-1.5 leading-[1.9]">
                         The nearest station is Winchfield (South Western Railway from London Waterloo, approx. 45 minutes). 
                         A taxi from the station takes approximately 10 minutes.
@@ -127,7 +127,7 @@ const TravelPage = () => {
                   <div className="flex items-start gap-5">
                     <IconBadge><ParkingCircle className="text-primary" size={16} /></IconBadge>
                     <div>
-                      <h4 className="font-sans text-[10px] tracking-[0.25em] uppercase text-foreground font-medium">Parking</h4>
+                      <h4 className="font-sans text-xs tracking-[0.25em] uppercase text-foreground font-medium">Parking</h4>
                       <p className="font-sans text-sm text-muted-foreground mt-1.5 leading-[1.9]">
                         There's plenty of free parking on site.
                       </p>
@@ -139,7 +139,7 @@ const TravelPage = () => {
                   <div>
                     <div className="flex items-start gap-5 mb-7">
                       <IconBadge><Hotel className="text-primary" size={16} /></IconBadge>
-                      <h4 className="font-sans text-[10px] tracking-[0.25em] uppercase text-foreground font-medium mt-3">Recommended Hotels</h4>
+                      <h4 className="font-sans text-xs tracking-[0.25em] uppercase text-foreground font-medium mt-3">Recommended Hotels</h4>
                     </div>
                     <div className="space-y-3 ml-[60px]">
                       {[
@@ -153,7 +153,7 @@ const TravelPage = () => {
                           whileInView={{ opacity: 1, y: 0 }}
                           viewport={{ once: true }}
                           transition={{ delay: 0.4 + i * 0.1, duration: 0.6 }}
-                          className="p-5 bg-background/80 border border-border/50 hover:border-primary/30 transition-all duration-500"
+                          className="p-5 bg-background/80 border border-gold-light/40 hover:border-gold/40 transition-all duration-500"
                         >
                           <h5 className="font-display text-base text-foreground">{hotel.name}</h5>
                           <p className="font-sans text-sm text-muted-foreground mt-1">{hotel.desc}</p>

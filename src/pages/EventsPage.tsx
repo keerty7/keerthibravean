@@ -28,14 +28,14 @@ const EventsPage = () => {
                 whileInView={{ opacity: 1, letterSpacing: '0.6em' }}
                 viewport={{ once: true }}
                 transition={{ duration: 1.2 }}
-                className="font-sans text-[10px] uppercase text-primary mb-5"
+                className="font-sans text-xs uppercase text-gold mb-5 font-medium"
               >
                 Ceremony
               </motion.p>
               <h2 className="font-display text-4xl md:text-6xl text-foreground">Hindu Wedding Ceremony</h2>
               <p className="font-display text-lg italic text-muted-foreground/70 mt-4">Thirumanam</p>
               <div className="divider-ornament max-w-[200px] mx-auto mt-8">
-                <span className="font-display text-primary/60 italic text-xs">✦</span>
+                <span className="font-display text-gold/60 italic text-sm">✦</span>
               </div>
             </div>
 
@@ -65,7 +65,7 @@ const EventsPage = () => {
                     <div className="flex items-start gap-5">
                       <IconBadge>{item.icon}</IconBadge>
                       <div>
-                        <h4 className="font-sans text-[10px] tracking-[0.25em] uppercase text-muted-foreground font-medium">{item.title}</h4>
+                        <h4 className="font-sans text-xs tracking-[0.25em] uppercase text-muted-foreground font-medium">{item.title}</h4>
                         <p className="font-display text-lg text-foreground mt-1.5">{item.main}</p>
                         <p className="font-sans text-sm text-muted-foreground mt-0.5 leading-relaxed">{item.sub}</p>
                       </div>
@@ -113,13 +113,13 @@ const EventsPage = () => {
                   whileInView={{ opacity: 1, letterSpacing: '0.6em' }}
                   viewport={{ once: true }}
                   transition={{ duration: 1.2 }}
-                  className="font-sans text-[10px] uppercase text-primary mb-6"
+                  className="font-sans text-xs uppercase text-gold mb-6 font-medium"
                 >
                   A Few Days Later
                 </motion.p>
                 <h3 className="font-display text-3xl md:text-4xl text-foreground mb-6 leading-snug">Join Us to Celebrate</h3>
                 <div className="divider-ornament max-w-[100px] mx-auto mb-6">
-                  <span className="font-display text-primary/60 italic text-xs">✦</span>
+                  <span className="font-display text-gold/60 italic text-sm">✦</span>
                 </div>
                 <p className="font-sans text-sm text-muted-foreground leading-[1.9]">
                   We invite you to an evening of dinner, dancing, and celebration.
@@ -141,14 +141,14 @@ const EventsPage = () => {
                 whileInView={{ opacity: 1, letterSpacing: '0.6em' }}
                 viewport={{ once: true }}
                 transition={{ duration: 1.2 }}
-                className="font-sans text-[10px] uppercase text-primary mb-5"
+                className="font-sans text-xs uppercase text-gold mb-5 font-medium"
               >
                 Reception
               </motion.p>
               <h2 className="font-display text-4xl md:text-6xl text-foreground">Wedding Reception</h2>
               <p className="font-display text-lg italic text-muted-foreground/70 mt-4">An Evening Celebration</p>
               <div className="divider-ornament max-w-[200px] mx-auto mt-8">
-                <span className="font-display text-primary/60 italic text-xs">✦</span>
+                <span className="font-display text-gold/60 italic text-sm">✦</span>
               </div>
             </div>
 
@@ -178,7 +178,7 @@ const EventsPage = () => {
                     <div className="flex items-start gap-5">
                       <IconBadge>{item.icon}</IconBadge>
                       <div>
-                        <h4 className="font-sans text-[10px] tracking-[0.25em] uppercase text-muted-foreground font-medium">{item.title}</h4>
+                        <h4 className="font-sans text-xs tracking-[0.25em] uppercase text-muted-foreground font-medium">{item.title}</h4>
                         <p className="font-display text-lg text-foreground mt-1.5">{item.main}</p>
                         <p className="font-sans text-sm text-muted-foreground mt-0.5 leading-relaxed">{item.sub}</p>
                       </div>
@@ -188,7 +188,7 @@ const EventsPage = () => {
 
                 <AnimatedSection delay={0.35} direction="left">
                   <div>
-                    <h4 className="font-sans text-[10px] tracking-[0.25em] uppercase text-muted-foreground font-medium mb-7">Evening Schedule</h4>
+                    <h4 className="font-sans text-xs tracking-[0.25em] uppercase text-muted-foreground font-medium mb-7">Evening Schedule</h4>
                     <div className="space-y-6">
                       {[
                         { time: '5:00 PM – 7:00 PM', event: 'Canapés & Welcome Drinks', desc: 'Mingle and enjoy canapés in the marquee' },
@@ -201,10 +201,10 @@ const EventsPage = () => {
                           whileInView={{ opacity: 1, x: 0 }}
                           viewport={{ once: true }}
                           transition={{ delay: 0.4 + i * 0.12, duration: 0.7, ease: [0.25, 0.4, 0.25, 1] }}
-                          className="group flex gap-4 items-start pl-6 border-l-2 border-primary/20 hover:border-primary/60 transition-all duration-500"
+                          className="group flex gap-4 items-start pl-6 border-l-2 border-gold/20 hover:border-gold/60 transition-all duration-500"
                         >
                           <div>
-                            <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-primary/80 font-medium group-hover:text-primary transition-colors duration-300">{item.time}</p>
+                            <p className="font-sans text-xs tracking-[0.2em] uppercase text-gold/80 font-medium group-hover:text-gold transition-colors duration-300">{item.time}</p>
                             <p className="font-display text-base text-foreground mt-1">{item.event}</p>
                             <p className="font-sans text-sm text-muted-foreground">{item.desc}</p>
                           </div>

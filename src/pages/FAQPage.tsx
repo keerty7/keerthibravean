@@ -99,7 +99,7 @@ const AskQuestionForm = () => {
             whileInView={{ opacity: 1, letterSpacing: '0.6em' }}
             viewport={{ once: true }}
             transition={{ duration: 1.2 }}
-            className="font-sans text-[10px] uppercase text-primary mb-5"
+            className="font-sans text-xs uppercase text-gold mb-5 font-medium"
           >
             Still curious?
           </motion.p>
@@ -110,7 +110,7 @@ const AskQuestionForm = () => {
 
         <form onSubmit={handleSubmit} className="max-w-lg mx-auto space-y-6">
           <div>
-            <label htmlFor="faq-name" className="block font-sans text-[10px] tracking-[0.3em] uppercase text-muted-foreground mb-3">
+            <label htmlFor="faq-name" className="block font-sans text-xs tracking-[0.3em] uppercase text-muted-foreground mb-3 font-medium">
               Your Name
             </label>
             <input
@@ -125,7 +125,7 @@ const AskQuestionForm = () => {
             />
           </div>
           <div>
-            <label htmlFor="faq-question" className="block font-sans text-[10px] tracking-[0.3em] uppercase text-muted-foreground mb-3">
+            <label htmlFor="faq-question" className="block font-sans text-xs tracking-[0.3em] uppercase text-muted-foreground mb-3 font-medium">
               Your Question
             </label>
             <textarea
@@ -143,9 +143,9 @@ const AskQuestionForm = () => {
             <button
               type="submit"
               disabled={sending || !name.trim() || !question.trim()}
-              className="inline-flex items-center gap-3 px-10 py-4 border border-primary/40 bg-primary/5 hover:bg-primary/10 hover:border-primary/60 text-foreground font-sans text-[10px] tracking-[0.3em] uppercase transition-all duration-500 disabled:opacity-30 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-3 px-10 py-4 border border-gold/40 bg-gold/5 hover:bg-gold/10 hover:border-gold/60 text-foreground font-sans text-xs tracking-[0.3em] uppercase transition-all duration-500 disabled:opacity-30 disabled:cursor-not-allowed font-medium"
             >
-              <Send size={14} className="text-primary" />
+              <Send size={14} className="text-gold" />
               Send Question
             </button>
           </div>
@@ -166,13 +166,13 @@ const FAQPage = () => {
             whileInView={{ opacity: 1, letterSpacing: '0.6em' }}
             viewport={{ once: true }}
             transition={{ duration: 1.2 }}
-            className="font-sans text-[10px] uppercase text-primary mb-5"
+            className="font-sans text-xs uppercase text-gold mb-5 font-medium"
           >
             Information
           </motion.p>
           <h2 className="font-display text-4xl md:text-6xl text-foreground">FAQs</h2>
           <div className="divider-ornament max-w-[200px] mx-auto mt-8">
-            <span className="font-display text-primary/60 italic text-xs">✦</span>
+            <span className="font-display text-gold/60 italic text-sm">✦</span>
           </div>
         </AnimatedSection>
 

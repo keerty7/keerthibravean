@@ -15,13 +15,13 @@ const RegistryPage = () => {
             whileInView={{ opacity: 1, letterSpacing: '0.6em' }}
             viewport={{ once: true }}
             transition={{ duration: 1.2 }}
-            className="font-sans text-[10px] uppercase text-primary mb-5"
+            className="font-sans text-xs uppercase text-gold mb-5 font-medium"
           >
             Gifts
           </motion.p>
           <h2 className="font-display text-4xl md:text-6xl text-foreground mb-4">Gift Registry</h2>
           <div className="divider-ornament max-w-[200px] mx-auto mb-10">
-            <span className="font-display text-primary/60 italic text-xs">✦</span>
+            <span className="font-display text-gold/60 italic text-sm">✦</span>
           </div>
           <p className="font-sans text-sm text-muted-foreground max-w-xl mx-auto mb-20 leading-[2]">
             Your presence at our wedding is the greatest gift of all. However, if you wish to 
@@ -46,7 +46,7 @@ const RegistryPage = () => {
               href="https://prezola.com/buy/view/274287"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 px-10 py-4 bg-foreground text-background hover:bg-foreground/90 transition-all duration-500 font-sans text-[10px] tracking-[0.3em] uppercase group"
+              className="inline-flex items-center justify-center gap-2.5 px-10 py-4 bg-foreground text-background hover:bg-foreground/90 transition-all duration-500 font-sans text-xs tracking-[0.3em] uppercase group font-medium"
             >
               Contribute <ExternalLink size={12} className="group-hover:translate-x-0.5 transition-transform duration-300" />
             </a>
@@ -71,7 +71,7 @@ const RegistryPage = () => {
             <div className="max-w-xs text-center">
               <h3 className="font-display text-3xl text-foreground mb-6">A Personal Note</h3>
               <div className="divider-ornament max-w-[100px] mx-auto mb-7">
-                <span className="font-display text-primary/60 italic text-xs">✦</span>
+                <span className="font-display text-gold/60 italic text-sm">✦</span>
               </div>
               <p className="font-sans text-sm text-muted-foreground leading-[2]">
                 We are so grateful for your love and support as we begin this new chapter together. 

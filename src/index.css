@@ -140,7 +140,7 @@
   .divider-ornament::after {
     content: '';
     @apply h-px flex-1;
-    background-color: hsl(var(--gold-light));
+    background: linear-gradient(90deg, transparent, hsl(var(--gold)), transparent);
   }
 
   .section-padding {

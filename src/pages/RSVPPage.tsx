@@ -212,7 +212,7 @@ const RSVPPage = () => {
             <Button
               variant="outline"
               onClick={() => setStep('respond')}
-              className="font-sans text-[10px] tracking-[0.2em] uppercase"
+              className="font-sans text-xs tracking-[0.2em] uppercase font-medium"
             >
               <Pencil size={14} className="mr-2" /> Update Responses
             </Button>
@@ -229,7 +229,7 @@ const RSVPPage = () => {
       <section className="py-24 md:py-32 px-6 bg-background">
         <AnimatedSection className="max-w-2xl mx-auto">
           <div className="text-center mb-14">
-            <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-4">Respond</p>
+            <p className="font-sans text-xs tracking-[0.5em] uppercase text-muted-foreground mb-4 font-medium">Respond</p>
             <h2 className="font-display text-4xl md:text-5xl text-foreground mb-4">RSVP</h2>
             <p className="font-sans text-sm text-muted-foreground">
               Kindly respond by 15th July 2026
@@ -239,7 +239,7 @@ const RSVPPage = () => {
           <form onSubmit={handleSubmit} className="space-y-8">
 
             <div>
-              <label className="font-sans text-[10px] tracking-[0.2em] uppercase text-foreground mb-2 block">Contact Email</label>
+              <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Contact Email</label>
               <Input type="email" required value={contactEmail} onChange={e => setContactEmail(e.target.value)} placeholder="For confirmation" className="bg-card border-border h-11" />
             </div>
 
@@ -249,11 +249,11 @@ const RSVPPage = () => {
 
                 {isInvitedToCeremony && (
                   <div>
-                    <label className="font-sans text-[10px] tracking-[0.2em] uppercase text-foreground mb-2 block">Wedding Ceremony</label>
+                    <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Wedding Ceremony</label>
                     <div className="flex gap-2">
                       {['Attending', 'Not Attending'].map(opt => (
                         <button key={opt} type="button" onClick={() => updateMember(i, 'attending_ceremony', opt)}
-                          className={`flex-1 py-2.5 border font-sans text-[10px] tracking-[0.1em] uppercase transition-all duration-300 ${
+                           className={`flex-1 py-2.5 border font-sans text-xs tracking-[0.1em] uppercase transition-all duration-300 font-medium ${
                             member.attending_ceremony === opt ? 'bg-foreground text-background border-foreground' : 'bg-card border-border text-foreground hover:border-foreground'
                           }`}>{opt}</button>
                       ))}
@@ -263,11 +263,11 @@ const RSVPPage = () => {
 
                 {isInvitedToReception && (
                   <div>
-                    <label className="font-sans text-[10px] tracking-[0.2em] uppercase text-foreground mb-2 block">Wedding Reception</label>
+                    <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Wedding Reception</label>
                     <div className="flex gap-2">
                       {['Attending', 'Not Attending'].map(opt => (
                         <button key={opt} type="button" onClick={() => updateMember(i, 'attending_reception', opt)}
-                          className={`flex-1 py-2.5 border font-sans text-[10px] tracking-[0.1em] uppercase transition-all duration-300 ${
+                          className={`flex-1 py-2.5 border font-sans text-xs tracking-[0.1em] uppercase transition-all duration-300 font-medium ${
                             member.attending_reception === opt ? 'bg-foreground text-background border-foreground' : 'bg-card border-border text-foreground hover:border-foreground'
                           }`}>{opt}</button>
                       ))}
@@ -276,7 +276,7 @@ const RSVPPage = () => {
                 )}
 
                 <div>
-                  <label className="font-sans text-[10px] tracking-[0.2em] uppercase text-foreground mb-2 block">Dietary Requirements</label>
+                  <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Dietary Requirements</label>
                   <Textarea value={member.dietary_restrictions} onChange={e => updateMember(i, 'dietary_restrictions', e.target.value)}
                     placeholder="Allergies or dietary requirements" className="bg-card border-border" rows={2} />
                 </div>
@@ -284,12 +284,12 @@ const RSVPPage = () => {
             ))}
 
             <div>
-              <label className="font-sans text-[10px] tracking-[0.2em] uppercase text-foreground mb-2 block">Additional Notes</label>
+              <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Additional Notes</label>
               <Textarea value={notes} onChange={e => setNotes(e.target.value)} placeholder="Any other information you'd like us to know" className="bg-card border-border" rows={3} />
             </div>
 
             <Button type="submit" disabled={submitting}
-              className="w-full py-6 bg-foreground text-background hover:bg-foreground/90 font-sans text-[10px] tracking-[0.3em] uppercase">
+              className="w-full py-6 bg-foreground text-background hover:bg-foreground/90 font-sans text-xs tracking-[0.3em] uppercase font-medium">
               {submitting ? 'Submitting...' : existingRsvpId ? 'Update RSVP' : `Submit RSVP for ${household.guests.length} ${household.guests.length === 1 ? 'Guest' : 'Guests'}`}
             </Button>
           </form>
