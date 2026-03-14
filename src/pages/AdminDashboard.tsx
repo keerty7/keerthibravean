@@ -4,7 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { LogOut, Upload, Download, Trash2, Search, ChevronDown, ChevronRight } from 'lucide-react';
+import { LogOut, Upload, Download, Trash2, Search, ChevronDown, ChevronRight, Plus } from 'lucide-react';
 
 type Guest = {
   id: string;
@@ -52,6 +52,8 @@ const AdminDashboard = () => {
   const [filterType, setFilterType] = useState<'all' | 'wedding' | 'reception'>('all');
   const [expandedRsvp, setExpandedRsvp] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const [showAddRow, setShowAddRow] = useState(false);
+  const [newGuest, setNewGuest] = useState({ first_name: '', last_name: '', email: '', group_name: '', guest_type: 'wedding' as 'wedding' | 'reception', invited_to_ceremony: true, invited_to_reception: false });
   const fileInputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -160,6 +162,30 @@ const AdminDashboard = () => {
     }
   };
 
+  const addGuest = async () => {
+    if (!newGuest.first_name.trim() || !newGuest.last_name.trim()) {
+      toast({ title: 'Error', description: 'First and last name are required', variant: 'destructive' });
+      return;
+    }
+    const { error } = await supabase.from('guests').insert({
+      first_name: newGuest.first_name.trim(),
+      last_name: newGuest.last_name.trim(),
+      email: newGuest.email.trim() || null,
+      group_name: newGuest.group_name.trim() || null,
+      guest_type: newGuest.guest_type,
+      invited_to_ceremony: newGuest.invited_to_ceremony,
+      invited_to_reception: newGuest.invited_to_reception,
+    });
+    if (error) {
+      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+    } else {
+      toast({ title: 'Success', description: 'Guest added' });
+      setNewGuest({ first_name: '', last_name: '', email: '', group_name: '', guest_type: 'wedding', invited_to_ceremony: true, invited_to_reception: false });
+      setShowAddRow(false);
+      fetchData();
+    }
+  };
+
   const deleteRsvp = async (id: string) => {
     await supabase.from('rsvps').delete().eq('id', id);
     fetchData();
@@ -244,6 +270,9 @@ const AdminDashboard = () => {
                   <Upload size={14} className="mr-1" /> Import CSV
                 </Button>
                 <input ref={fileInputRef} type="file" accept=".csv" className="hidden" onChange={handleCSVUpload} />
+                <Button variant="outline" size="sm" onClick={() => setShowAddRow(true)}>
+                  <Plus size={14} className="mr-1" /> Add Guest
+                </Button>
               </>
             )}
             <Button variant="outline" size="sm" onClick={() => exportCSV(tab === 'guests' ? guests : rsvps, `${tab}.csv`)}>
@@ -337,6 +366,25 @@ const AdminDashboard = () => {
                 </tr>
               </thead>
               <tbody>
+                {showAddRow && (
+                  <tr className="border-t border-border font-sans text-sm bg-muted/30">
+                    <td className="p-2">
+                      <div className="flex gap-1">
+                        <Input value={newGuest.first_name} onChange={e => setNewGuest(p => ({ ...p, first_name: e.target.value }))} placeholder="First" className="h-8 text-xs bg-card" />
+                        <Input value={newGuest.last_name} onChange={e => setNewGuest(p => ({ ...p, last_name: e.target.value }))} placeholder="Last" className="h-8 text-xs bg-card" />
+                      </div>
+                    </td>
+                    <td className="p-2"><Input value={newGuest.group_name} onChange={e => setNewGuest(p => ({ ...p, group_name: e.target.value }))} placeholder="Household" className="h-8 text-xs bg-card" /></td>
+                    <td className="p-2"><Input value={newGuest.email} onChange={e => setNewGuest(p => ({ ...p, email: e.target.value }))} placeholder="Email" className="h-8 text-xs bg-card" /></td>
+                    <td className="p-2"><button onClick={() => setNewGuest(p => ({ ...p, invited_to_ceremony: !p.invited_to_ceremony }))} className={`px-2 py-1 rounded text-xs font-medium ${newGuest.invited_to_ceremony ? 'bg-accent/20 text-accent' : 'bg-muted text-muted-foreground'}`}>{newGuest.invited_to_ceremony ? '✓ Yes' : '✗ No'}</button></td>
+                    <td className="p-2"><button onClick={() => setNewGuest(p => ({ ...p, invited_to_reception: !p.invited_to_reception }))} className={`px-2 py-1 rounded text-xs font-medium ${newGuest.invited_to_reception ? 'bg-accent/20 text-accent' : 'bg-muted text-muted-foreground'}`}>{newGuest.invited_to_reception ? '✓ Yes' : '✗ No'}</button></td>
+                    <td className="p-2"></td>
+                    <td className="p-2 flex gap-1">
+                      <Button size="sm" variant="default" className="h-7 text-xs" onClick={addGuest}>Save</Button>
+                      <Button size="sm" variant="ghost" className="h-7 text-xs" onClick={() => setShowAddRow(false)}>Cancel</Button>
+                    </td>
+                  </tr>
+                )}
                 {filteredGuests.map(g => (
                   <tr key={g.id} className="border-t border-border font-sans text-sm">
                     <td className="p-3 font-medium">{g.first_name} {g.last_name}</td>
