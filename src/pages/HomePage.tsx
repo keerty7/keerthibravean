@@ -92,7 +92,7 @@ const HomePage = () => {
       <section className="py-32 md:py-44 px-6 bg-background relative overflow-hidden">
         <AnimatedSection className="max-w-2xl mx-auto text-center relative z-10">
           <h2 className="font-display text-4xl md:text-6xl text-foreground leading-tight mb-12">
-            Our Love Story
+            Our Story
           </h2>
           <div className="divider-ornament max-w-[200px] mx-auto mb-12">
             <span className="font-display text-gold italic text-sm">✦</span>
