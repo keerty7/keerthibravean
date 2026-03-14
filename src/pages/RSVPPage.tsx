@@ -239,7 +239,7 @@ const RSVPPage = () => {
           <form onSubmit={handleSubmit} className="space-y-8">
 
             <div>
-              <label className="font-sans text-[10px] tracking-[0.2em] uppercase text-foreground mb-2 block">Contact Email</label>
+              <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Contact Email</label>
               <Input type="email" required value={contactEmail} onChange={e => setContactEmail(e.target.value)} placeholder="For confirmation" className="bg-card border-border h-11" />
             </div>
 
