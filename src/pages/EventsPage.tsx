@@ -1,10 +1,11 @@
 import { motion } from 'framer-motion';
 import { useGuest } from '@/contexts/GuestContext';
 import AnimatedSection from '@/components/wedding/AnimatedSection';
-import MapEmbed from '@/components/wedding/MapEmbed';
 import Footer from '@/components/wedding/Footer';
 import { Clock, MapPin, Sparkles } from 'lucide-react';
 import coupleGarden from '@/assets/couple-garden.jpg';
+import oshwalCentre from '@/assets/oshwal-centre.jpg';
+import warbrookHouse from '@/assets/warbrook-house.jpg';
 
 const IconBadge = ({ children }: { children: React.ReactNode }) => (
   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/15 to-primary/5 flex items-center justify-center shrink-0 mt-0.5 ring-1 ring-primary/10">
@@ -85,7 +86,15 @@ const EventsPage = () => {
               </div>
 
               <AnimatedSection direction="right">
-                <MapEmbed query="Oshwal Centre, Coopers Lane Road, Potters Bar EN6 4DG" title="Oshwal Centre" />
+                <motion.img
+                  src={oshwalCentre}
+                  alt="Oshwal Centre"
+                  className="w-full h-64 md:h-80 object-cover rounded-lg shadow-lg"
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.2, ease: [0.25, 0.4, 0.25, 1] }}
+                />
               </AnimatedSection>
             </div>
           </AnimatedSection>
@@ -216,7 +225,15 @@ const EventsPage = () => {
               </div>
 
               <AnimatedSection direction="right">
-                <MapEmbed query="Warbrook House, Eversley, Hook RG27 0PL" title="Warbrook House" />
+                <motion.img
+                  src={warbrookHouse}
+                  alt="Warbrook House"
+                  className="w-full h-64 md:h-80 object-cover rounded-lg shadow-lg"
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.2, ease: [0.25, 0.4, 0.25, 1] }}
+                />
               </AnimatedSection>
             </div>
           </AnimatedSection>
