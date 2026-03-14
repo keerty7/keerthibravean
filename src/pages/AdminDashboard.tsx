@@ -34,7 +34,6 @@ type RSVP = {
   guest_count: number;
   submitted_at: string;
   notes: string | null;
-  invitation_sent: boolean;
 };
 
 type RsvpMember = {
