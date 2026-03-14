@@ -143,7 +143,7 @@ const AskQuestionForm = () => {
             <button
               type="submit"
               disabled={sending || !name.trim() || !question.trim()}
-              className="inline-flex items-center gap-3 px-10 py-4 border border-primary/40 bg-primary/5 hover:bg-primary/10 hover:border-primary/60 text-foreground font-sans text-[10px] tracking-[0.3em] uppercase transition-all duration-500 disabled:opacity-30 disabled:cursor-not-allowed"
+              className="inline-flex items-center gap-3 px-10 py-4 border border-gold/40 bg-gold/5 hover:bg-gold/10 hover:border-gold/60 text-foreground font-sans text-xs tracking-[0.3em] uppercase transition-all duration-500 disabled:opacity-30 disabled:cursor-not-allowed font-medium"
             >
               <Send size={14} className="text-primary" />
               Send Question
