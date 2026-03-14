@@ -276,7 +276,7 @@ const RSVPPage = () => {
                 )}
 
                 <div>
-                  <label className="font-sans text-[10px] tracking-[0.2em] uppercase text-foreground mb-2 block">Dietary Requirements</label>
+                  <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Dietary Requirements</label>
                   <Textarea value={member.dietary_restrictions} onChange={e => updateMember(i, 'dietary_restrictions', e.target.value)}
                     placeholder="Allergies or dietary requirements" className="bg-card border-border" rows={2} />
                 </div>
