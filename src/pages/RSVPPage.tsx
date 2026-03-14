@@ -25,6 +25,7 @@ const RSVPPage = () => {
   const [loadingExisting, setLoadingExisting] = useState(true);
   const [existingRsvpId, setExistingRsvpId] = useState<string | null>(null);
   const [contactEmail, setContactEmail] = useState(household?.primaryContactEmail || '');
+  const [contactPhone, setContactPhone] = useState('');
   const [notes, setNotes] = useState('');
   const [memberRsvps, setMemberRsvps] = useState<MemberRsvp[]>([]);
 
@@ -61,6 +62,7 @@ const RSVPPage = () => {
         const rsvp = rsvps[0];
         setExistingRsvpId(rsvp.id);
         setContactEmail(rsvp.email);
+        setContactPhone((rsvp as any).phone || '');
         setNotes(rsvp.notes || '');
 
         // Load member responses
@@ -111,11 +113,12 @@ const RSVPPage = () => {
         // Update existing RSVP
         await supabase.from('rsvps').update({
           email: contactEmail,
+          phone: contactPhone || null,
           guest_count: attendingCount,
           attending_ceremony: memberRsvps.some(m => m.attending_ceremony === 'Attending') ? 'Attending' : 'Not Attending',
           attending_reception: memberRsvps.some(m => m.attending_reception === 'Attending') ? 'Attending' : 'Not Attending',
           notes,
-        }).eq('id', existingRsvpId);
+        } as any).eq('id', existingRsvpId);
 
         // Delete old members and re-insert
         await supabase.from('rsvp_members').delete().eq('rsvp_id', existingRsvpId);
@@ -134,11 +137,12 @@ const RSVPPage = () => {
           first_name: household.householdName,
           last_name: '',
           email: contactEmail,
+          phone: contactPhone || null,
           guest_count: attendingCount,
           attending_ceremony: memberRsvps.some(m => m.attending_ceremony === 'Attending') ? 'Attending' : 'Not Attending',
           attending_reception: memberRsvps.some(m => m.attending_reception === 'Attending') ? 'Attending' : 'Not Attending',
           notes,
-        }).select().single();
+        } as any).select().single();
 
         if (error) throw error;
 
@@ -241,6 +245,11 @@ const RSVPPage = () => {
             <div>
               <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Contact Email</label>
               <Input type="email" required value={contactEmail} onChange={e => setContactEmail(e.target.value)} placeholder="For confirmation" className="bg-card border-border h-11" />
+            </div>
+
+            <div>
+              <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Phone Number <span className="normal-case tracking-normal text-muted-foreground">(optional)</span></label>
+              <Input type="tel" value={contactPhone} onChange={e => setContactPhone(e.target.value)} placeholder="Your phone number" className="bg-card border-border h-11" />
             </div>
 
             {memberRsvps.map((member, i) => (

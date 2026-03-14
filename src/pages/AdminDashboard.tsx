@@ -11,6 +11,7 @@ type Guest = {
   first_name: string;
   last_name: string;
   email: string | null;
+  phone: string | null;
   guest_type: 'wedding' | 'reception';
   invitation_code: string | null;
   group_name: string | null;
@@ -25,6 +26,7 @@ type RSVP = {
   first_name: string;
   last_name: string;
   email: string;
+  phone: string | null;
   attending_ceremony: string | null;
   attending_reception: string | null;
   dietary_restrictions: string | null;
@@ -53,7 +55,7 @@ const AdminDashboard = () => {
   const [expandedRsvp, setExpandedRsvp] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [showAddRow, setShowAddRow] = useState(false);
-  const [newGuest, setNewGuest] = useState({ first_name: '', last_name: '', email: '', group_name: '', guest_type: 'wedding' as 'wedding' | 'reception', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false });
+  const [newGuest, setNewGuest] = useState({ first_name: '', last_name: '', email: '', phone: '', group_name: '', guest_type: 'wedding' as 'wedding' | 'reception', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false });
   const [editingGuest, setEditingGuest] = useState<string | null>(null);
   const [editValues, setEditValues] = useState<{ first_name: string; last_name: string; group_name: string }>({ first_name: '', last_name: '', group_name: '' });
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -173,17 +175,18 @@ const AdminDashboard = () => {
       first_name: newGuest.first_name.trim(),
       last_name: newGuest.last_name.trim(),
       email: newGuest.email.trim() || null,
+      phone: newGuest.phone.trim() || null,
       group_name: newGuest.group_name.trim() || null,
       guest_type: newGuest.guest_type,
       invited_to_ceremony: newGuest.invited_to_ceremony,
       invited_to_reception: newGuest.invited_to_reception,
       is_primary_contact: newGuest.is_primary_contact,
-    });
+    } as any);
     if (error) {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
     } else {
       toast({ title: 'Success', description: 'Guest added' });
-      setNewGuest({ first_name: '', last_name: '', email: '', group_name: '', guest_type: 'wedding', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false });
+      setNewGuest({ first_name: '', last_name: '', email: '', phone: '', group_name: '', guest_type: 'wedding', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false });
       setShowAddRow(false);
       fetchData();
     }
@@ -313,7 +316,8 @@ const AdminDashboard = () => {
               <colgroup>
                 <col className="w-10" />
                 <col className="w-32" />
-                <col className="w-44" />
+                <col className="w-40" />
+                <col className="w-28" />
                 <col className="w-24" />
                 <col className="w-24" />
                 <col className="w-20" />
@@ -326,6 +330,7 @@ const AdminDashboard = () => {
                   <th className="p-3"></th>
                   <th className="p-3">Household</th>
                   <th className="p-3">Email</th>
+                  <th className="p-3">Phone</th>
                   <th className="p-3">Ceremony</th>
                   <th className="p-3">Reception</th>
                   <th className="p-3">Attending</th>
@@ -343,6 +348,7 @@ const AdminDashboard = () => {
                       <td className="p-3">{members.length > 0 ? (isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />) : null}</td>
                       <td className="p-3 font-medium">{r.first_name}</td>
                       <td className="p-3 text-muted-foreground">{r.email}</td>
+                      <td className="p-3 text-muted-foreground">{r.phone || '—'}</td>
                       <td className="p-3"><span className={r.attending_ceremony === 'Attending' ? 'text-accent' : 'text-muted-foreground'}>{r.attending_ceremony || '—'}</span></td>
                       <td className="p-3"><span className={r.attending_reception === 'Attending' ? 'text-accent' : 'text-muted-foreground'}>{r.attending_reception || '—'}</span></td>
                       <td className="p-3">{r.guest_count}</td>
@@ -355,6 +361,7 @@ const AdminDashboard = () => {
                         <td className="p-2"></td>
                         <td className="p-2 pl-6 text-foreground">{m.name}</td>
                         <td className="p-2"></td>
+                        <td className="p-2"></td>
                         <td className="p-2"><span className={m.attending_ceremony === 'Attending' ? 'text-accent' : 'text-muted-foreground'}>{m.attending_ceremony || '—'}</span></td>
                         <td className="p-2"><span className={m.attending_reception === 'Attending' ? 'text-accent' : 'text-muted-foreground'}>{m.attending_reception || '—'}</span></td>
                         <td className="p-2"></td>
@@ -366,7 +373,7 @@ const AdminDashboard = () => {
                     {isExpanded && r.notes && (
                       <tr className="bg-muted/30 font-sans text-xs border-t border-border/50">
                         <td className="p-2"></td>
-                        <td colSpan={8} className="p-2 pl-6 text-muted-foreground italic">Note: {r.notes}</td>
+                        <td colSpan={9} className="p-2 pl-6 text-muted-foreground italic">Note: {r.notes}</td>
                       </tr>
                     )}
                   </tbody>
@@ -374,7 +381,7 @@ const AdminDashboard = () => {
               })}
               {filteredRsvps.length === 0 && (
                 <tbody>
-                  <tr><td colSpan={9} className="p-8 text-center text-muted-foreground font-sans text-sm">No RSVPs yet</td></tr>
+                  <tr><td colSpan={10} className="p-8 text-center text-muted-foreground font-sans text-sm">No RSVPs yet</td></tr>
                 </tbody>
               )}
             </table>
@@ -385,6 +392,7 @@ const AdminDashboard = () => {
                   <th className="p-3">Name</th>
                   <th className="p-3">Household</th>
                   <th className="p-3">Email</th>
+                  <th className="p-3">Phone</th>
                   <th className="p-3">Ceremony</th>
                   <th className="p-3">Reception</th>
                   <th className="p-3">Primary</th>
@@ -402,6 +410,7 @@ const AdminDashboard = () => {
                     </td>
                     <td className="p-2"><Input value={newGuest.group_name} onChange={e => setNewGuest(p => ({ ...p, group_name: e.target.value }))} placeholder="Household" className="h-8 text-xs bg-card" /></td>
                     <td className="p-2"><Input value={newGuest.email} onChange={e => setNewGuest(p => ({ ...p, email: e.target.value }))} placeholder="Email" className="h-8 text-xs bg-card" /></td>
+                    <td className="p-2"><Input value={newGuest.phone} onChange={e => setNewGuest(p => ({ ...p, phone: e.target.value }))} placeholder="Phone" className="h-8 text-xs bg-card" /></td>
                     <td className="p-2"><button onClick={() => setNewGuest(p => ({ ...p, invited_to_ceremony: !p.invited_to_ceremony }))} className={`px-2 py-1 rounded text-xs font-medium ${newGuest.invited_to_ceremony ? 'bg-accent/20 text-accent' : 'bg-muted text-muted-foreground'}`}>{newGuest.invited_to_ceremony ? '✓ Yes' : '✗ No'}</button></td>
                     <td className="p-2"><button onClick={() => setNewGuest(p => ({ ...p, invited_to_reception: !p.invited_to_reception }))} className={`px-2 py-1 rounded text-xs font-medium ${newGuest.invited_to_reception ? 'bg-accent/20 text-accent' : 'bg-muted text-muted-foreground'}`}>{newGuest.invited_to_reception ? '✓ Yes' : '✗ No'}</button></td>
                     <td className="p-2"><button onClick={() => setNewGuest(p => ({ ...p, is_primary_contact: !p.is_primary_contact }))} className={`px-2 py-1 rounded text-xs font-medium ${newGuest.is_primary_contact ? 'bg-accent/20 text-accent' : 'bg-muted text-muted-foreground'}`}>{newGuest.is_primary_contact ? '✓ Yes' : '✗ No'}</button></td>
@@ -423,6 +432,7 @@ const AdminDashboard = () => {
                         </td>
                         <td className="p-2"><Input value={editValues.group_name} onChange={e => setEditValues(p => ({ ...p, group_name: e.target.value }))} className="h-8 text-xs bg-card" /></td>
                         <td className="p-3 text-muted-foreground">{g.email || '—'}</td>
+                        <td className="p-3 text-muted-foreground">{g.phone || '—'}</td>
                         <td className="p-3"><button onClick={() => toggleGuestInvite(g.id, 'invited_to_ceremony', g.invited_to_ceremony)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.invited_to_ceremony ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.invited_to_ceremony ? '✓ Yes' : '✗ No'}</button></td>
                         <td className="p-3"><button onClick={() => toggleGuestInvite(g.id, 'invited_to_reception', g.invited_to_reception)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.invited_to_reception ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.invited_to_reception ? '✓ Yes' : '✗ No'}</button></td>
                         <td className="p-3"><button onClick={() => toggleGuestInvite(g.id, 'is_primary_contact', g.is_primary_contact)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.is_primary_contact ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.is_primary_contact ? '✓ Yes' : '✗ No'}</button></td>
@@ -436,6 +446,7 @@ const AdminDashboard = () => {
                         <td className="p-3 font-medium cursor-pointer hover:text-accent" onClick={() => startEditGuest(g)}>{g.first_name} {g.last_name} <Pencil size={10} className="inline ml-1 text-muted-foreground" /></td>
                         <td className="p-3 text-muted-foreground cursor-pointer hover:text-accent" onClick={() => startEditGuest(g)}>{g.group_name || '—'}</td>
                         <td className="p-3 text-muted-foreground">{g.email || '—'}</td>
+                        <td className="p-3 text-muted-foreground">{g.phone || '—'}</td>
                         <td className="p-3"><button onClick={() => toggleGuestInvite(g.id, 'invited_to_ceremony', g.invited_to_ceremony)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.invited_to_ceremony ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.invited_to_ceremony ? '✓ Yes' : '✗ No'}</button></td>
                         <td className="p-3"><button onClick={() => toggleGuestInvite(g.id, 'invited_to_reception', g.invited_to_reception)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.invited_to_reception ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.invited_to_reception ? '✓ Yes' : '✗ No'}</button></td>
                         <td className="p-3"><button onClick={() => toggleGuestInvite(g.id, 'is_primary_contact', g.is_primary_contact)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.is_primary_contact ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.is_primary_contact ? '✓ Yes' : '✗ No'}</button></td>
@@ -445,7 +456,7 @@ const AdminDashboard = () => {
                   </tr>
                 ))}
                 {filteredGuests.length === 0 && (
-                  <tr><td colSpan={7} className="p-8 text-center text-muted-foreground font-sans text-sm">No guests yet. Import a CSV to get started.</td></tr>
+                  <tr><td colSpan={8} className="p-8 text-center text-muted-foreground font-sans text-sm">No guests yet. Import a CSV to get started.</td></tr>
                 )}
               </tbody>
             </table>

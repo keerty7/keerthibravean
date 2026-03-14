@@ -28,6 +28,7 @@ export type Database = {
           is_primary_contact: boolean
           last_name: string
           notes: string | null
+          phone: string | null
           updated_at: string
         }
         Insert: {
@@ -43,6 +44,7 @@ export type Database = {
           is_primary_contact?: boolean
           last_name: string
           notes?: string | null
+          phone?: string | null
           updated_at?: string
         }
         Update: {
@@ -58,6 +60,7 @@ export type Database = {
           is_primary_contact?: boolean
           last_name?: string
           notes?: string | null
+          phone?: string | null
           updated_at?: string
         }
         Relationships: []
@@ -124,6 +127,7 @@ export type Database = {
           last_name: string
           meal_preference: string | null
           notes: string | null
+          phone: string | null
           submitted_at: string
         }
         Insert: {
@@ -139,6 +143,7 @@ export type Database = {
           last_name: string
           meal_preference?: string | null
           notes?: string | null
+          phone?: string | null
           submitted_at?: string
         }
         Update: {
@@ -154,6 +159,7 @@ export type Database = {
           last_name?: string
           meal_preference?: string | null
           notes?: string | null
+          phone?: string | null
           submitted_at?: string
         }
         Relationships: [
