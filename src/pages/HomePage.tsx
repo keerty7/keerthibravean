@@ -78,10 +78,10 @@ const HomePage = () => {
             transition={{ delay: 1.6, duration: 1.2 }}
             className="mt-14"
           >
-            <p className="font-sans text-xs md:text-sm tracking-[0.5em] uppercase text-white/60">
+            <p className="font-sans text-xs md:text-sm font-semibold tracking-[0.5em] uppercase text-white/80">
               27th October 2026
             </p>
-            <p className="font-sans text-[10px] tracking-[0.35em] uppercase text-white/30 mt-3">
+            <p className="font-sans text-[10px] font-medium tracking-[0.35em] uppercase text-white/50 mt-3">
               Oshwal Centre · Potters Bar
             </p>
           </motion.div>
