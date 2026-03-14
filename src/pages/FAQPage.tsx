@@ -110,7 +110,7 @@ const AskQuestionForm = () => {
 
         <form onSubmit={handleSubmit} className="max-w-lg mx-auto space-y-6">
           <div>
-            <label htmlFor="faq-name" className="block font-sans text-[10px] tracking-[0.3em] uppercase text-muted-foreground mb-3">
+            <label htmlFor="faq-name" className="block font-sans text-xs tracking-[0.3em] uppercase text-muted-foreground mb-3 font-medium">
               Your Name
             </label>
             <input
