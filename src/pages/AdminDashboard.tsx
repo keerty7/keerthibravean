@@ -372,7 +372,6 @@ const AdminDashboard = () => {
                         <td className="p-2 text-muted-foreground">{m.dietary_restrictions || '—'}</td>
                         <td className="p-2"></td>
                         <td className="p-2"></td>
-                        <td className="p-2"></td>
                       </tr>
                     ))}
                     {isExpanded && r.notes && (
