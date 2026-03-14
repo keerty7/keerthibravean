@@ -3,7 +3,7 @@ import AnimatedSection from '@/components/wedding/AnimatedSection';
 import MapEmbed from '@/components/wedding/MapEmbed';
 import Footer from '@/components/wedding/Footer';
 import { Clock, MapPin, Shirt } from 'lucide-react';
-import gallery3 from '@/assets/gallery-3.jpg';
+import coupleGarden from '@/assets/couple-garden.jpg';
 
 const EventsPage = () => {
   const { isInvitedToCeremony, isInvitedToReception } = useGuest();
