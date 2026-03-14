@@ -23,6 +23,7 @@ export type Database = {
           guest_type: Database["public"]["Enums"]["guest_type"]
           id: string
           invitation_code: string | null
+          invitation_sent: boolean
           invited_to_ceremony: boolean
           invited_to_reception: boolean
           is_primary_contact: boolean
@@ -39,6 +40,7 @@ export type Database = {
           guest_type?: Database["public"]["Enums"]["guest_type"]
           id?: string
           invitation_code?: string | null
+          invitation_sent?: boolean
           invited_to_ceremony?: boolean
           invited_to_reception?: boolean
           is_primary_contact?: boolean
@@ -55,6 +57,7 @@ export type Database = {
           guest_type?: Database["public"]["Enums"]["guest_type"]
           id?: string
           invitation_code?: string | null
+          invitation_sent?: boolean
           invited_to_ceremony?: boolean
           invited_to_reception?: boolean
           is_primary_contact?: boolean

@@ -18,6 +18,7 @@ type Guest = {
   is_primary_contact: boolean;
   invited_to_ceremony: boolean;
   invited_to_reception: boolean;
+  invitation_sent: boolean;
   notes: string | null;
 };
 
@@ -33,7 +34,6 @@ type RSVP = {
   guest_count: number;
   submitted_at: string;
   notes: string | null;
-  invitation_sent: boolean;
 };
 
 type RsvpMember = {
@@ -158,8 +158,8 @@ const AdminDashboard = () => {
     fetchData();
   };
 
-  const toggleGuestInvite = async (id: string, field: 'invited_to_ceremony' | 'invited_to_reception' | 'is_primary_contact', current: boolean) => {
-    const { error } = await supabase.from('guests').update({ [field]: !current }).eq('id', id);
+  const toggleGuestField = async (id: string, field: 'invited_to_ceremony' | 'invited_to_reception' | 'is_primary_contact' | 'invitation_sent', current: boolean) => {
+    const { error } = await supabase.from('guests').update({ [field]: !current } as any).eq('id', id);
     if (error) {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
     } else {
@@ -198,14 +198,8 @@ const AdminDashboard = () => {
     fetchData();
   };
 
-  const toggleInvitationSent = async (id: string, current: boolean) => {
-    const { error } = await supabase.from('rsvps').update({ invitation_sent: !current } as any).eq('id', id);
-    if (error) {
-      toast({ title: 'Error', description: error.message, variant: 'destructive' });
-    } else {
-      setRsvps(prev => prev.map(r => r.id === id ? { ...r, invitation_sent: !current } : r));
-    }
-  };
+
+
 
   const startEditGuest = (g: Guest) => {
     setEditingGuest(g.id);
@@ -332,7 +326,6 @@ const AdminDashboard = () => {
                 <col className="w-24" />
                 <col className="w-20" />
                 <col className="w-32" />
-                <col className="w-20" />
                 <col className="w-28" />
                 <col className="w-10" />
               </colgroup>
@@ -346,7 +339,6 @@ const AdminDashboard = () => {
                   <th className="p-3">Reception</th>
                   <th className="p-3">Attending</th>
                   <th className="p-3">Dietary Req.</th>
-                  <th className="p-3">Invite Sent</th>
                   <th className="p-3">Date</th>
                   <th className="p-3"></th>
                 </tr>
@@ -365,7 +357,6 @@ const AdminDashboard = () => {
                       <td className="p-3"><span className={r.attending_reception === 'Attending' ? 'text-accent' : 'text-muted-foreground'}>{r.attending_reception || '—'}</span></td>
                       <td className="p-3">{r.guest_count}</td>
                       <td className="p-3 text-muted-foreground text-xs">{(() => { const members = rsvpMembers.filter(m => m.rsvp_id === r.id); const diets = members.map(m => m.dietary_restrictions).filter(Boolean); return diets.length > 0 ? diets.join(', ') : r.dietary_restrictions || '—'; })()}</td>
-                      <td className="p-3"><button onClick={(e) => { e.stopPropagation(); toggleInvitationSent(r.id, r.invitation_sent); }} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${r.invitation_sent ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{r.invitation_sent ? '✓ Sent' : '✗ No'}</button></td>
                       <td className="p-3 text-muted-foreground text-xs">{new Date(r.submitted_at).toLocaleDateString()}</td>
                       <td className="p-3"><button onClick={(e) => { e.stopPropagation(); deleteRsvp(r.id); }} className="text-muted-foreground hover:text-destructive"><Trash2 size={14} /></button></td>
                     </tr>
@@ -381,13 +372,12 @@ const AdminDashboard = () => {
                         <td className="p-2 text-muted-foreground">{m.dietary_restrictions || '—'}</td>
                         <td className="p-2"></td>
                         <td className="p-2"></td>
-                        <td className="p-2"></td>
                       </tr>
                     ))}
                     {isExpanded && r.notes && (
                       <tr className="bg-muted/30 font-sans text-xs border-t border-border/50">
                         <td className="p-2"></td>
-                        <td colSpan={10} className="p-2 pl-6 text-muted-foreground italic">Note: {r.notes}</td>
+                        <td colSpan={9} className="p-2 pl-6 text-muted-foreground italic">Note: {r.notes}</td>
                       </tr>
                     )}
                   </tbody>
@@ -395,7 +385,7 @@ const AdminDashboard = () => {
               })}
               {filteredRsvps.length === 0 && (
                 <tbody>
-                  <tr><td colSpan={11} className="p-8 text-center text-muted-foreground font-sans text-sm">No RSVPs yet</td></tr>
+                  <tr><td colSpan={10} className="p-8 text-center text-muted-foreground font-sans text-sm">No RSVPs yet</td></tr>
                 </tbody>
               )}
             </table>
@@ -410,6 +400,7 @@ const AdminDashboard = () => {
                   <th className="p-3">Ceremony</th>
                   <th className="p-3">Reception</th>
                   <th className="p-3">Primary</th>
+                  <th className="p-3">Invite Sent</th>
                   <th className="p-3"></th>
                 </tr>
               </thead>
@@ -447,9 +438,10 @@ const AdminDashboard = () => {
                         <td className="p-2"><Input value={editValues.group_name} onChange={e => setEditValues(p => ({ ...p, group_name: e.target.value }))} className="h-8 text-xs bg-card" /></td>
                         <td className="p-3 text-muted-foreground">{g.email || '—'}</td>
                         <td className="p-3 text-muted-foreground">{g.phone || '—'}</td>
-                        <td className="p-3"><button onClick={() => toggleGuestInvite(g.id, 'invited_to_ceremony', g.invited_to_ceremony)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.invited_to_ceremony ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.invited_to_ceremony ? '✓ Yes' : '✗ No'}</button></td>
-                        <td className="p-3"><button onClick={() => toggleGuestInvite(g.id, 'invited_to_reception', g.invited_to_reception)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.invited_to_reception ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.invited_to_reception ? '✓ Yes' : '✗ No'}</button></td>
-                        <td className="p-3"><button onClick={() => toggleGuestInvite(g.id, 'is_primary_contact', g.is_primary_contact)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.is_primary_contact ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.is_primary_contact ? '✓ Yes' : '✗ No'}</button></td>
+                        <td className="p-3"><button onClick={() => toggleGuestField(g.id, 'invited_to_ceremony', g.invited_to_ceremony)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.invited_to_ceremony ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.invited_to_ceremony ? '✓ Yes' : '✗ No'}</button></td>
+                        <td className="p-3"><button onClick={() => toggleGuestField(g.id, 'invited_to_reception', g.invited_to_reception)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.invited_to_reception ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.invited_to_reception ? '✓ Yes' : '✗ No'}</button></td>
+                        <td className="p-3"><button onClick={() => toggleGuestField(g.id, 'is_primary_contact', g.is_primary_contact)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.is_primary_contact ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.is_primary_contact ? '✓ Yes' : '✗ No'}</button></td>
+                        <td className="p-3"><button onClick={() => toggleGuestField(g.id, 'invitation_sent', g.invitation_sent)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.invitation_sent ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.invitation_sent ? '✓ Sent' : '✗ No'}</button></td>
                         <td className="p-2 flex gap-1">
                           <Button size="sm" variant="default" className="h-7 text-xs" onClick={() => saveEditGuest(g.id)}>Save</Button>
                           <Button size="sm" variant="ghost" className="h-7 text-xs" onClick={() => setEditingGuest(null)}>Cancel</Button>
@@ -461,16 +453,17 @@ const AdminDashboard = () => {
                         <td className="p-3 text-muted-foreground cursor-pointer hover:text-accent" onClick={() => startEditGuest(g)}>{g.group_name || '—'}</td>
                         <td className="p-3 text-muted-foreground">{g.email || '—'}</td>
                         <td className="p-3 text-muted-foreground">{g.phone || '—'}</td>
-                        <td className="p-3"><button onClick={() => toggleGuestInvite(g.id, 'invited_to_ceremony', g.invited_to_ceremony)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.invited_to_ceremony ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.invited_to_ceremony ? '✓ Yes' : '✗ No'}</button></td>
-                        <td className="p-3"><button onClick={() => toggleGuestInvite(g.id, 'invited_to_reception', g.invited_to_reception)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.invited_to_reception ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.invited_to_reception ? '✓ Yes' : '✗ No'}</button></td>
-                        <td className="p-3"><button onClick={() => toggleGuestInvite(g.id, 'is_primary_contact', g.is_primary_contact)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.is_primary_contact ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.is_primary_contact ? '✓ Yes' : '✗ No'}</button></td>
+                        <td className="p-3"><button onClick={() => toggleGuestField(g.id, 'invited_to_ceremony', g.invited_to_ceremony)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.invited_to_ceremony ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.invited_to_ceremony ? '✓ Yes' : '✗ No'}</button></td>
+                        <td className="p-3"><button onClick={() => toggleGuestField(g.id, 'invited_to_reception', g.invited_to_reception)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.invited_to_reception ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.invited_to_reception ? '✓ Yes' : '✗ No'}</button></td>
+                        <td className="p-3"><button onClick={() => toggleGuestField(g.id, 'is_primary_contact', g.is_primary_contact)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.is_primary_contact ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.is_primary_contact ? '✓ Yes' : '✗ No'}</button></td>
+                        <td className="p-3"><button onClick={() => toggleGuestField(g.id, 'invitation_sent', g.invitation_sent)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.invitation_sent ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.invitation_sent ? '✓ Sent' : '✗ No'}</button></td>
                         <td className="p-3"><button onClick={() => deleteGuest(g.id)} className="text-muted-foreground hover:text-destructive"><Trash2 size={14} /></button></td>
                       </>
                     )}
                   </tr>
                 ))}
                 {filteredGuests.length === 0 && (
-                  <tr><td colSpan={8} className="p-8 text-center text-muted-foreground font-sans text-sm">No guests yet. Import a CSV to get started.</td></tr>
+                  <tr><td colSpan={9} className="p-8 text-center text-muted-foreground font-sans text-sm">No guests yet. Import a CSV to get started.</td></tr>
                 )}
               </tbody>
             </table>
