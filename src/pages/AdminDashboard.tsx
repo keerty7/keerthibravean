@@ -33,6 +33,7 @@ type RSVP = {
   guest_count: number;
   submitted_at: string;
   notes: string | null;
+  invitation_sent: boolean;
 };
 
 type RsvpMember = {
@@ -197,6 +198,15 @@ const AdminDashboard = () => {
     fetchData();
   };
 
+  const toggleInvitationSent = async (id: string, current: boolean) => {
+    const { error } = await supabase.from('rsvps').update({ invitation_sent: !current } as any).eq('id', id);
+    if (error) {
+      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+    } else {
+      setRsvps(prev => prev.map(r => r.id === id ? { ...r, invitation_sent: !current } : r));
+    }
+  };
+
   const startEditGuest = (g: Guest) => {
     setEditingGuest(g.id);
     setEditValues({ first_name: g.first_name, last_name: g.last_name, group_name: g.group_name || '' });
@@ -322,6 +332,7 @@ const AdminDashboard = () => {
                 <col className="w-24" />
                 <col className="w-20" />
                 <col className="w-32" />
+                <col className="w-20" />
                 <col className="w-28" />
                 <col className="w-10" />
               </colgroup>
@@ -335,6 +346,7 @@ const AdminDashboard = () => {
                   <th className="p-3">Reception</th>
                   <th className="p-3">Attending</th>
                   <th className="p-3">Dietary Req.</th>
+                  <th className="p-3">Invite Sent</th>
                   <th className="p-3">Date</th>
                   <th className="p-3"></th>
                 </tr>
@@ -353,6 +365,7 @@ const AdminDashboard = () => {
                       <td className="p-3"><span className={r.attending_reception === 'Attending' ? 'text-accent' : 'text-muted-foreground'}>{r.attending_reception || '—'}</span></td>
                       <td className="p-3">{r.guest_count}</td>
                       <td className="p-3 text-muted-foreground text-xs">{(() => { const members = rsvpMembers.filter(m => m.rsvp_id === r.id); const diets = members.map(m => m.dietary_restrictions).filter(Boolean); return diets.length > 0 ? diets.join(', ') : r.dietary_restrictions || '—'; })()}</td>
+                      <td className="p-3"><button onClick={(e) => { e.stopPropagation(); toggleInvitationSent(r.id, r.invitation_sent); }} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${r.invitation_sent ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{r.invitation_sent ? '✓ Sent' : '✗ No'}</button></td>
                       <td className="p-3 text-muted-foreground text-xs">{new Date(r.submitted_at).toLocaleDateString()}</td>
                       <td className="p-3"><button onClick={(e) => { e.stopPropagation(); deleteRsvp(r.id); }} className="text-muted-foreground hover:text-destructive"><Trash2 size={14} /></button></td>
                     </tr>
@@ -368,12 +381,13 @@ const AdminDashboard = () => {
                         <td className="p-2 text-muted-foreground">{m.dietary_restrictions || '—'}</td>
                         <td className="p-2"></td>
                         <td className="p-2"></td>
+                        <td className="p-2"></td>
                       </tr>
                     ))}
                     {isExpanded && r.notes && (
                       <tr className="bg-muted/30 font-sans text-xs border-t border-border/50">
                         <td className="p-2"></td>
-                        <td colSpan={9} className="p-2 pl-6 text-muted-foreground italic">Note: {r.notes}</td>
+                        <td colSpan={10} className="p-2 pl-6 text-muted-foreground italic">Note: {r.notes}</td>
                       </tr>
                     )}
                   </tbody>
@@ -381,7 +395,7 @@ const AdminDashboard = () => {
               })}
               {filteredRsvps.length === 0 && (
                 <tbody>
-                  <tr><td colSpan={10} className="p-8 text-center text-muted-foreground font-sans text-sm">No RSVPs yet</td></tr>
+                  <tr><td colSpan={11} className="p-8 text-center text-muted-foreground font-sans text-sm">No RSVPs yet</td></tr>
                 </tbody>
               )}
             </table>

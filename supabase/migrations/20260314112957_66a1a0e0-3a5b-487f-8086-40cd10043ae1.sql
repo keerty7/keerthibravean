@@ -1,0 +1,1 @@
+ALTER TABLE public.rsvps ADD COLUMN invitation_sent boolean NOT NULL DEFAULT false;

@@ -124,6 +124,7 @@ export type Database = {
           guest_id: string | null
           id: string
           invitation_code: string | null
+          invitation_sent: boolean
           last_name: string
           meal_preference: string | null
           notes: string | null
@@ -140,6 +141,7 @@ export type Database = {
           guest_id?: string | null
           id?: string
           invitation_code?: string | null
+          invitation_sent?: boolean
           last_name: string
           meal_preference?: string | null
           notes?: string | null
@@ -156,6 +158,7 @@ export type Database = {
           guest_id?: string | null
           id?: string
           invitation_code?: string | null
+          invitation_sent?: boolean
           last_name?: string
           meal_preference?: string | null
           notes?: string | null
