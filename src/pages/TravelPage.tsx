@@ -153,7 +153,7 @@ const TravelPage = () => {
                           whileInView={{ opacity: 1, y: 0 }}
                           viewport={{ once: true }}
                           transition={{ delay: 0.4 + i * 0.1, duration: 0.6 }}
-                          className="p-5 bg-background/80 border border-border/50 hover:border-primary/30 transition-all duration-500"
+                          className="p-5 bg-background/80 border border-gold-light/40 hover:border-gold/40 transition-all duration-500"
                         >
                           <h5 className="font-display text-base text-foreground">{hotel.name}</h5>
                           <p className="font-sans text-sm text-muted-foreground mt-1">{hotel.desc}</p>

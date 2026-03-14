@@ -71,7 +71,7 @@ const RegistryPage = () => {
             <div className="max-w-xs text-center">
               <h3 className="font-display text-3xl text-foreground mb-6">A Personal Note</h3>
               <div className="divider-ornament max-w-[100px] mx-auto mb-7">
-                <span className="font-display text-primary/60 italic text-xs">✦</span>
+                <span className="font-display text-gold/60 italic text-sm">✦</span>
               </div>
               <p className="font-sans text-sm text-muted-foreground leading-[2]">
                 We are so grateful for your love and support as we begin this new chapter together. 

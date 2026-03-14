@@ -212,7 +212,7 @@ const RSVPPage = () => {
             <Button
               variant="outline"
               onClick={() => setStep('respond')}
-              className="font-sans text-[10px] tracking-[0.2em] uppercase"
+              className="font-sans text-xs tracking-[0.2em] uppercase font-medium"
             >
               <Pencil size={14} className="mr-2" /> Update Responses
             </Button>

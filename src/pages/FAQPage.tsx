@@ -172,7 +172,7 @@ const FAQPage = () => {
           </motion.p>
           <h2 className="font-display text-4xl md:text-6xl text-foreground">FAQs</h2>
           <div className="divider-ornament max-w-[200px] mx-auto mt-8">
-            <span className="font-display text-primary/60 italic text-xs">✦</span>
+            <span className="font-display text-gold/60 italic text-sm">✦</span>
           </div>
         </AnimatedSection>
 

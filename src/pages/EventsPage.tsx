@@ -204,7 +204,7 @@ const EventsPage = () => {
                           className="group flex gap-4 items-start pl-6 border-l-2 border-gold/20 hover:border-gold/60 transition-all duration-500"
                         >
                           <div>
-                            <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-primary/80 font-medium group-hover:text-primary transition-colors duration-300">{item.time}</p>
+                            <p className="font-sans text-xs tracking-[0.2em] uppercase text-gold/80 font-medium group-hover:text-gold transition-colors duration-300">{item.time}</p>
                             <p className="font-display text-base text-foreground mt-1">{item.event}</p>
                             <p className="font-sans text-sm text-muted-foreground">{item.desc}</p>
                           </div>
