@@ -135,7 +135,7 @@ const HomePage = () => {
       </motion.section>
 
       {/* Countdown */}
-      <section className="py-32 md:py-44 px-6 bg-card border-y border-border/20 relative overflow-hidden">
+      <section className="py-20 md:py-28 px-6 bg-card border-y border-border/20 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.02] via-transparent to-primary/[0.02]" />
         <AnimatedSection className="max-w-3xl mx-auto text-center relative z-10">
           <motion.p
