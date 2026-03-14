@@ -15,9 +15,9 @@ import moments8 from '@/assets/moments-8.jpg';
 const moments = [
   { src: moments1, caption: 'Winter lights and warm hearts' },
   { src: moments2, caption: 'Under the night sky together' },
-  { src: moments3, caption: 'Never a dull moment with you' },
+  { src: moments3, caption: 'Trying to get Bravean to not sleep' },
   { src: moments4, caption: 'Pizza nights with our favourite people' },
-  { src: moments5, caption: 'The ones who shaped us — family is everything' },
+  { src: moments5, caption: 'With our beloved grandparents' },
   { src: moments6, caption: 'Celebrating together, always' },
   { src: moments7, caption: 'Where it all began — our families united' },
   { src: moments8, caption: 'Surrounded by love and friendship' },
