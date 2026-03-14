@@ -119,7 +119,7 @@ const EventsPage = () => {
                 </motion.p>
                 <h3 className="font-display text-3xl md:text-4xl text-foreground mb-6 leading-snug">Join Us to Celebrate</h3>
                 <div className="divider-ornament max-w-[100px] mx-auto mb-6">
-                  <span className="font-display text-primary/60 italic text-xs">✦</span>
+                  <span className="font-display text-gold/60 italic text-sm">✦</span>
                 </div>
                 <p className="font-sans text-sm text-muted-foreground leading-[1.9]">
                   We invite you to an evening of dinner, dancing, and celebration.
