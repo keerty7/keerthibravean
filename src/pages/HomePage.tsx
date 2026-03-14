@@ -123,16 +123,13 @@ const HomePage = () => {
         <div className="absolute inset-0 bg-black/10" />
       </section>
 
-      {/* Guest Lookup / Personalised Links */}
+      {/* Guest Lookup */}
       <section id="rsvp-gate" className="py-24 md:py-32 px-6 bg-card border-y border-border/40">
         <AnimatedSection className="max-w-3xl mx-auto">
           {!isAuthenticated ? (
             <HouseholdLookup />
           ) : (
             <div className="text-center">
-              <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-4">
-                Welcome, {household?.householdName}
-              </p>
               <h2 className="font-display text-3xl text-foreground mb-10">Your Wedding Details</h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-2xl mx-auto">
                 {navLinks.map(link => (
