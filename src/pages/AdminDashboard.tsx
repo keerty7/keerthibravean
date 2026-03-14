@@ -53,7 +53,7 @@ const AdminDashboard = () => {
   const [expandedRsvp, setExpandedRsvp] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [showAddRow, setShowAddRow] = useState(false);
-  const [newGuest, setNewGuest] = useState({ first_name: '', last_name: '', email: '', group_name: '', guest_type: 'wedding' as 'wedding' | 'reception', invited_to_ceremony: true, invited_to_reception: false });
+  const [newGuest, setNewGuest] = useState({ first_name: '', last_name: '', email: '', group_name: '', guest_type: 'wedding' as 'wedding' | 'reception', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false });
   const fileInputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -153,7 +153,7 @@ const AdminDashboard = () => {
     fetchData();
   };
 
-  const toggleGuestInvite = async (id: string, field: 'invited_to_ceremony' | 'invited_to_reception', current: boolean) => {
+  const toggleGuestInvite = async (id: string, field: 'invited_to_ceremony' | 'invited_to_reception' | 'is_primary_contact', current: boolean) => {
     const { error } = await supabase.from('guests').update({ [field]: !current }).eq('id', id);
     if (error) {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
@@ -175,12 +175,13 @@ const AdminDashboard = () => {
       guest_type: newGuest.guest_type,
       invited_to_ceremony: newGuest.invited_to_ceremony,
       invited_to_reception: newGuest.invited_to_reception,
+      is_primary_contact: newGuest.is_primary_contact,
     });
     if (error) {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
     } else {
       toast({ title: 'Success', description: 'Guest added' });
-      setNewGuest({ first_name: '', last_name: '', email: '', group_name: '', guest_type: 'wedding', invited_to_ceremony: true, invited_to_reception: false });
+      setNewGuest({ first_name: '', last_name: '', email: '', group_name: '', guest_type: 'wedding', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false });
       setShowAddRow(false);
       fetchData();
     }
@@ -378,7 +379,7 @@ const AdminDashboard = () => {
                     <td className="p-2"><Input value={newGuest.email} onChange={e => setNewGuest(p => ({ ...p, email: e.target.value }))} placeholder="Email" className="h-8 text-xs bg-card" /></td>
                     <td className="p-2"><button onClick={() => setNewGuest(p => ({ ...p, invited_to_ceremony: !p.invited_to_ceremony }))} className={`px-2 py-1 rounded text-xs font-medium ${newGuest.invited_to_ceremony ? 'bg-accent/20 text-accent' : 'bg-muted text-muted-foreground'}`}>{newGuest.invited_to_ceremony ? '✓ Yes' : '✗ No'}</button></td>
                     <td className="p-2"><button onClick={() => setNewGuest(p => ({ ...p, invited_to_reception: !p.invited_to_reception }))} className={`px-2 py-1 rounded text-xs font-medium ${newGuest.invited_to_reception ? 'bg-accent/20 text-accent' : 'bg-muted text-muted-foreground'}`}>{newGuest.invited_to_reception ? '✓ Yes' : '✗ No'}</button></td>
-                    <td className="p-2"></td>
+                    <td className="p-2"><button onClick={() => setNewGuest(p => ({ ...p, is_primary_contact: !p.is_primary_contact }))} className={`px-2 py-1 rounded text-xs font-medium ${newGuest.is_primary_contact ? 'bg-accent/20 text-accent' : 'bg-muted text-muted-foreground'}`}>{newGuest.is_primary_contact ? '✓ Yes' : '✗ No'}</button></td>
                     <td className="p-2 flex gap-1">
                       <Button size="sm" variant="default" className="h-7 text-xs" onClick={addGuest}>Save</Button>
                       <Button size="sm" variant="ghost" className="h-7 text-xs" onClick={() => setShowAddRow(false)}>Cancel</Button>
@@ -392,7 +393,7 @@ const AdminDashboard = () => {
                     <td className="p-3 text-muted-foreground">{g.email || '—'}</td>
                     <td className="p-3"><button onClick={() => toggleGuestInvite(g.id, 'invited_to_ceremony', g.invited_to_ceremony)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.invited_to_ceremony ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.invited_to_ceremony ? '✓ Yes' : '✗ No'}</button></td>
                     <td className="p-3"><button onClick={() => toggleGuestInvite(g.id, 'invited_to_reception', g.invited_to_reception)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.invited_to_reception ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.invited_to_reception ? '✓ Yes' : '✗ No'}</button></td>
-                    <td className="p-3">{g.is_primary_contact ? '✓' : ''}</td>
+                    <td className="p-3"><button onClick={() => toggleGuestInvite(g.id, 'is_primary_contact', g.is_primary_contact)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.is_primary_contact ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.is_primary_contact ? '✓ Yes' : '✗ No'}</button></td>
                     <td className="p-3"><button onClick={() => deleteGuest(g.id)} className="text-muted-foreground hover:text-destructive"><Trash2 size={14} /></button></td>
                   </tr>
                 ))}
