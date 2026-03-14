@@ -68,15 +68,15 @@ const EventsPage = () => {
         <section className="bg-card border-y border-border/40">
           <div className="grid md:grid-cols-2 min-h-[50vh]">
             <div className="relative min-h-[40vh] md:min-h-0">
-              <img src={gallery3} alt="Bravean and Keerthi" className="absolute inset-0 w-full h-full object-cover" />
+              <img src={gallery3} alt="Bravean and Keerthi" className="absolute inset-0 w-full h-full object-cover object-top" />
             </div>
             <AnimatedSection className="flex items-center justify-center px-8 py-16 md:px-16">
               <div className="max-w-sm text-center">
-                <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-4">Later That Evening</p>
+                <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-4">A Few Days Later</p>
                 <h3 className="font-display text-2xl md:text-3xl text-foreground mb-4">Join Us to Celebrate</h3>
                 <div className="w-12 h-px bg-primary mx-auto mb-4" />
                 <p className="font-sans text-sm text-muted-foreground leading-relaxed">
-                  After the ceremony, we invite you to an evening of dinner, dancing, and celebration.
+                  We invite you to an evening of dinner, dancing, and celebration.
                 </p>
               </div>
             </AnimatedSection>
@@ -86,7 +86,7 @@ const EventsPage = () => {
 
       {/* Wedding Reception */}
       {isInvitedToReception && (
-        <section className={`py-24 md:py-32 px-6 ${isInvitedToCeremony ? 'bg-card border-y border-border/40' : 'bg-background'}`}>
+        <section className={`py-24 md:py-32 px-6 ${isInvitedToCeremony ? 'bg-background' : 'bg-background'}`}>
           <AnimatedSection className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
               <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-4">Reception</p>
@@ -96,6 +96,15 @@ const EventsPage = () => {
 
             <div className="grid md:grid-cols-2 gap-16 items-start">
               <div className="space-y-8">
+                <div className="flex items-start gap-4">
+                  <Clock className="text-primary mt-1 shrink-0" size={18} />
+                  <div>
+                    <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">Date & Time</h4>
+                    <p className="font-display text-lg text-foreground mt-1">Saturday, 31st October 2026</p>
+                    <p className="font-sans text-sm text-muted-foreground">Arrival from 5:00 PM</p>
+                  </div>
+                </div>
+
                 <div className="flex items-start gap-4">
                   <MapPin className="text-primary mt-1 shrink-0" size={18} />
                   <div>

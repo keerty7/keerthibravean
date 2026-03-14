@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { useGuest } from '@/contexts/GuestContext';
 import heroImage from '@/assets/hero-wedding.jpg';
 import gallery1 from '@/assets/gallery-1.jpg';
-import gallery2 from '@/assets/gallery-2.jpg';
 import CountdownTimer from '@/components/wedding/CountdownTimer';
 import HouseholdLookup from '@/components/wedding/HouseholdLookup';
 import AnimatedSection from '@/components/wedding/AnimatedSection';
@@ -89,25 +88,23 @@ const HomePage = () => {
         </motion.div>
       </section>
 
-      {/* Love Story + Photo Split */}
-      <section className="bg-background">
-        <div className="grid md:grid-cols-2 min-h-[60vh]">
-          <AnimatedSection className="flex items-center justify-center px-8 py-20 md:py-32 md:px-16">
-            <div className="max-w-md">
-              <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-6">Our Wedding</p>
-              <h2 className="font-display text-3xl md:text-5xl text-foreground leading-tight mb-8">
-                Our Love Story
-              </h2>
-              <div className="w-12 h-px bg-primary mb-8" />
-              <p className="font-sans text-sm md:text-base text-muted-foreground leading-[1.9]">
-                Our love story started with a spark and grew stronger with every cup of chai we shared. What began as simple moments together slowly became a journey filled with laughter, warmth, and countless memories. We can't wait to celebrate this next chapter surrounded by the people who mean the most to us.
-              </p>
-            </div>
-          </AnimatedSection>
-          <div className="relative min-h-[50vh] md:min-h-0">
-            <img src={gallery1} alt="Bravean and Keerthi" className="absolute inset-0 w-full h-full object-cover" />
-          </div>
-        </div>
+      {/* Love Story */}
+      <section className="py-24 md:py-32 px-6 bg-background">
+        <AnimatedSection className="max-w-2xl mx-auto text-center">
+          <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-6">Our Wedding</p>
+          <h2 className="font-display text-3xl md:text-5xl text-foreground leading-tight mb-8">
+            Our Love Story
+          </h2>
+          <div className="w-12 h-px bg-primary mx-auto mb-8" />
+          <p className="font-sans text-sm md:text-base text-muted-foreground leading-[1.9] max-w-xl mx-auto">
+            Our love story started with a spark and grew stronger with every cup of chai we shared. What began as simple moments together slowly became a journey filled with laughter, warmth, and countless memories. We can't wait to celebrate this next chapter surrounded by the people who mean the most to us.
+          </p>
+        </AnimatedSection>
+      </section>
+
+      {/* Full-width Photo */}
+      <section className="overflow-hidden">
+        <img src={gallery1} alt="Bravean and Keerthi" className="w-full h-auto object-contain" />
       </section>
 
       {/* Countdown */}
@@ -118,14 +115,9 @@ const HomePage = () => {
         </AnimatedSection>
       </section>
 
-      {/* Photo + Guest Lookup Split */}
-      <section className="bg-background">
-        <div className="grid md:grid-cols-2 min-h-[60vh]">
-          <div className="relative min-h-[50vh] md:min-h-0 order-last md:order-first">
-            <img src={gallery2} alt="Bravean and Keerthi" className="absolute inset-0 w-full h-full object-cover" />
-          </div>
-          <div className="flex items-center justify-center px-8 py-20 md:py-32 md:px-16">
-            <AnimatedSection className="max-w-md w-full">
+      {/* Guest Lookup */}
+      <section id="rsvp-gate" className="py-24 md:py-32 px-6 bg-background">
+        <AnimatedSection className="max-w-3xl mx-auto">
           {!isAuthenticated ? (
             <HouseholdLookup />
           ) : (
@@ -136,7 +128,7 @@ const HomePage = () => {
                   <Link
                     key={link.to}
                     to={link.to}
-                    className="py-5 px-4 border border-border bg-background hover:border-primary transition-colors duration-300 text-center group"
+                    className="py-5 px-4 border border-border bg-card hover:border-primary transition-colors duration-300 text-center group"
                   >
                     <span className="font-sans text-[11px] tracking-[0.2em] uppercase text-muted-foreground group-hover:text-foreground transition-colors">
                       {link.label}
@@ -146,9 +138,7 @@ const HomePage = () => {
               </div>
             </div>
           )}
-            </AnimatedSection>
-          </div>
-        </div>
+        </AnimatedSection>
       </section>
 
       <Footer />
