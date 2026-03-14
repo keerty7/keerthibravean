@@ -125,7 +125,7 @@ const AskQuestionForm = () => {
             />
           </div>
           <div>
-            <label htmlFor="faq-question" className="block font-sans text-[10px] tracking-[0.3em] uppercase text-muted-foreground mb-3">
+            <label htmlFor="faq-question" className="block font-sans text-xs tracking-[0.3em] uppercase text-muted-foreground mb-3 font-medium">
               Your Question
             </label>
             <textarea
