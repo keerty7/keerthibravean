@@ -36,7 +36,7 @@ const GalleryPage = () => {
             <span className="font-display text-gold italic text-sm">✦</span>
           </div>
           <p className="font-sans text-sm text-muted-foreground leading-[2] max-w-lg mx-auto">
-            The family and friends who mean the most to us — every memory captured here is a reminder of the love that surrounds our journey together.
+            The family and friends who mean the most to us — not everyone could be captured in these pictures, but every one of you is part of our story.
           </p>
         </AnimatedSection>
 
