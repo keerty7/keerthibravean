@@ -44,7 +44,7 @@ const HomePage = () => {
             initial={{ opacity: 0, letterSpacing: '0.2em' }}
             animate={{ opacity: 1, letterSpacing: '0.6em' }}
             transition={{ delay: 0.3, duration: 1.8, ease: 'easeOut' }}
-            className="font-sans text-[10px] md:text-xs uppercase text-white/50 mb-10"
+            className="font-sans text-[10px] md:text-xs font-semibold uppercase text-white/70 mb-10"
           >
             Together with their families
           </motion.p>
