@@ -86,7 +86,7 @@ const EventsPage = () => {
 
       {/* Wedding Reception */}
       {isInvitedToReception && (
-        <section className={`py-24 md:py-32 px-6 ${isInvitedToCeremony ? 'bg-card border-y border-border/40' : 'bg-background'}`}>
+        <section className={`py-24 md:py-32 px-6 ${isInvitedToCeremony ? 'bg-background' : 'bg-background'}`}>
           <AnimatedSection className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
               <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-4">Reception</p>

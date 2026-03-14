@@ -195,7 +195,7 @@ const RSVPPage = () => {
             </div>
             <h2 className="font-display text-4xl text-foreground mb-4">Thank You</h2>
             <p className="font-sans text-sm text-muted-foreground max-w-md mx-auto leading-relaxed mb-2">
-              Your RSVP for <span className="font-medium text-foreground">{household.householdName}</span> has been received.
+              Your RSVP has been received. Thank you!
             </p>
             <div className="mt-4 space-y-1">
               {memberRsvps.map(m => (

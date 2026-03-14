@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { useGuest } from '@/contexts/GuestContext';
 import heroImage from '@/assets/hero-wedding.jpg';
 import gallery1 from '@/assets/gallery-1.jpg';
-import gallery2 from '@/assets/gallery-2.jpg';
 import CountdownTimer from '@/components/wedding/CountdownTimer';
 import HouseholdLookup from '@/components/wedding/HouseholdLookup';
 import AnimatedSection from '@/components/wedding/AnimatedSection';

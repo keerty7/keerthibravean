@@ -89,17 +89,6 @@ const TravelPage = () => {
                   </div>
                 </div>
 
-                <div className="flex items-start gap-4">
-                  <Bus className="text-primary mt-1 shrink-0" size={18} />
-                  <div>
-                    <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">Shuttle Service</h4>
-                    <p className="font-sans text-sm text-muted-foreground mt-1 leading-relaxed">
-                      A complimentary shuttle will run between the ceremony venue and reception. 
-                      Return shuttles to recommended hotels will also be provided.
-                    </p>
-                  </div>
-                </div>
-
                 <div>
                   <div className="flex items-start gap-4 mb-6">
                     <Hotel className="text-primary mt-1 shrink-0" size={18} />
@@ -107,16 +96,13 @@ const TravelPage = () => {
                   </div>
                   <div className="space-y-3">
                     {[
-                      { name: 'Warbrook House Hotel', desc: 'Stay at the reception venue. Limited rooms.', code: 'KB2026', link: '#' },
-                      { name: 'The Elvetham Hotel', desc: '10 minutes from the venue.', code: 'KEERTHIBRAVEAN', link: '#' },
-                      { name: 'Holiday Inn Fleet', desc: '15 minutes drive, budget-friendly.', code: 'WEDDING26', link: '#' },
+                      { name: 'Warbrook House Hotel', desc: 'Stay at the reception venue. Limited rooms.', link: '#' },
+                      { name: 'The Elvetham Hotel', desc: '10 minutes from the venue.', link: '#' },
+                      { name: 'Holiday Inn Fleet', desc: '15 minutes drive, budget-friendly.', link: '#' },
                     ].map((hotel, i) => (
                       <div key={i} className="p-5 bg-background border border-border">
                         <h5 className="font-display text-base text-foreground">{hotel.name}</h5>
                         <p className="font-sans text-sm text-muted-foreground mt-1">{hotel.desc}</p>
-                        <p className="font-sans text-[10px] text-primary mt-2 tracking-wider">
-                          Group code: <span className="font-medium">{hotel.code}</span>
-                        </p>
                         <a href={hotel.link} className="inline-block mt-2 font-sans text-[10px] tracking-[0.2em] uppercase text-foreground hover:text-primary transition-colors">
                           Book Now →
                         </a>
