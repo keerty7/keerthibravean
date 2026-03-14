@@ -113,11 +113,12 @@ const RSVPPage = () => {
         // Update existing RSVP
         await supabase.from('rsvps').update({
           email: contactEmail,
+          phone: contactPhone || null,
           guest_count: attendingCount,
           attending_ceremony: memberRsvps.some(m => m.attending_ceremony === 'Attending') ? 'Attending' : 'Not Attending',
           attending_reception: memberRsvps.some(m => m.attending_reception === 'Attending') ? 'Attending' : 'Not Attending',
           notes,
-        }).eq('id', existingRsvpId);
+        } as any).eq('id', existingRsvpId);
 
         // Delete old members and re-insert
         await supabase.from('rsvp_members').delete().eq('rsvp_id', existingRsvpId);
