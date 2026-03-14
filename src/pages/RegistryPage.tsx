@@ -12,29 +12,29 @@ const RegistryPage = () => {
           <h2 className="font-display text-4xl md:text-5xl text-foreground mb-4">Gift Registry</h2>
           <p className="font-sans text-sm text-muted-foreground max-w-xl mx-auto mb-16 leading-relaxed">
             Your presence at our wedding is the greatest gift of all. However, if you wish to 
-            honour us with a gift, here are a few options.
+            honour us with a gift, we would be grateful for a contribution towards our future together.
           </p>
         </AnimatedSection>
 
-        <div className="max-w-5xl mx-auto grid md:grid-cols-3 gap-4">
-          {registryItems.map((item, i) => (
-            <AnimatedSection key={i} delay={i * 0.1}>
-              <div className="bg-card border border-border p-10 text-center h-full flex flex-col">
-                <div className="mx-auto mb-5 w-12 h-12 rounded-full bg-muted flex items-center justify-center">
-                  <item.icon className="text-primary" size={20} />
-                </div>
-                <h3 className="font-display text-xl text-foreground mb-3">{item.title}</h3>
-                <p className="font-sans text-sm text-muted-foreground leading-relaxed flex-1">{item.description}</p>
-                <a
-                  href={item.link}
-                  className="inline-flex items-center justify-center gap-2 mt-8 px-6 py-3 border border-foreground text-foreground hover:bg-foreground hover:text-background transition-all duration-300 font-sans text-[10px] tracking-[0.25em] uppercase"
-                >
-                  {item.cta} <ExternalLink size={12} />
-                </a>
-              </div>
-            </AnimatedSection>
-          ))}
-        </div>
+        <AnimatedSection className="max-w-md mx-auto">
+          <div className="bg-card border border-border p-10 text-center">
+            <div className="mx-auto mb-5 w-12 h-12 rounded-full bg-muted flex items-center justify-center">
+              <Heart className="text-primary" size={20} />
+            </div>
+            <h3 className="font-display text-xl text-foreground mb-3">Gift Contribution</h3>
+            <p className="font-sans text-sm text-muted-foreground leading-relaxed mb-8">
+              Help us start our married life together. Your contribution towards our future means the world to us.
+            </p>
+            <a
+              href="https://prezola.com/buy/view/274287"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 border border-foreground text-foreground hover:bg-foreground hover:text-background transition-all duration-300 font-sans text-[10px] tracking-[0.25em] uppercase"
+            >
+              Contribute <ExternalLink size={12} />
+            </a>
+          </div>
+        </AnimatedSection>
 
       </section>
 

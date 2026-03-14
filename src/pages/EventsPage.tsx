@@ -118,8 +118,8 @@ const EventsPage = () => {
                   <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium mb-6">Evening Schedule</h4>
                   <div className="space-y-5">
                     {[
-                      { time: '5:00 PM – 7:00 PM', event: 'Canapés & Welcome Drinks', desc: 'Mingle and enjoy canapés on the terrace' },
-                      { time: '7:00 PM – 9:30 PM', event: 'Wedding Dinner', desc: 'Three-course dinner in the grand hall' },
+                      { time: '5:00 PM – 7:00 PM', event: 'Canapés & Welcome Drinks', desc: 'Mingle and enjoy canapés in the marquee' },
+                      { time: '7:00 PM – 9:30 PM', event: 'Wedding Dinner', desc: 'Three-course dinner in the marquee' },
                       { time: '9:30 PM onwards', event: 'Dance Floor Opens', desc: 'Dance the night away with us' },
                     ].map((item, i) => (
                       <div key={i} className="flex gap-4 items-start pl-5 border-l border-primary/40">
