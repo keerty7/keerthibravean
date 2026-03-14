@@ -198,6 +198,15 @@ const AdminDashboard = () => {
     fetchData();
   };
 
+  const toggleInvitationSent = async (id: string, current: boolean) => {
+    const { error } = await supabase.from('rsvps').update({ invitation_sent: !current } as any).eq('id', id);
+    if (error) {
+      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+    } else {
+      setRsvps(prev => prev.map(r => r.id === id ? { ...r, invitation_sent: !current } : r));
+    }
+  };
+
   const startEditGuest = (g: Guest) => {
     setEditingGuest(g.id);
     setEditValues({ first_name: g.first_name, last_name: g.last_name, group_name: g.group_name || '' });
