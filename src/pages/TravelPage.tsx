@@ -4,6 +4,7 @@ import AnimatedSection from '@/components/wedding/AnimatedSection';
 import MapEmbed from '@/components/wedding/MapEmbed';
 import Footer from '@/components/wedding/Footer';
 import { Car, Train, ParkingCircle, Hotel } from 'lucide-react';
+import travelPhoto from '@/assets/travel-photo.jpg';
 
 const IconBadge = ({ children }: { children: React.ReactNode }) => (
   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary/15 to-primary/5 flex items-center justify-center shrink-0 mt-0.5 ring-1 ring-primary/10">
@@ -171,6 +172,47 @@ const TravelPage = () => {
           </AnimatedSection>
         </section>
       )}
+
+      {/* Photo & Note Section */}
+      <section className="py-28 md:py-36 px-6 bg-background relative overflow-hidden">
+        <AnimatedSection className="max-w-5xl mx-auto relative z-10">
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            <AnimatedSection direction="left">
+              <div className="overflow-hidden">
+                <motion.img
+                  whileInView={{ scale: [1.05, 1] }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.8, ease: [0.25, 0.4, 0.25, 1] }}
+                  src={travelPhoto}
+                  alt="Bravean and Keerthi"
+                  className="w-full h-auto object-cover"
+                />
+              </div>
+            </AnimatedSection>
+            <AnimatedSection direction="right">
+              <div className="text-center md:text-left">
+                <motion.p
+                  initial={{ opacity: 0, letterSpacing: '0.3em' }}
+                  whileInView={{ opacity: 1, letterSpacing: '0.6em' }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.2 }}
+                  className="font-sans text-xs uppercase text-gold mb-5 font-medium"
+                >
+                  A Note From Us
+                </motion.p>
+                <h2 className="font-display text-3xl md:text-5xl text-foreground mb-8">We Can't Wait to See You</h2>
+                <div className="divider-ornament max-w-[160px] mx-auto md:mx-0 mb-8">
+                  <span className="font-display text-gold/60 italic text-sm">✦</span>
+                </div>
+                <p className="font-sans text-sm text-muted-foreground leading-[2.2] max-w-md mx-auto md:mx-0">
+                  Whether you're travelling from near or far, we truly appreciate you making the journey to celebrate with us. 
+                  Your presence means the world to us — please don't hesitate to reach out if you need any help with travel arrangements.
+                </p>
+              </div>
+            </AnimatedSection>
+          </div>
+        </AnimatedSection>
+      </section>
 
       <Footer />
     </div>
