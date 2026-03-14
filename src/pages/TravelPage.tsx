@@ -92,7 +92,7 @@ const TravelPage = () => {
               <h2 className="font-display text-4xl md:text-6xl text-foreground">Reception Travel</h2>
               <p className="font-sans text-sm text-muted-foreground/70 mt-4">Getting to Warbrook House</p>
               <div className="divider-ornament max-w-[200px] mx-auto mt-8">
-                <span className="font-display text-primary/60 italic text-xs">✦</span>
+                <span className="font-display text-gold/60 italic text-sm">✦</span>
               </div>
             </div>
 
