@@ -3,6 +3,7 @@ import AnimatedSection from '@/components/wedding/AnimatedSection';
 import MapEmbed from '@/components/wedding/MapEmbed';
 import Footer from '@/components/wedding/Footer';
 import { Clock, MapPin, Shirt } from 'lucide-react';
+import gallery3 from '@/assets/gallery-3.jpg';
 
 const EventsPage = () => {
   const { isInvitedToCeremony, isInvitedToReception } = useGuest();
@@ -59,6 +60,14 @@ const EventsPage = () => {
               <MapEmbed query="Oshwal Centre, Coopers Lane Road, Potters Bar EN6 4DG" title="Oshwal Centre" />
             </div>
           </AnimatedSection>
+        </section>
+      )}
+
+      {/* Photo Break */}
+      {(isInvitedToCeremony && isInvitedToReception) && (
+        <section className="relative h-[40vh] md:h-[50vh] overflow-hidden">
+          <img src={gallery3} alt="Bravean and Keerthi" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-black/10" />
         </section>
       )}
 

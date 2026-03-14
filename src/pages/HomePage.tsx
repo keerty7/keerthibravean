@@ -4,11 +4,7 @@ import { useGuest } from '@/contexts/GuestContext';
 import heroImage from '@/assets/hero-wedding.jpg';
 import gallery1 from '@/assets/gallery-1.jpg';
 import gallery2 from '@/assets/gallery-2.jpg';
-import gallery3 from '@/assets/gallery-3.jpg';
-import gallery4 from '@/assets/gallery-4.jpg';
 import CountdownTimer from '@/components/wedding/CountdownTimer';
-import Autoplay from 'embla-carousel-autoplay';
-import { Carousel, CarouselContent, CarouselItem } from '@/components/ui/carousel';
 import HouseholdLookup from '@/components/wedding/HouseholdLookup';
 import AnimatedSection from '@/components/wedding/AnimatedSection';
 import Footer from '@/components/wedding/Footer';
@@ -107,12 +103,24 @@ const HomePage = () => {
         </AnimatedSection>
       </section>
 
+      {/* Photo Break */}
+      <section className="relative h-[40vh] md:h-[50vh] overflow-hidden">
+        <img src={gallery1} alt="Bravean and Keerthi" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-black/10" />
+      </section>
+
       {/* Countdown */}
       <section className="py-24 md:py-32 px-6 bg-card border-y border-border/40">
         <AnimatedSection className="max-w-3xl mx-auto text-center">
           <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-8">Counting Down</p>
           <CountdownTimer />
         </AnimatedSection>
+      </section>
+
+      {/* Photo Break */}
+      <section className="relative h-[40vh] md:h-[50vh] overflow-hidden">
+        <img src={gallery2} alt="Bravean and Keerthi" className="w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-black/10" />
       </section>
 
       {/* Guest Lookup / Personalised Links */}
