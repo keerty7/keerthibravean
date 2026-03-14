@@ -46,7 +46,7 @@ const RegistryPage = () => {
               href="https://prezola.com/buy/view/274287"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2.5 px-10 py-4 bg-foreground text-background hover:bg-foreground/90 transition-all duration-500 font-sans text-[10px] tracking-[0.3em] uppercase group"
+              className="inline-flex items-center justify-center gap-2.5 px-10 py-4 bg-foreground text-background hover:bg-foreground/90 transition-all duration-500 font-sans text-xs tracking-[0.3em] uppercase group font-medium"
             >
               Contribute <ExternalLink size={12} className="group-hover:translate-x-0.5 transition-transform duration-300" />
             </a>
