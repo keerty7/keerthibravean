@@ -175,6 +175,7 @@ const AdminDashboard = () => {
       guest_type: newGuest.guest_type,
       invited_to_ceremony: newGuest.invited_to_ceremony,
       invited_to_reception: newGuest.invited_to_reception,
+      is_primary_contact: newGuest.is_primary_contact,
     });
     if (error) {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
