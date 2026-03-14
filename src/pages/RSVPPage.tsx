@@ -243,6 +243,11 @@ const RSVPPage = () => {
               <Input type="email" required value={contactEmail} onChange={e => setContactEmail(e.target.value)} placeholder="For confirmation" className="bg-card border-border h-11" />
             </div>
 
+            <div>
+              <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Phone Number <span className="normal-case tracking-normal text-muted-foreground">(optional)</span></label>
+              <Input type="tel" value={contactPhone} onChange={e => setContactPhone(e.target.value)} placeholder="Your phone number" className="bg-card border-border h-11" />
+            </div>
+
             {memberRsvps.map((member, i) => (
               <div key={member.guest_id} className="border border-border p-6 space-y-5">
                 <h4 className="font-display text-lg text-foreground">{member.name}</h4>
