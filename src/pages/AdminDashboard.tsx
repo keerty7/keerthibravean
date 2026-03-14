@@ -27,6 +27,7 @@ type RSVP = {
   email: string;
   attending_ceremony: string | null;
   attending_reception: string | null;
+  dietary_restrictions: string | null;
   guest_count: number;
   submitted_at: string;
   notes: string | null;
