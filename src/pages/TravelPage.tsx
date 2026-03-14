@@ -114,7 +114,7 @@ const TravelPage = () => {
                   <div className="flex items-start gap-5">
                     <IconBadge><Train className="text-primary" size={16} /></IconBadge>
                     <div>
-                      <h4 className="font-sans text-[10px] tracking-[0.25em] uppercase text-foreground font-medium">Public Transport</h4>
+                      <h4 className="font-sans text-xs tracking-[0.25em] uppercase text-foreground font-medium">Public Transport</h4>
                       <p className="font-sans text-sm text-muted-foreground mt-1.5 leading-[1.9]">
                         The nearest station is Winchfield (South Western Railway from London Waterloo, approx. 45 minutes). 
                         A taxi from the station takes approximately 10 minutes.
