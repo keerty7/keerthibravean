@@ -346,7 +346,7 @@ const AdminDashboard = () => {
                       <td className="p-3"><span className={r.attending_ceremony === 'Attending' ? 'text-accent' : 'text-muted-foreground'}>{r.attending_ceremony || '—'}</span></td>
                       <td className="p-3"><span className={r.attending_reception === 'Attending' ? 'text-accent' : 'text-muted-foreground'}>{r.attending_reception || '—'}</span></td>
                       <td className="p-3">{r.guest_count}</td>
-                      <td className="p-3 text-muted-foreground text-xs">{r.dietary_restrictions || '—'}</td>
+                      <td className="p-3 text-muted-foreground text-xs">{(() => { const members = rsvpMembers.filter(m => m.rsvp_id === r.id); const diets = members.map(m => m.dietary_restrictions).filter(Boolean); return diets.length > 0 ? diets.join(', ') : r.dietary_restrictions || '—'; })()}</td>
                       <td className="p-3 text-muted-foreground text-xs">{new Date(r.submitted_at).toLocaleDateString()}</td>
                       <td className="p-3"><button onClick={(e) => { e.stopPropagation(); deleteRsvp(r.id); }} className="text-muted-foreground hover:text-destructive"><Trash2 size={14} /></button></td>
                     </tr>
