@@ -1,31 +1,7 @@
-import { ExternalLink, Gift, Heart, Plane } from 'lucide-react';
+import { ExternalLink, Heart } from 'lucide-react';
 import AnimatedSection from '@/components/wedding/AnimatedSection';
 import Footer from '@/components/wedding/Footer';
 import gallery4 from '@/assets/gallery-4.jpg';
-
-const registryItems = [
-  {
-    icon: Plane,
-    title: 'Honeymoon Fund',
-    description: 'Help us create unforgettable memories on our honeymoon. Your contribution towards our dream trip means the world to us.',
-    link: '#',
-    cta: 'Contribute',
-  },
-  {
-    icon: Gift,
-    title: 'John Lewis Registry',
-    description: 'Browse our curated wish list of items to help us build our new home together.',
-    link: '#',
-    cta: 'View Registry',
-  },
-  {
-    icon: Heart,
-    title: 'Charity Donation',
-    description: 'In lieu of gifts, consider a donation to one of our chosen charities close to our hearts.',
-    link: '#',
-    cta: 'Donate',
-  },
-];
 
 const RegistryPage = () => {
   return (
