@@ -10,7 +10,7 @@ import EventsPage from "./pages/EventsPage";
 import TravelPage from "./pages/TravelPage";
 import RegistryPage from "./pages/RegistryPage";
 import RSVPPage from "./pages/RSVPPage";
-import GalleryPage from "./pages/GalleryPage";
+
 import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
 import NotFound from "./pages/NotFound";
