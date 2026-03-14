@@ -263,7 +263,7 @@ const RSVPPage = () => {
 
                 {isInvitedToReception && (
                   <div>
-                    <label className="font-sans text-[10px] tracking-[0.2em] uppercase text-foreground mb-2 block">Wedding Reception</label>
+                    <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Wedding Reception</label>
                     <div className="flex gap-2">
                       {['Attending', 'Not Attending'].map(opt => (
                         <button key={opt} type="button" onClick={() => updateMember(i, 'attending_reception', opt)}
