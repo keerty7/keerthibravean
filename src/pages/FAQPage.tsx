@@ -160,6 +160,16 @@ const AskQuestionForm = () => {
 };
 
 const FAQPage = () => {
+  const { isInvitedToReception } = useGuest();
+
+  const faqs = [
+    ...baseFaqs,
+    {
+      question: "What's the dress code?",
+      answer: getDressCodeAnswer(isInvitedToReception),
+    },
+  ];
+
   return (
     <div className="pt-16">
       <section className="py-28 md:py-36 px-6 bg-background relative overflow-hidden">
