@@ -31,7 +31,7 @@ const HomePage = () => {
   return (
     <div className="scroll-smooth">
       {/* Hero with parallax */}
-      <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden">
+      <section ref={heroRef} className="relative h-screen flex items-center justify-center overflow-hidden [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
         <motion.div className="absolute inset-0" style={{ scale: heroScale }}>
           <img src={heroImage} alt="Bravean and Keerthi" className="w-full h-full object-cover object-center" />
           <div className="absolute inset-0 bg-gradient-to-b from-black/25 via-black/5 to-black/60" />

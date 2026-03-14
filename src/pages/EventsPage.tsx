@@ -225,7 +225,15 @@ const EventsPage = () => {
               </div>
 
               <AnimatedSection direction="right">
-                <MapEmbed query="Warbrook House, Eversley, Hook RG27 0PL" title="Warbrook House" />
+                <motion.img
+                  src={warbrookHouse}
+                  alt="Warbrook House"
+                  className="w-full h-64 md:h-80 object-cover rounded-lg shadow-lg"
+                  initial={{ opacity: 0, scale: 1.05 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.2, ease: [0.25, 0.4, 0.25, 1] }}
+                />
               </AnimatedSection>
             </div>
           </AnimatedSection>
