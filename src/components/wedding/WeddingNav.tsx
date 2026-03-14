@@ -39,8 +39,8 @@ const WeddingNav = () => {
   return (
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${navBg}`}>
       <div className="max-w-6xl mx-auto flex items-center justify-between py-5 px-6">
-        <Link to="/" className={`font-display text-xl tracking-[0.2em] ${textColor} transition-colors duration-500`}>
-          B <span className="text-sm italic text-gold/60">&</span> K
+        <Link to="/" className={`font-display text-2xl md:text-3xl tracking-[0.2em] ${textColor} transition-colors duration-500`}>
+          B <span className="text-base italic text-gold/60">&</span> K
         </Link>
 
         {/* Desktop */}
