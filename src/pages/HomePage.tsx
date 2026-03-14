@@ -89,24 +89,25 @@ const HomePage = () => {
         </motion.div>
       </section>
 
-      {/* Welcome */}
-      <section className="py-24 md:py-32 px-6 bg-background">
-        <AnimatedSection className="max-w-2xl mx-auto text-center">
-          <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-6">Our Wedding</p>
-          <h2 className="font-display text-3xl md:text-5xl text-foreground leading-tight mb-8">
-            Our Love Story
-          </h2>
-          <div className="w-12 h-px bg-primary mx-auto mb-8" />
-          <p className="font-sans text-sm md:text-base text-muted-foreground leading-[1.9] max-w-xl mx-auto">
-            Our love story started with a spark and grew stronger with every cup of chai we shared. What began as simple moments together slowly became a journey filled with laughter, warmth, and countless memories. We can't wait to celebrate this next chapter surrounded by the people who mean the most to us.
-          </p>
-        </AnimatedSection>
-      </section>
-
-      {/* Photo Break */}
-      <section className="relative h-[40vh] md:h-[50vh] overflow-hidden">
-        <img src={gallery1} alt="Bravean and Keerthi" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-black/10" />
+      {/* Love Story + Photo Split */}
+      <section className="bg-background">
+        <div className="grid md:grid-cols-2 min-h-[60vh]">
+          <AnimatedSection className="flex items-center justify-center px-8 py-20 md:py-32 md:px-16">
+            <div className="max-w-md">
+              <p className="font-sans text-[10px] tracking-[0.5em] uppercase text-muted-foreground mb-6">Our Wedding</p>
+              <h2 className="font-display text-3xl md:text-5xl text-foreground leading-tight mb-8">
+                Our Love Story
+              </h2>
+              <div className="w-12 h-px bg-primary mb-8" />
+              <p className="font-sans text-sm md:text-base text-muted-foreground leading-[1.9]">
+                Our love story started with a spark and grew stronger with every cup of chai we shared. What began as simple moments together slowly became a journey filled with laughter, warmth, and countless memories. We can't wait to celebrate this next chapter surrounded by the people who mean the most to us.
+              </p>
+            </div>
+          </AnimatedSection>
+          <div className="relative min-h-[50vh] md:min-h-0">
+            <img src={gallery1} alt="Bravean and Keerthi" className="absolute inset-0 w-full h-full object-cover" />
+          </div>
+        </div>
       </section>
 
       {/* Countdown */}
@@ -117,15 +118,14 @@ const HomePage = () => {
         </AnimatedSection>
       </section>
 
-      {/* Photo Break */}
-      <section className="relative h-[40vh] md:h-[50vh] overflow-hidden">
-        <img src={gallery2} alt="Bravean and Keerthi" className="w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-black/10" />
-      </section>
-
-      {/* Guest Lookup */}
-      <section id="rsvp-gate" className="py-24 md:py-32 px-6 bg-card border-y border-border/40">
-        <AnimatedSection className="max-w-3xl mx-auto">
+      {/* Photo + Guest Lookup Split */}
+      <section className="bg-background">
+        <div className="grid md:grid-cols-2 min-h-[60vh]">
+          <div className="relative min-h-[50vh] md:min-h-0 order-last md:order-first">
+            <img src={gallery2} alt="Bravean and Keerthi" className="absolute inset-0 w-full h-full object-cover" />
+          </div>
+          <div className="flex items-center justify-center px-8 py-20 md:py-32 md:px-16">
+            <AnimatedSection className="max-w-md w-full">
           {!isAuthenticated ? (
             <HouseholdLookup />
           ) : (
@@ -146,7 +146,9 @@ const HomePage = () => {
               </div>
             </div>
           )}
-        </AnimatedSection>
+            </AnimatedSection>
+          </div>
+        </div>
       </section>
 
       <Footer />
