@@ -137,11 +137,12 @@ const RSVPPage = () => {
           first_name: household.householdName,
           last_name: '',
           email: contactEmail,
+          phone: contactPhone || null,
           guest_count: attendingCount,
           attending_ceremony: memberRsvps.some(m => m.attending_ceremony === 'Attending') ? 'Attending' : 'Not Attending',
           attending_reception: memberRsvps.some(m => m.attending_reception === 'Attending') ? 'Attending' : 'Not Attending',
           notes,
-        }).select().single();
+        } as any).select().single();
 
         if (error) throw error;
 
