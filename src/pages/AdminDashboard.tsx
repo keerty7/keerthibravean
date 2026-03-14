@@ -229,13 +229,15 @@ const AdminDashboard = () => {
       </header>
 
       <div className="max-w-6xl mx-auto p-6 space-y-8">
-        <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-7 gap-4">
           {[
             { label: 'Total Guests', value: stats.totalGuests },
             { label: 'Households', value: stats.totalHouseholds },
             { label: 'RSVPs Received', value: stats.totalRsvps },
             { label: 'Ceremony Yes', value: stats.ceremonyAttending },
             { label: 'Reception Yes', value: stats.receptionAttending },
+            { label: 'Ceremony Invites Sent', value: stats.ceremonyInvitesSent },
+            { label: 'Reception Invites Sent', value: stats.receptionInvitesSent },
           ].map(s => (
             <div key={s.label} className="bg-card border border-border p-5 text-center">
               <p className="font-display text-3xl text-foreground">{s.value}</p>
