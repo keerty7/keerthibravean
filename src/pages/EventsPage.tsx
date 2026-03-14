@@ -97,6 +97,15 @@ const EventsPage = () => {
             <div className="grid md:grid-cols-2 gap-16 items-start">
               <div className="space-y-8">
                 <div className="flex items-start gap-4">
+                  <Clock className="text-primary mt-1 shrink-0" size={18} />
+                  <div>
+                    <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">Date & Time</h4>
+                    <p className="font-display text-lg text-foreground mt-1">Saturday, 31st October 2026</p>
+                    <p className="font-sans text-sm text-muted-foreground">Arrival from 5:00 PM</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4">
                   <MapPin className="text-primary mt-1 shrink-0" size={18} />
                   <div>
                     <h4 className="font-sans text-[11px] tracking-[0.2em] uppercase text-foreground font-medium">Venue</h4>
