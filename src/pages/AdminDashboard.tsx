@@ -162,7 +162,30 @@ const AdminDashboard = () => {
     }
   };
 
-  const deleteRsvp = async (id: string) => {
+  const addGuest = async () => {
+    if (!newGuest.first_name.trim() || !newGuest.last_name.trim()) {
+      toast({ title: 'Error', description: 'First and last name are required', variant: 'destructive' });
+      return;
+    }
+    const { error } = await supabase.from('guests').insert({
+      first_name: newGuest.first_name.trim(),
+      last_name: newGuest.last_name.trim(),
+      email: newGuest.email.trim() || null,
+      group_name: newGuest.group_name.trim() || null,
+      guest_type: newGuest.guest_type,
+      invited_to_ceremony: newGuest.invited_to_ceremony,
+      invited_to_reception: newGuest.invited_to_reception,
+    });
+    if (error) {
+      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+    } else {
+      toast({ title: 'Success', description: 'Guest added' });
+      setNewGuest({ first_name: '', last_name: '', email: '', group_name: '', guest_type: 'wedding', invited_to_ceremony: true, invited_to_reception: false });
+      setShowAddRow(false);
+      fetchData();
+    }
+  };
+
     await supabase.from('rsvps').delete().eq('id', id);
     fetchData();
   };
