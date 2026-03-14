@@ -86,18 +86,6 @@ const HomePage = () => {
             </p>
           </motion.div>
         </motion.div>
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2.8, duration: 1.5 }}
-          className="absolute bottom-12 left-1/2 -translate-x-1/2"
-        >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ repeat: Infinity, duration: 2.5, ease: 'easeInOut' }}
-            className="w-px h-20 bg-gradient-to-b from-gold/40 to-transparent mx-auto"
-          />
-        </motion.div>
       </section>
 
       {/* Love Story */}
