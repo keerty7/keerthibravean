@@ -40,8 +40,8 @@ const CountdownTimer = () => {
           transition={{ delay: i * 0.1, duration: 0.8, ease: [0.25, 0.4, 0.25, 1] }}
           className="text-center"
         >
-          <div className="w-[72px] h-[72px] md:w-28 md:h-28 border border-primary/20 bg-background/50 backdrop-blur-sm flex items-center justify-center mb-3 relative overflow-hidden group">
-            <div className="absolute inset-0 bg-gradient-to-b from-primary/[0.03] to-transparent" />
+          <div className="w-[72px] h-[72px] md:w-28 md:h-28 border border-gold/30 bg-background/50 backdrop-blur-sm flex items-center justify-center mb-3 relative overflow-hidden group">
+            <div className="absolute inset-0 bg-gradient-to-b from-gold/[0.05] to-transparent" />
             <motion.span
               key={unit.value}
               initial={{ opacity: 0, y: -8 }}
@@ -52,7 +52,7 @@ const CountdownTimer = () => {
               {String(unit.value).padStart(2, '0')}
             </motion.span>
           </div>
-          <span className="font-sans text-[8px] md:text-[10px] tracking-[0.4em] uppercase text-muted-foreground">
+          <span className="font-sans text-[10px] md:text-xs tracking-[0.4em] uppercase text-gold font-medium">
             {unit.label}
           </span>
         </motion.div>

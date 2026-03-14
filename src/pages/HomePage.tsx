@@ -44,7 +44,7 @@ const HomePage = () => {
             initial={{ opacity: 0, letterSpacing: '0.2em' }}
             animate={{ opacity: 1, letterSpacing: '0.6em' }}
             transition={{ delay: 0.3, duration: 1.8, ease: 'easeOut' }}
-            className="font-sans text-[10px] md:text-xs uppercase text-white/50 mb-10"
+            className="font-sans text-xs md:text-sm uppercase text-gold-light/80 mb-10 font-medium"
           >
             Together with their families
           </motion.p>
@@ -60,7 +60,7 @@ const HomePage = () => {
             initial={{ opacity: 0, scale: 0.5 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: 1.1, duration: 1 }}
-            className="font-display text-2xl md:text-3xl text-white/40 italic my-5"
+            className="font-display text-2xl md:text-3xl text-gold/60 italic my-5"
           >
             &
           </motion.p>
@@ -78,10 +78,10 @@ const HomePage = () => {
             transition={{ delay: 1.6, duration: 1.2 }}
             className="mt-14"
           >
-            <p className="font-sans text-xs md:text-sm tracking-[0.5em] uppercase text-white/60">
+            <p className="font-sans text-sm md:text-base tracking-[0.5em] uppercase text-gold-light/80 font-medium">
               27th October 2026
             </p>
-            <p className="font-sans text-[10px] tracking-[0.35em] uppercase text-white/30 mt-3">
+            <p className="font-sans text-xs tracking-[0.35em] uppercase text-white/50 mt-3 font-medium">
               Oshwal Centre · Potters Bar
             </p>
           </motion.div>
@@ -95,7 +95,7 @@ const HomePage = () => {
           <motion.div
             animate={{ y: [0, 10, 0] }}
             transition={{ repeat: Infinity, duration: 2.5, ease: 'easeInOut' }}
-            className="w-px h-20 bg-gradient-to-b from-white/20 to-transparent mx-auto"
+            className="w-px h-20 bg-gradient-to-b from-gold/40 to-transparent mx-auto"
           />
         </motion.div>
       </section>
@@ -108,9 +108,9 @@ const HomePage = () => {
             Our Love Story
           </h2>
           <div className="divider-ornament max-w-[200px] mx-auto mb-12">
-            <span className="font-display text-primary/60 italic text-xs">✦</span>
+            <span className="font-display text-gold italic text-sm">✦</span>
           </div>
-          <p className="font-sans text-sm md:text-base text-muted-foreground leading-[2.2] max-w-lg mx-auto">
+          <p className="font-sans text-sm md:text-base text-muted-foreground leading-[2.2] max-w-lg mx-auto font-normal">
             Our love story started with a spark and grew stronger with every cup of chai we shared. What began as simple moments together slowly became a journey filled with laughter, warmth, and countless memories. We can't wait to celebrate this next chapter surrounded by the people who mean the most to us.
           </p>
         </AnimatedSection>
@@ -135,15 +135,15 @@ const HomePage = () => {
       </motion.section>
 
       {/* Countdown */}
-      <section className="py-20 md:py-28 px-6 bg-card border-y border-border/20 relative overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary/[0.02] via-transparent to-primary/[0.02]" />
+      <section className="py-20 md:py-28 px-6 bg-card border-y border-gold-light/30 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-gold/[0.03] via-transparent to-gold/[0.03]" />
         <AnimatedSection className="max-w-3xl mx-auto text-center relative z-10">
           <motion.p
             initial={{ opacity: 0, letterSpacing: '0.3em' }}
             whileInView={{ opacity: 1, letterSpacing: '0.6em' }}
             viewport={{ once: true }}
             transition={{ duration: 1.2 }}
-            className="font-sans text-[10px] uppercase text-primary mb-12"
+            className="font-sans text-xs uppercase text-gold mb-12 font-medium"
           >
             Counting Down
           </motion.p>
@@ -170,9 +170,9 @@ const HomePage = () => {
                   >
                     <Link
                       to={link.to}
-                      className="block py-7 px-4 border border-border/60 bg-card hover:border-primary/40 hover:shadow-lg transition-all duration-500 text-center group ring-1 ring-transparent hover:ring-primary/10"
+                      className="block py-7 px-4 border border-gold-light/40 bg-card hover:border-gold/60 hover:shadow-lg transition-all duration-500 text-center group ring-1 ring-transparent hover:ring-gold/10"
                     >
-                      <span className="font-sans text-[10px] tracking-[0.25em] uppercase text-muted-foreground group-hover:text-foreground transition-colors duration-300">
+                      <span className="font-sans text-xs tracking-[0.25em] uppercase text-muted-foreground group-hover:text-gold transition-colors duration-300 font-medium">
                         {link.label}
                       </span>
                     </Link>

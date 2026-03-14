@@ -31,7 +31,7 @@ const WeddingNav = () => {
 
   const isHome = location.pathname === '/';
   const navBg = scrolled || !isHome
-    ? 'bg-background/90 backdrop-blur-xl border-b border-border/30 shadow-sm'
+    ? 'bg-background/90 backdrop-blur-xl border-b border-gold-light/20 shadow-sm'
     : 'bg-transparent';
   const textColor = scrolled || !isHome ? 'text-foreground' : 'text-primary-foreground';
   const mutedColor = scrolled || !isHome ? 'text-muted-foreground' : 'text-primary-foreground/60';
@@ -40,7 +40,7 @@ const WeddingNav = () => {
     <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${navBg}`}>
       <div className="max-w-6xl mx-auto flex items-center justify-between py-5 px-6">
         <Link to="/" className={`font-display text-xl tracking-[0.2em] ${textColor} transition-colors duration-500`}>
-          B <span className="text-sm italic opacity-60">&</span> K
+          B <span className="text-sm italic text-gold/60">&</span> K
         </Link>
 
         {/* Desktop */}
@@ -49,7 +49,7 @@ const WeddingNav = () => {
             <Link
               key={link.to}
               to={link.to}
-              className={`relative font-sans text-[11px] tracking-[0.25em] uppercase transition-all duration-500 hover:opacity-100 ${
+              className={`relative font-sans text-xs tracking-[0.25em] uppercase transition-all duration-500 hover:opacity-100 font-medium ${
                 location.pathname === link.to
                   ? `${textColor} opacity-100`
                   : `${mutedColor} opacity-70`
@@ -59,14 +59,14 @@ const WeddingNav = () => {
               {location.pathname === link.to && (
                 <motion.div
                   layoutId="nav-underline"
-                  className="absolute -bottom-1.5 left-0 right-0 h-px bg-primary"
+                  className="absolute -bottom-1.5 left-0 right-0 h-px bg-gold"
                   transition={{ duration: 0.3 }}
                 />
               )}
             </Link>
           ))}
           {isAuthenticated && (
-            <button onClick={logout} className={`font-sans text-[11px] tracking-[0.2em] uppercase ${mutedColor} opacity-50 hover:opacity-100 transition-all duration-500`}>
+            <button onClick={logout} className={`font-sans text-xs tracking-[0.2em] uppercase ${mutedColor} opacity-50 hover:opacity-100 transition-all duration-500 font-medium`}>
               Logout
             </button>
           )}
@@ -86,7 +86,7 @@ const WeddingNav = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.4, ease: [0.25, 0.4, 0.25, 1] }}
-            className="md:hidden bg-background/95 backdrop-blur-xl border-b border-border/30 overflow-hidden"
+            className="md:hidden bg-background/95 backdrop-blur-xl border-b border-gold-light/20 overflow-hidden"
           >
             <div className="flex flex-col items-center gap-7 py-12">
               {links.map((link, i) => (
@@ -99,8 +99,8 @@ const WeddingNav = () => {
                   <Link
                     to={link.to}
                     onClick={() => setIsOpen(false)}
-                    className={`font-sans text-[11px] tracking-[0.3em] uppercase transition-colors ${
-                      location.pathname === link.to ? 'text-foreground' : 'text-muted-foreground'
+                    className={`font-sans text-xs tracking-[0.3em] uppercase transition-colors font-medium ${
+                      location.pathname === link.to ? 'text-gold' : 'text-muted-foreground'
                     }`}
                   >
                     {link.label}
@@ -113,7 +113,7 @@ const WeddingNav = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: links.length * 0.05, duration: 0.3 }}
                 >
-                  <button onClick={() => { logout(); setIsOpen(false); }} className="font-sans text-[11px] tracking-[0.2em] uppercase text-muted-foreground">
+                  <button onClick={() => { logout(); setIsOpen(false); }} className="font-sans text-xs tracking-[0.2em] uppercase text-muted-foreground font-medium">
                     Logout
                   </button>
                 </motion.div>
