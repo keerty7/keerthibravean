@@ -267,7 +267,7 @@ const RSVPPage = () => {
                     <div className="flex gap-2">
                       {['Attending', 'Not Attending'].map(opt => (
                         <button key={opt} type="button" onClick={() => updateMember(i, 'attending_reception', opt)}
-                          className={`flex-1 py-2.5 border font-sans text-[10px] tracking-[0.1em] uppercase transition-all duration-300 ${
+                          className={`flex-1 py-2.5 border font-sans text-xs tracking-[0.1em] uppercase transition-all duration-300 font-medium ${
                             member.attending_reception === opt ? 'bg-foreground text-background border-foreground' : 'bg-card border-border text-foreground hover:border-foreground'
                           }`}>{opt}</button>
                       ))}
