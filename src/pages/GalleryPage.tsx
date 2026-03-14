@@ -5,7 +5,7 @@ import AnimatedSection from '@/components/wedding/AnimatedSection';
 import Footer from '@/components/wedding/Footer';
 import moments1 from '@/assets/moments-1.jpg';
 import moments2 from '@/assets/moments-2.jpg';
-import moments3 from '@/assets/moments-3.jpg';
+import moments9 from '@/assets/moments-9.jpg';
 import moments4 from '@/assets/moments-4.jpg';
 import moments5 from '@/assets/moments-5.jpg';
 import moments6 from '@/assets/moments-6.jpg';
@@ -13,13 +13,13 @@ import moments7 from '@/assets/moments-7.jpg';
 import moments8 from '@/assets/moments-8.jpg';
 
 const moments = [
-  { src: moments1, caption: 'Winter lights and warm hearts' },
-  { src: moments2, caption: 'Under the night sky together' },
-  { src: moments3, caption: 'Trying to get Bravean to not sleep' },
-  { src: moments4, caption: 'Pizza nights with our favourite people' },
+  { src: moments1, caption: 'Our first moments together' },
   { src: moments5, caption: 'With our beloved grandparents' },
+  { src: moments2, caption: 'Under the night sky together' },
+  { src: moments4, caption: 'Pizza nights with our favourite people' },
+  { src: moments9, caption: 'Date nights in the city' },
   { src: moments6, caption: 'Celebrating together, always' },
-  { src: moments7, caption: 'Where it all began — our families united' },
+  { src: moments7, caption: 'Our engagement day' },
   { src: moments8, caption: 'Surrounded by love and friendship' },
 ];
 
