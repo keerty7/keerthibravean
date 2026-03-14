@@ -348,6 +348,7 @@ const AdminDashboard = () => {
                       <td className="p-3">{members.length > 0 ? (isExpanded ? <ChevronDown size={14} /> : <ChevronRight size={14} />) : null}</td>
                       <td className="p-3 font-medium">{r.first_name}</td>
                       <td className="p-3 text-muted-foreground">{r.email}</td>
+                      <td className="p-3 text-muted-foreground">{r.phone || '—'}</td>
                       <td className="p-3"><span className={r.attending_ceremony === 'Attending' ? 'text-accent' : 'text-muted-foreground'}>{r.attending_ceremony || '—'}</span></td>
                       <td className="p-3"><span className={r.attending_reception === 'Attending' ? 'text-accent' : 'text-muted-foreground'}>{r.attending_reception || '—'}</span></td>
                       <td className="p-3">{r.guest_count}</td>
