@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     question: 'Where can I park?',
-    answer: "There's plenty of free parking on site at both venues.",
+    answer: "There's plenty of free parking on site.",
   },
   {
     question: "What's the dress code?",
