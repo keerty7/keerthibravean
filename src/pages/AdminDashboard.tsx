@@ -151,6 +151,15 @@ const AdminDashboard = () => {
     fetchData();
   };
 
+  const toggleGuestInvite = async (id: string, field: 'invited_to_ceremony' | 'invited_to_reception', current: boolean) => {
+    const { error } = await supabase.from('guests').update({ [field]: !current }).eq('id', id);
+    if (error) {
+      toast({ title: 'Error', description: error.message, variant: 'destructive' });
+    } else {
+      setGuests(prev => prev.map(g => g.id === id ? { ...g, [field]: !current } : g));
+    }
+  };
+
   const deleteRsvp = async (id: string) => {
     await supabase.from('rsvps').delete().eq('id', id);
     fetchData();
