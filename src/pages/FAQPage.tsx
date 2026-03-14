@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Send } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 import AnimatedSection from '@/components/wedding/AnimatedSection';
 import Footer from '@/components/wedding/Footer';
 
@@ -64,6 +65,96 @@ const FAQItem = ({ question, answer, index }: { question: string; answer: string
   );
 };
 
+const AskQuestionForm = () => {
+  const [name, setName] = useState('');
+  const [question, setQuestion] = useState('');
+  const [sending, setSending] = useState(false);
+  const { toast } = useToast();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !question.trim()) return;
+
+    setSending(true);
+
+    const mailtoLink = `mailto:keerthibravean@gmail.com?subject=${encodeURIComponent(`Wedding Question from ${name.trim()}`)}&body=${encodeURIComponent(question.trim())}`;
+    window.open(mailtoLink, '_blank');
+
+    toast({
+      title: 'Opening your email client',
+      description: "Your question is ready to send. Thank you!",
+    });
+
+    setSending(false);
+    setName('');
+    setQuestion('');
+  };
+
+  return (
+    <AnimatedSection delay={0.3}>
+      <div className="mt-20 pt-16 border-t border-border/20">
+        <div className="text-center mb-12">
+          <motion.p
+            initial={{ opacity: 0, letterSpacing: '0.3em' }}
+            whileInView={{ opacity: 1, letterSpacing: '0.6em' }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.2 }}
+            className="font-sans text-[10px] uppercase text-primary mb-5"
+          >
+            Still curious?
+          </motion.p>
+          <h3 className="font-display text-2xl md:text-3xl text-foreground">
+            Ask Us Anything
+          </h3>
+        </div>
+
+        <form onSubmit={handleSubmit} className="max-w-lg mx-auto space-y-6">
+          <div>
+            <label htmlFor="faq-name" className="block font-sans text-[10px] tracking-[0.3em] uppercase text-muted-foreground mb-3">
+              Your Name
+            </label>
+            <input
+              id="faq-name"
+              type="text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              required
+              maxLength={100}
+              className="w-full bg-transparent border-b border-border/60 focus:border-primary py-3 font-sans text-sm text-foreground outline-none transition-colors duration-500 placeholder:text-muted-foreground/40"
+              placeholder="Enter your name"
+            />
+          </div>
+          <div>
+            <label htmlFor="faq-question" className="block font-sans text-[10px] tracking-[0.3em] uppercase text-muted-foreground mb-3">
+              Your Question
+            </label>
+            <textarea
+              id="faq-question"
+              value={question}
+              onChange={(e) => setQuestion(e.target.value)}
+              required
+              maxLength={1000}
+              rows={4}
+              className="w-full bg-transparent border-b border-border/60 focus:border-primary py-3 font-sans text-sm text-foreground outline-none transition-colors duration-500 placeholder:text-muted-foreground/40 resize-none"
+              placeholder="What would you like to know?"
+            />
+          </div>
+          <div className="pt-4 text-center">
+            <button
+              type="submit"
+              disabled={sending || !name.trim() || !question.trim()}
+              className="inline-flex items-center gap-3 px-10 py-4 border border-primary/40 bg-primary/5 hover:bg-primary/10 hover:border-primary/60 text-foreground font-sans text-[10px] tracking-[0.3em] uppercase transition-all duration-500 disabled:opacity-30 disabled:cursor-not-allowed"
+            >
+              <Send size={14} className="text-primary" />
+              Send Question
+            </button>
+          </div>
+        </form>
+      </div>
+    </AnimatedSection>
+  );
+};
+
 const FAQPage = () => {
   return (
     <div className="pt-16">
@@ -79,7 +170,7 @@ const FAQPage = () => {
           >
             Information
           </motion.p>
-          <h2 className="font-display text-4xl md:text-6xl text-foreground">FAQ</h2>
+          <h2 className="font-display text-4xl md:text-6xl text-foreground">FAQs</h2>
           <div className="divider-ornament max-w-[200px] mx-auto mt-8">
             <span className="font-display text-primary/60 italic text-xs">✦</span>
           </div>
@@ -89,6 +180,8 @@ const FAQPage = () => {
           {faqs.map((faq, i) => (
             <FAQItem key={i} question={faq.question} answer={faq.answer} index={i} />
           ))}
+
+          <AskQuestionForm />
         </div>
       </section>
 
