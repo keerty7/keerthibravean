@@ -113,7 +113,7 @@ const EventsPage = () => {
                   whileInView={{ opacity: 1, letterSpacing: '0.6em' }}
                   viewport={{ once: true }}
                   transition={{ duration: 1.2 }}
-                  className="font-sans text-[10px] uppercase text-primary mb-6"
+                  className="font-sans text-xs uppercase text-gold mb-6 font-medium"
                 >
                   A Few Days Later
                 </motion.p>
