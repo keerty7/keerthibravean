@@ -6,6 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { GuestProvider, useGuest } from "@/contexts/GuestContext";
 import WeddingNav from "@/components/wedding/WeddingNav";
+import MusicPlayer from "@/components/wedding/MusicPlayer";
 import HomePage from "./pages/HomePage";
 import EventsPage from "./pages/EventsPage";
 import TravelPage from "./pages/TravelPage";
