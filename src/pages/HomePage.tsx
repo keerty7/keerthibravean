@@ -102,7 +102,6 @@ const HomePage = () => {
 
       {/* Love Story */}
       <section className="py-32 md:py-44 px-6 bg-background relative overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-40 bg-gradient-to-b from-foreground/[0.02] to-transparent" />
         <AnimatedSection className="max-w-2xl mx-auto text-center relative z-10">
           <h2 className="font-display text-4xl md:text-6xl text-foreground leading-tight mb-12">
             Our Love Story
@@ -110,7 +109,7 @@ const HomePage = () => {
           <div className="divider-ornament max-w-[200px] mx-auto mb-12">
             <span className="font-display text-gold italic text-sm">✦</span>
           </div>
-          <p className="font-sans text-sm md:text-base text-muted-foreground leading-[2.2] max-w-lg mx-auto font-normal">
+          <p className="font-sans text-sm md:text-base text-muted-foreground leading-[2.2] max-w-lg mx-auto">
             Our love story started with a spark and grew stronger with every cup of chai we shared. What began as simple moments together slowly became a journey filled with laughter, warmth, and countless memories. We can't wait to celebrate this next chapter surrounded by the people who mean the most to us.
           </p>
         </AnimatedSection>
