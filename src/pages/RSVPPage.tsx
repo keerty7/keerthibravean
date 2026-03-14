@@ -289,7 +289,7 @@ const RSVPPage = () => {
             </div>
 
             <Button type="submit" disabled={submitting}
-              className="w-full py-6 bg-foreground text-background hover:bg-foreground/90 font-sans text-[10px] tracking-[0.3em] uppercase">
+              className="w-full py-6 bg-foreground text-background hover:bg-foreground/90 font-sans text-xs tracking-[0.3em] uppercase font-medium">
               {submitting ? 'Submitting...' : existingRsvpId ? 'Update RSVP' : `Submit RSVP for ${household.guests.length} ${household.guests.length === 1 ? 'Guest' : 'Guests'}`}
             </Button>
           </form>
