@@ -18,6 +18,7 @@ type Guest = {
   is_primary_contact: boolean;
   invited_to_ceremony: boolean;
   invited_to_reception: boolean;
+  invitation_sent: boolean;
   notes: string | null;
 };
 
