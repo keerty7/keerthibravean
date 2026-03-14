@@ -142,7 +142,7 @@ const HomePage = () => {
             whileInView={{ opacity: 1, letterSpacing: '0.6em' }}
             viewport={{ once: true }}
             transition={{ duration: 1.2 }}
-            className="font-sans text-xs uppercase text-gold mb-12 font-medium"
+            className="font-sans text-xs uppercase text-gold mb-12"
           >
             Counting Down
           </motion.p>
