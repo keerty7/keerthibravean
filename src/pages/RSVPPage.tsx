@@ -25,6 +25,7 @@ const RSVPPage = () => {
   const [loadingExisting, setLoadingExisting] = useState(true);
   const [existingRsvpId, setExistingRsvpId] = useState<string | null>(null);
   const [contactEmail, setContactEmail] = useState(household?.primaryContactEmail || '');
+  const [contactPhone, setContactPhone] = useState('');
   const [notes, setNotes] = useState('');
   const [memberRsvps, setMemberRsvps] = useState<MemberRsvp[]>([]);
 
