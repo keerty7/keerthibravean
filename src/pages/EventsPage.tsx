@@ -63,6 +63,14 @@ const EventsPage = () => {
         </section>
       )}
 
+      {/* Photo Break */}
+      {(isInvitedToCeremony && isInvitedToReception) && (
+        <section className="relative h-[40vh] md:h-[50vh] overflow-hidden">
+          <img src={gallery3} alt="Bravean and Keerthi" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-black/10" />
+        </section>
+      )}
+
       {/* Wedding Reception */}
       {isInvitedToReception && (
         <section className={`py-24 md:py-32 px-6 ${isInvitedToCeremony ? 'bg-card border-y border-border/40' : 'bg-background'}`}>

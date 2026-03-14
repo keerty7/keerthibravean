@@ -60,7 +60,13 @@ const RegistryPage = () => {
           ))}
         </div>
 
-        <AnimatedSection className="max-w-5xl mx-auto mt-20">
+        {/* Photo Break */}
+        <div className="relative h-[40vh] md:h-[50vh] overflow-hidden my-20 max-w-5xl mx-auto">
+          <img src={gallery4} alt="Bravean and Keerthi" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-black/10" />
+        </div>
+
+        <AnimatedSection className="max-w-5xl mx-auto">
           <div className="bg-card border border-border p-10 md:p-14 text-center">
             <h3 className="font-display text-2xl text-foreground mb-4">A Personal Note</h3>
             <p className="font-sans text-sm text-muted-foreground max-w-lg mx-auto leading-[1.9]">

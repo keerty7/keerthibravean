@@ -32,7 +32,7 @@ const WeddingRoutes = () => (
       <Route path="/travel" element={<ProtectedRoute><TravelPage /></ProtectedRoute>} />
       <Route path="/registry" element={<ProtectedRoute><RegistryPage /></ProtectedRoute>} />
       <Route path="/rsvp" element={<ProtectedRoute><RSVPPage /></ProtectedRoute>} />
-      <Route path="/gallery" element={<ProtectedRoute><GalleryPage /></ProtectedRoute>} />
+      
       <Route path="/admin/login" element={<AdminLogin />} />
       <Route path="/admin" element={<AdminDashboard />} />
       <Route path="*" element={<NotFound />} />
