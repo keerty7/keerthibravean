@@ -215,6 +215,8 @@ const AdminDashboard = () => {
     totalRsvps: rsvps.length,
     ceremonyAttending: rsvpMembers.filter(m => m.attending_ceremony === 'Attending').length,
     receptionAttending: rsvpMembers.filter(m => m.attending_reception === 'Attending').length,
+    ceremonyInvitesSent: guests.filter(g => g.invited_to_ceremony).length,
+    receptionInvitesSent: guests.filter(g => g.invited_to_reception).length,
   };
 
   if (loading) return <div className="min-h-screen bg-background flex items-center justify-center"><p className="text-muted-foreground">Loading...</p></div>;
