@@ -175,12 +175,13 @@ const AdminDashboard = () => {
       first_name: newGuest.first_name.trim(),
       last_name: newGuest.last_name.trim(),
       email: newGuest.email.trim() || null,
+      phone: newGuest.phone.trim() || null,
       group_name: newGuest.group_name.trim() || null,
       guest_type: newGuest.guest_type,
       invited_to_ceremony: newGuest.invited_to_ceremony,
       invited_to_reception: newGuest.invited_to_reception,
       is_primary_contact: newGuest.is_primary_contact,
-    });
+    } as any);
     if (error) {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
     } else {
