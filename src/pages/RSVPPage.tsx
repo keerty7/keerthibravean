@@ -62,6 +62,7 @@ const RSVPPage = () => {
         const rsvp = rsvps[0];
         setExistingRsvpId(rsvp.id);
         setContactEmail(rsvp.email);
+        setContactPhone((rsvp as any).phone || '');
         setNotes(rsvp.notes || '');
 
         // Load member responses
