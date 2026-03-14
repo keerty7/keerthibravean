@@ -1,6 +1,7 @@
 import { ExternalLink, Gift, Heart, Plane } from 'lucide-react';
 import AnimatedSection from '@/components/wedding/AnimatedSection';
 import Footer from '@/components/wedding/Footer';
+import gallery4 from '@/assets/gallery-4.jpg';
 
 const registryItems = [
   {
