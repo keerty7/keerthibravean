@@ -28,6 +28,7 @@ export type Database = {
           invited_to_reception: boolean
           is_primary_contact: boolean
           last_name: string
+          max_additional_guests: number
           notes: string | null
           phone: string | null
           updated_at: string
@@ -45,6 +46,7 @@ export type Database = {
           invited_to_reception?: boolean
           is_primary_contact?: boolean
           last_name: string
+          max_additional_guests?: number
           notes?: string | null
           phone?: string | null
           updated_at?: string
@@ -62,6 +64,7 @@ export type Database = {
           invited_to_reception?: boolean
           is_primary_contact?: boolean
           last_name?: string
+          max_additional_guests?: number
           notes?: string | null
           phone?: string | null
           updated_at?: string
