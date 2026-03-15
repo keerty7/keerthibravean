@@ -423,6 +423,8 @@ const AdminDashboard = () => {
                     <td className="p-2"><button onClick={() => setNewGuest(p => ({ ...p, invited_to_ceremony: !p.invited_to_ceremony }))} className={`px-2 py-1 rounded text-xs font-medium ${newGuest.invited_to_ceremony ? 'bg-accent/20 text-accent' : 'bg-muted text-muted-foreground'}`}>{newGuest.invited_to_ceremony ? '✓ Yes' : '✗ No'}</button></td>
                     <td className="p-2"><button onClick={() => setNewGuest(p => ({ ...p, invited_to_reception: !p.invited_to_reception }))} className={`px-2 py-1 rounded text-xs font-medium ${newGuest.invited_to_reception ? 'bg-accent/20 text-accent' : 'bg-muted text-muted-foreground'}`}>{newGuest.invited_to_reception ? '✓ Yes' : '✗ No'}</button></td>
                     <td className="p-2"><button onClick={() => setNewGuest(p => ({ ...p, is_primary_contact: !p.is_primary_contact }))} className={`px-2 py-1 rounded text-xs font-medium ${newGuest.is_primary_contact ? 'bg-accent/20 text-accent' : 'bg-muted text-muted-foreground'}`}>{newGuest.is_primary_contact ? '✓ Yes' : '✗ No'}</button></td>
+                    <td className="p-2"><Input type="number" min={0} max={10} value={newGuest.max_additional_guests} onChange={e => setNewGuest(p => ({ ...p, max_additional_guests: parseInt(e.target.value) || 0 }))} className="h-8 text-xs bg-card w-16" /></td>
+                    <td className="p-2"></td>
                     <td className="p-2 flex gap-1">
                       <Button size="sm" variant="default" className="h-7 text-xs" onClick={addGuest}>Save</Button>
                       <Button size="sm" variant="ghost" className="h-7 text-xs" onClick={() => setShowAddRow(false)}>Cancel</Button>
