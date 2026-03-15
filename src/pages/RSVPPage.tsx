@@ -5,7 +5,7 @@ import Footer from '@/components/wedding/Footer';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { Check, Users, Pencil } from 'lucide-react';
+import { Check, Pencil, Plus, X } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
 
@@ -15,6 +15,8 @@ type MemberRsvp = {
   attending_ceremony: string;
   attending_reception: string;
   dietary_restrictions: string;
+  is_additional: boolean;
+  corrected_name?: string;
 };
 
 const RSVPPage = () => {
@@ -29,20 +31,22 @@ const RSVPPage = () => {
   const [notes, setNotes] = useState('');
   const [memberRsvps, setMemberRsvps] = useState<MemberRsvp[]>([]);
 
+  const maxAdditional = household?.maxAdditionalGuests || 0;
+  const additionalCount = memberRsvps.filter(m => m.is_additional).length;
+
   useEffect(() => {
     if (!household) return;
 
-    // Initialize member RSVPs from household guests
     const initial = household.guests.map(g => ({
       guest_id: g.id,
       name: `${g.first_name} ${g.last_name}`,
       attending_ceremony: '',
       attending_reception: '',
       dietary_restrictions: '',
+      is_additional: false,
+      corrected_name: '',
     }));
     setMemberRsvps(initial);
-
-    // Check for existing RSVP
     loadExistingRsvp(initial);
   }, [household]);
 
@@ -50,7 +54,6 @@ const RSVPPage = () => {
     if (!household) return;
     setLoadingExisting(true);
     try {
-      // Find existing RSVP by matching household name
       const { data: rsvps } = await supabase
         .from('rsvps')
         .select('*')
@@ -65,14 +68,13 @@ const RSVPPage = () => {
         setContactPhone((rsvp as any).phone || '');
         setNotes(rsvp.notes || '');
 
-        // Load member responses
         const { data: members } = await supabase
           .from('rsvp_members')
           .select('*')
           .eq('rsvp_id', rsvp.id);
 
         if (members && members.length > 0) {
-          setMemberRsvps(initial.map(m => {
+          const updatedInitial = initial.map(m => {
             const existing = members.find(em => em.guest_id === m.guest_id || em.name === m.name);
             if (existing) {
               return {
@@ -80,16 +82,32 @@ const RSVPPage = () => {
                 attending_ceremony: existing.attending_ceremony || '',
                 attending_reception: existing.attending_reception || '',
                 dietary_restrictions: existing.dietary_restrictions || '',
+                corrected_name: (existing as any).corrected_name || '',
               };
             }
             return m;
+          });
+
+          // Restore additional guests
+          const additionalMembers = members.filter(em =>
+            !initial.some(m => m.guest_id === em.guest_id || m.name === em.name)
+          );
+          const additionalRsvps: MemberRsvp[] = additionalMembers.map(em => ({
+            guest_id: em.id,
+            name: em.name,
+            attending_ceremony: em.attending_ceremony || '',
+            attending_reception: em.attending_reception || '',
+            dietary_restrictions: em.dietary_restrictions || '',
+            is_additional: true,
           }));
+
+          setMemberRsvps([...updatedInitial, ...additionalRsvps]);
         }
 
         setStep('done');
       }
     } catch {
-      // No existing RSVP, show form
+      // No existing RSVP
     } finally {
       setLoadingExisting(false);
     }
@@ -99,9 +117,33 @@ const RSVPPage = () => {
     setMemberRsvps(prev => prev.map((m, i) => i === index ? { ...m, [field]: value } : m));
   };
 
+  const addAdditionalGuest = () => {
+    if (additionalCount >= maxAdditional) return;
+    setMemberRsvps(prev => [...prev, {
+      guest_id: `additional-${Date.now()}`,
+      name: '',
+      attending_ceremony: '',
+      attending_reception: '',
+      dietary_restrictions: '',
+      is_additional: true,
+    }]);
+  };
+
+  const removeAdditionalGuest = (index: number) => {
+    setMemberRsvps(prev => prev.filter((_, i) => i !== index));
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!household) return;
+
+    // Validate additional guest names
+    const invalidAdditional = memberRsvps.filter(m => m.is_additional && !m.name.trim());
+    if (invalidAdditional.length > 0) {
+      toast({ title: 'Please enter names for all additional guests', variant: 'destructive' });
+      return;
+    }
+
     setSubmitting(true);
 
     try {
@@ -110,7 +152,6 @@ const RSVPPage = () => {
       ).length;
 
       if (existingRsvpId) {
-        // Update existing RSVP
         await supabase.from('rsvps').update({
           email: contactEmail,
           phone: contactPhone || null,
@@ -120,19 +161,17 @@ const RSVPPage = () => {
           notes,
         } as any).eq('id', existingRsvpId);
 
-        // Delete old members and re-insert
         await supabase.from('rsvp_members').delete().eq('rsvp_id', existingRsvpId);
 
         await supabase.from('rsvp_members').insert(memberRsvps.map(m => ({
           rsvp_id: existingRsvpId,
-          guest_id: m.guest_id,
-          name: m.name,
+          guest_id: m.is_additional ? null : m.guest_id,
+          name: m.corrected_name?.trim() || m.name,
           attending_ceremony: m.attending_ceremony || null,
           attending_reception: m.attending_reception || null,
           dietary_restrictions: m.dietary_restrictions || null,
         })));
       } else {
-        // Create new RSVP
         const { data: rsvp, error } = await supabase.from('rsvps').insert({
           first_name: household.householdName,
           last_name: '',
@@ -148,8 +187,8 @@ const RSVPPage = () => {
 
         await supabase.from('rsvp_members').insert(memberRsvps.map(m => ({
           rsvp_id: rsvp.id,
-          guest_id: m.guest_id,
-          name: m.name,
+          guest_id: m.is_additional ? null : m.guest_id,
+          name: m.corrected_name?.trim() || m.name,
           attending_ceremony: m.attending_ceremony || null,
           attending_reception: m.attending_reception || null,
           dietary_restrictions: m.dietary_restrictions || null,
@@ -204,7 +243,7 @@ const RSVPPage = () => {
             <div className="mt-4 space-y-1">
               {memberRsvps.map(m => (
                 <p key={m.guest_id} className="font-sans text-xs text-muted-foreground">
-                  {m.name} — {
+                  {m.corrected_name?.trim() || m.name} — {
                     (m.attending_ceremony === 'Attending' || m.attending_reception === 'Attending')
                       ? <span className="text-accent">Attending</span>
                       : <span>Not Attending</span>
@@ -254,7 +293,42 @@ const RSVPPage = () => {
 
             {memberRsvps.map((member, i) => (
               <div key={member.guest_id} className="border border-border p-6 space-y-5">
-                <h4 className="font-display text-lg text-foreground">{member.name}</h4>
+                <div className="flex items-center justify-between">
+                  {member.is_additional ? (
+                    <div className="flex-1 mr-4">
+                      <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Guest Name</label>
+                      <Input
+                        value={member.name}
+                        onChange={e => updateMember(i, 'name', e.target.value)}
+                        placeholder="Full name"
+                        className="bg-card border-border h-11"
+                        required
+                      />
+                    </div>
+                  ) : (
+                    <h4 className="font-display text-lg text-foreground">{member.name}</h4>
+                  )}
+                  {member.is_additional && (
+                    <button type="button" onClick={() => removeAdditionalGuest(i)} className="text-muted-foreground hover:text-destructive mt-5">
+                      <X size={18} />
+                    </button>
+                  )}
+                </div>
+
+                {/* Name correction for reception guests */}
+                {!member.is_additional && isInvitedToReception && (
+                  <div>
+                    <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">
+                      Correct Name <span className="normal-case tracking-normal text-muted-foreground">(if we spelt it wrong)</span>
+                    </label>
+                    <Input
+                      value={member.corrected_name || ''}
+                      onChange={e => updateMember(i, 'corrected_name', e.target.value)}
+                      placeholder={member.name}
+                      className="bg-card border-border h-11"
+                    />
+                  </div>
+                )}
 
                 {isInvitedToCeremony && (
                   <div>
@@ -292,6 +366,16 @@ const RSVPPage = () => {
               </div>
             ))}
 
+            {maxAdditional > 0 && additionalCount < maxAdditional && (
+              <button
+                type="button"
+                onClick={addAdditionalGuest}
+                className="w-full py-4 border border-dashed border-border text-muted-foreground hover:text-foreground hover:border-foreground transition-colors font-sans text-xs tracking-[0.2em] uppercase font-medium flex items-center justify-center gap-2"
+              >
+                <Plus size={16} /> Add Guest ({additionalCount}/{maxAdditional})
+              </button>
+            )}
+
             <div>
               <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Additional Notes</label>
               <Textarea value={notes} onChange={e => setNotes(e.target.value)} placeholder="Any other information you'd like us to know" className="bg-card border-border" rows={3} />
@@ -299,7 +383,7 @@ const RSVPPage = () => {
 
             <Button type="submit" disabled={submitting}
               className="w-full py-6 bg-foreground text-background hover:bg-foreground/90 font-sans text-xs tracking-[0.3em] uppercase font-medium">
-              {submitting ? 'Submitting...' : existingRsvpId ? 'Update RSVP' : `Submit RSVP for ${household.guests.length} ${household.guests.length === 1 ? 'Guest' : 'Guests'}`}
+              {submitting ? 'Submitting...' : existingRsvpId ? 'Update RSVP' : `Submit RSVP for ${memberRsvps.length} ${memberRsvps.length === 1 ? 'Guest' : 'Guests'}`}
             </Button>
           </form>
         </AnimatedSection>

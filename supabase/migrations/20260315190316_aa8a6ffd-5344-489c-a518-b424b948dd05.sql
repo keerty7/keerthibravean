@@ -1,0 +1,1 @@
+ALTER TABLE public.guests ADD COLUMN max_additional_guests integer NOT NULL DEFAULT 0;

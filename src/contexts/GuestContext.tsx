@@ -13,6 +13,7 @@ export type HouseholdData = {
   invitedToCeremony: boolean;
   invitedToReception: boolean;
   primaryContactEmail: string | null;
+  maxAdditionalGuests: number;
 };
 
 interface GuestContextType {
