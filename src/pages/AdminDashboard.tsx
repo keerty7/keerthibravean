@@ -20,6 +20,7 @@ type Guest = {
   invited_to_reception: boolean;
   invitation_sent: boolean;
   notes: string | null;
+  max_additional_guests: number;
 };
 
 type RSVP = {
