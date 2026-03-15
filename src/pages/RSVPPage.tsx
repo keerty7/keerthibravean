@@ -167,10 +167,11 @@ const RSVPPage = () => {
           rsvp_id: existingRsvpId,
           guest_id: m.is_additional ? null : m.guest_id,
           name: m.corrected_name?.trim() || m.name,
+          corrected_name: m.corrected_name?.trim() || null,
           attending_ceremony: m.attending_ceremony || null,
           attending_reception: m.attending_reception || null,
           dietary_restrictions: m.dietary_restrictions || null,
-        })));
+        } as any)));
       } else {
         const { data: rsvp, error } = await supabase.from('rsvps').insert({
           first_name: household.householdName,
