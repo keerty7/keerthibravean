@@ -213,7 +213,8 @@ const AdminDashboard = () => {
       first_name: editValues.first_name.trim(),
       last_name: editValues.last_name.trim(),
       group_name: editValues.group_name.trim() || null,
-    }).eq('id', id);
+      max_additional_guests: editValues.max_additional_guests,
+    } as any).eq('id', id);
     if (error) {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
     } else {
