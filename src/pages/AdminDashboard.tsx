@@ -59,7 +59,7 @@ const AdminDashboard = () => {
   const [showAddRow, setShowAddRow] = useState(false);
   const [newGuest, setNewGuest] = useState({ first_name: '', last_name: '', email: '', phone: '', group_name: '', guest_type: 'wedding' as 'wedding' | 'reception', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false, max_additional_guests: 0 });
   const [editingGuest, setEditingGuest] = useState<string | null>(null);
-  const [editValues, setEditValues] = useState<{ first_name: string; last_name: string; group_name: string }>({ first_name: '', last_name: '', group_name: '' });
+  const [editValues, setEditValues] = useState<{ first_name: string; last_name: string; group_name: string; max_additional_guests: number }>({ first_name: '', last_name: '', group_name: '', max_additional_guests: 0 });
   const fileInputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const { toast } = useToast();
