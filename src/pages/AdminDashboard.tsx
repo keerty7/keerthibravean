@@ -41,6 +41,7 @@ type RsvpMember = {
   id: string;
   rsvp_id: string;
   name: string;
+  corrected_name: string | null;
   attending_ceremony: string | null;
   attending_reception: string | null;
   meal_preference: string | null;
@@ -246,8 +247,8 @@ const AdminDashboard = () => {
     totalRsvps: rsvps.length,
     ceremonyAttending: rsvpMembers.filter(m => m.attending_ceremony === 'Attending').length,
     receptionAttending: rsvpMembers.filter(m => m.attending_reception === 'Attending').length,
-    ceremonyInvitesSent: guests.filter(g => g.invited_to_ceremony).length,
-    receptionInvitesSent: guests.filter(g => g.invited_to_reception).length,
+    ceremonyInvitesSent: guests.filter(g => g.invited_to_ceremony).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
+    receptionInvitesSent: guests.filter(g => g.invited_to_reception).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
   };
 
   if (loading) return <div className="min-h-screen bg-background flex items-center justify-center"><p className="text-muted-foreground">Loading...</p></div>;
@@ -329,6 +330,7 @@ const AdminDashboard = () => {
                 <col className="w-24" />
                 <col className="w-20" />
                 <col className="w-32" />
+                <col className="w-32" />
                 <col className="w-28" />
                 <col className="w-10" />
               </colgroup>
@@ -342,6 +344,7 @@ const AdminDashboard = () => {
                   <th className="p-3">Reception</th>
                   <th className="p-3">Attending</th>
                   <th className="p-3">Dietary Req.</th>
+                  <th className="p-3">Corrected Name</th>
                   <th className="p-3">Date</th>
                   <th className="p-3"></th>
                 </tr>
@@ -360,6 +363,7 @@ const AdminDashboard = () => {
                       <td className="p-3"><span className={r.attending_reception === 'Attending' ? 'text-accent' : 'text-muted-foreground'}>{r.attending_reception || '—'}</span></td>
                       <td className="p-3">{r.guest_count}</td>
                       <td className="p-3 text-muted-foreground text-xs">{(() => { const members = rsvpMembers.filter(m => m.rsvp_id === r.id); const diets = members.map(m => m.dietary_restrictions).filter(Boolean); return diets.length > 0 ? diets.join(', ') : r.dietary_restrictions || '—'; })()}</td>
+                      <td className="p-3 text-muted-foreground text-xs">{(() => { const members = rsvpMembers.filter(m => m.rsvp_id === r.id); const corrected = members.map(m => m.corrected_name).filter(Boolean); return corrected.length > 0 ? corrected.join(', ') : '—'; })()}</td>
                       <td className="p-3 text-muted-foreground text-xs">{new Date(r.submitted_at).toLocaleDateString()}</td>
                       <td className="p-3"><button onClick={(e) => { e.stopPropagation(); deleteRsvp(r.id); }} className="text-muted-foreground hover:text-destructive"><Trash2 size={14} /></button></td>
                     </tr>
@@ -373,6 +377,7 @@ const AdminDashboard = () => {
                         <td className="p-2"><span className={m.attending_reception === 'Attending' ? 'text-accent' : 'text-muted-foreground'}>{m.attending_reception || '—'}</span></td>
                         <td className="p-2"></td>
                         <td className="p-2 text-muted-foreground">{m.dietary_restrictions || '—'}</td>
+                        <td className="p-2 text-muted-foreground">{m.corrected_name || '—'}</td>
                         <td className="p-2"></td>
                         <td className="p-2"></td>
                       </tr>
@@ -380,7 +385,7 @@ const AdminDashboard = () => {
                     {isExpanded && r.notes && (
                       <tr className="bg-muted/30 font-sans text-xs border-t border-border/50">
                         <td className="p-2"></td>
-                        <td colSpan={9} className="p-2 pl-6 text-muted-foreground italic">Note: {r.notes}</td>
+                        <td colSpan={10} className="p-2 pl-6 text-muted-foreground italic">Note: {r.notes}</td>
                       </tr>
                     )}
                   </tbody>
@@ -388,7 +393,7 @@ const AdminDashboard = () => {
               })}
               {filteredRsvps.length === 0 && (
                 <tbody>
-                  <tr><td colSpan={10} className="p-8 text-center text-muted-foreground font-sans text-sm">No RSVPs yet</td></tr>
+                  <tr><td colSpan={11} className="p-8 text-center text-muted-foreground font-sans text-sm">No RSVPs yet</td></tr>
                 </tbody>
               )}
             </table>
