@@ -319,7 +319,7 @@ const RSVPPage = () => {
                 {!member.is_additional && (
                   <div>
                     <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">
-                      Correct Name <span className="normal-case tracking-normal text-muted-foreground">(apologies if we've spelt your name incorrectly!)</span>
+                      Correct Full Name <span className="normal-case tracking-normal text-muted-foreground">(apologies if we've spelt your name incorrectly!)</span>
                     </label>
                     <Input
                       value={member.corrected_name || ''}
