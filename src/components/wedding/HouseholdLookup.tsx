@@ -68,6 +68,7 @@ const HouseholdLookup = () => {
         invitedToCeremony: members.some(g => g.invited_to_ceremony),
         invitedToReception: members.some(g => g.invited_to_reception),
         primaryContactEmail: primary.email,
+        maxAdditionalGuests: (primary as any).max_additional_guests || 0,
       });
     } catch {
       setError('Something went wrong. Please try again.');
