@@ -41,6 +41,7 @@ type RsvpMember = {
   id: string;
   rsvp_id: string;
   name: string;
+  corrected_name: string | null;
   attending_ceremony: string | null;
   attending_reception: string | null;
   meal_preference: string | null;
