@@ -205,7 +205,7 @@ const AdminDashboard = () => {
 
   const startEditGuest = (g: Guest) => {
     setEditingGuest(g.id);
-    setEditValues({ first_name: g.first_name, last_name: g.last_name, group_name: g.group_name || '' });
+    setEditValues({ first_name: g.first_name, last_name: g.last_name, group_name: g.group_name || '', max_additional_guests: g.max_additional_guests || 0 });
   };
 
   const saveEditGuest = async (id: string) => {
