@@ -75,6 +75,7 @@ export type Database = {
         Row: {
           attending_ceremony: string | null
           attending_reception: string | null
+          corrected_name: string | null
           dietary_restrictions: string | null
           guest_id: string | null
           id: string
@@ -85,6 +86,7 @@ export type Database = {
         Insert: {
           attending_ceremony?: string | null
           attending_reception?: string | null
+          corrected_name?: string | null
           dietary_restrictions?: string | null
           guest_id?: string | null
           id?: string
@@ -95,6 +97,7 @@ export type Database = {
         Update: {
           attending_ceremony?: string | null
           attending_reception?: string | null
+          corrected_name?: string | null
           dietary_restrictions?: string | null
           guest_id?: string | null
           id?: string

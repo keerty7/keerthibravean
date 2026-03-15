@@ -1,0 +1,1 @@
+ALTER TABLE public.rsvp_members ADD COLUMN corrected_name text;
