@@ -183,6 +183,7 @@ const AdminDashboard = () => {
       invited_to_ceremony: newGuest.invited_to_ceremony,
       invited_to_reception: newGuest.invited_to_reception,
       is_primary_contact: newGuest.is_primary_contact,
+      max_additional_guests: newGuest.max_additional_guests,
     } as any);
     if (error) {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
