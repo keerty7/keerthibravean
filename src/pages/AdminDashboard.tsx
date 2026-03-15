@@ -377,6 +377,7 @@ const AdminDashboard = () => {
                         <td className="p-2"><span className={m.attending_reception === 'Attending' ? 'text-accent' : 'text-muted-foreground'}>{m.attending_reception || '—'}</span></td>
                         <td className="p-2"></td>
                         <td className="p-2 text-muted-foreground">{m.dietary_restrictions || '—'}</td>
+                        <td className="p-2 text-muted-foreground">{m.corrected_name || '—'}</td>
                         <td className="p-2"></td>
                         <td className="p-2"></td>
                       </tr>
