@@ -21,6 +21,7 @@ type Guest = {
   invitation_sent: boolean;
   notes: string | null;
   max_additional_guests: number;
+  side: 'bride' | 'groom' | null;
 };
 
 type RSVP = {
