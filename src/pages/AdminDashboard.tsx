@@ -136,7 +136,7 @@ const AdminDashboard = () => {
       return;
     }
 
-    const { error } = await supabase.from('guests').insert(rows);
+    const { error } = await supabase.from('guests').insert(rows as any);
     if (error) {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
     } else {
