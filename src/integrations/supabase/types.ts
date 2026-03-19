@@ -31,6 +31,7 @@ export type Database = {
           max_additional_guests: number
           notes: string | null
           phone: string | null
+          side: Database["public"]["Enums"]["guest_side"] | null
           updated_at: string
         }
         Insert: {
@@ -49,6 +50,7 @@ export type Database = {
           max_additional_guests?: number
           notes?: string | null
           phone?: string | null
+          side?: Database["public"]["Enums"]["guest_side"] | null
           updated_at?: string
         }
         Update: {
@@ -67,6 +69,7 @@ export type Database = {
           max_additional_guests?: number
           notes?: string | null
           phone?: string | null
+          side?: Database["public"]["Enums"]["guest_side"] | null
           updated_at?: string
         }
         Relationships: []
@@ -217,6 +220,7 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "user"
+      guest_side: "bride" | "groom"
       guest_type: "wedding" | "reception"
     }
     CompositeTypes: {
@@ -346,6 +350,7 @@ export const Constants = {
   public: {
     Enums: {
       app_role: ["admin", "user"],
+      guest_side: ["bride", "groom"],
       guest_type: ["wedding", "reception"],
     },
   },

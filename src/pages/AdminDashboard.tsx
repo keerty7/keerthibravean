@@ -21,6 +21,7 @@ type Guest = {
   invitation_sent: boolean;
   notes: string | null;
   max_additional_guests: number;
+  side: 'bride' | 'groom' | null;
 };
 
 type RSVP = {
@@ -58,7 +59,7 @@ const AdminDashboard = () => {
   const [expandedRsvp, setExpandedRsvp] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [showAddRow, setShowAddRow] = useState(false);
-  const [newGuest, setNewGuest] = useState({ first_name: '', last_name: '', email: '', phone: '', group_name: '', guest_type: 'wedding' as 'wedding' | 'reception', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false, max_additional_guests: 0 });
+  const [newGuest, setNewGuest] = useState({ first_name: '', last_name: '', email: '', phone: '', group_name: '', guest_type: 'wedding' as 'wedding' | 'reception', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false, max_additional_guests: 0, side: '' as '' | 'bride' | 'groom' });
   const [editingGuest, setEditingGuest] = useState<string | null>(null);
   const [editValues, setEditValues] = useState<{ first_name: string; last_name: string; group_name: string; max_additional_guests: number }>({ first_name: '', last_name: '', group_name: '', max_additional_guests: 0 });
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -126,6 +127,7 @@ const AdminDashboard = () => {
         invited_to_ceremony: row['invited_to_ceremony'] !== 'false' && row['ceremony'] !== 'false',
         invited_to_reception: row['invited_to_reception'] === 'true' || row['reception'] === 'true',
         notes: row['notes'] || null,
+        side: (row['side'] === 'bride' || row['side'] === 'groom') ? row['side'] : null,
       };
     }).filter(r => r.first_name && r.last_name);
 
@@ -134,7 +136,7 @@ const AdminDashboard = () => {
       return;
     }
 
-    const { error } = await supabase.from('guests').insert(rows);
+    const { error } = await supabase.from('guests').insert(rows as any);
     if (error) {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
     } else {
@@ -185,12 +187,13 @@ const AdminDashboard = () => {
       invited_to_reception: newGuest.invited_to_reception,
       is_primary_contact: newGuest.is_primary_contact,
       max_additional_guests: newGuest.max_additional_guests,
+      side: newGuest.side || null,
     } as any);
     if (error) {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
     } else {
       toast({ title: 'Success', description: 'Guest added' });
-      setNewGuest({ first_name: '', last_name: '', email: '', phone: '', group_name: '', guest_type: 'wedding', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false, max_additional_guests: 0 });
+      setNewGuest({ first_name: '', last_name: '', email: '', phone: '', group_name: '', guest_type: 'wedding', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false, max_additional_guests: 0, side: '' });
       setShowAddRow(false);
       fetchData();
     }
@@ -249,6 +252,10 @@ const AdminDashboard = () => {
     receptionAttending: rsvpMembers.filter(m => m.attending_reception === 'Attending').length,
     ceremonyInvitesSent: guests.filter(g => g.invited_to_ceremony).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
     receptionInvitesSent: guests.filter(g => g.invited_to_reception).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
+    brideCeremony: guests.filter(g => g.side === 'bride' && g.invited_to_ceremony).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
+    groomCeremony: guests.filter(g => g.side === 'groom' && g.invited_to_ceremony).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
+    brideReception: guests.filter(g => g.side === 'bride' && g.invited_to_reception).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
+    groomReception: guests.filter(g => g.side === 'groom' && g.invited_to_reception).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
   };
 
   if (loading) return <div className="min-h-screen bg-background flex items-center justify-center"><p className="text-muted-foreground">Loading...</p></div>;
@@ -261,15 +268,19 @@ const AdminDashboard = () => {
       </header>
 
       <div className="max-w-6xl mx-auto p-6 space-y-8">
-        <div className="grid grid-cols-2 md:grid-cols-7 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
             { label: 'Total Guests', value: stats.totalGuests },
             { label: 'Households', value: stats.totalHouseholds },
             { label: 'RSVPs Received', value: stats.totalRsvps },
             { label: 'Ceremony Yes', value: stats.ceremonyAttending },
             { label: 'Reception Yes', value: stats.receptionAttending },
-            { label: 'Ceremony Invites Sent', value: stats.ceremonyInvitesSent },
-            { label: 'Reception Invites Sent', value: stats.receptionInvitesSent },
+            { label: 'Ceremony Invites', value: stats.ceremonyInvitesSent },
+            { label: 'Reception Invites', value: stats.receptionInvitesSent },
+            { label: "Bride's Ceremony", value: stats.brideCeremony },
+            { label: "Groom's Ceremony", value: stats.groomCeremony },
+            { label: "Bride's Reception", value: stats.brideReception },
+            { label: "Groom's Reception", value: stats.groomReception },
           ].map(s => (
             <div key={s.label} className="bg-card border border-border p-5 text-center">
               <p className="font-display text-3xl text-foreground">{s.value}</p>
@@ -403,6 +414,7 @@ const AdminDashboard = () => {
                 <tr className="font-sans text-[10px] tracking-[0.15em] uppercase text-muted-foreground">
                   <th className="p-3">Name</th>
                   <th className="p-3">Household</th>
+                  <th className="p-3">Side</th>
                   <th className="p-3">Email</th>
                   <th className="p-3">Phone</th>
                   <th className="p-3">Ceremony</th>
@@ -423,6 +435,13 @@ const AdminDashboard = () => {
                       </div>
                     </td>
                     <td className="p-2"><Input value={newGuest.group_name} onChange={e => setNewGuest(p => ({ ...p, group_name: e.target.value }))} placeholder="Household" className="h-8 text-xs bg-card" /></td>
+                    <td className="p-2">
+                      <select value={newGuest.side} onChange={e => setNewGuest(p => ({ ...p, side: e.target.value as any }))} className="h-8 px-2 border border-border bg-card text-foreground font-sans text-xs rounded w-full">
+                        <option value="">—</option>
+                        <option value="bride">Bride</option>
+                        <option value="groom">Groom</option>
+                      </select>
+                    </td>
                     <td className="p-2"><Input value={newGuest.email} onChange={e => setNewGuest(p => ({ ...p, email: e.target.value }))} placeholder="Email" className="h-8 text-xs bg-card" /></td>
                     <td className="p-2"><Input value={newGuest.phone} onChange={e => setNewGuest(p => ({ ...p, phone: e.target.value }))} placeholder="Phone" className="h-8 text-xs bg-card" /></td>
                     <td className="p-2"><button onClick={() => setNewGuest(p => ({ ...p, invited_to_ceremony: !p.invited_to_ceremony }))} className={`px-2 py-1 rounded text-xs font-medium ${newGuest.invited_to_ceremony ? 'bg-accent/20 text-accent' : 'bg-muted text-muted-foreground'}`}>{newGuest.invited_to_ceremony ? '✓ Yes' : '✗ No'}</button></td>
@@ -447,6 +466,13 @@ const AdminDashboard = () => {
                           </div>
                         </td>
                         <td className="p-2"><Input value={editValues.group_name} onChange={e => setEditValues(p => ({ ...p, group_name: e.target.value }))} className="h-8 text-xs bg-card" /></td>
+                        <td className="p-2">
+                          <select value={g.side || ''} onChange={async e => { const val = e.target.value || null; await supabase.from('guests').update({ side: val } as any).eq('id', g.id); setGuests(prev => prev.map(gg => gg.id === g.id ? { ...gg, side: val as any } : gg)); }} className="h-8 px-2 border border-border bg-card text-foreground font-sans text-xs rounded w-full">
+                            <option value="">—</option>
+                            <option value="bride">Bride</option>
+                            <option value="groom">Groom</option>
+                          </select>
+                        </td>
                         <td className="p-3 text-muted-foreground">{g.email || '—'}</td>
                         <td className="p-3 text-muted-foreground">{g.phone || '—'}</td>
                         <td className="p-3"><button onClick={() => toggleGuestField(g.id, 'invited_to_ceremony', g.invited_to_ceremony)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.invited_to_ceremony ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.invited_to_ceremony ? '✓ Yes' : '✗ No'}</button></td>
@@ -463,6 +489,13 @@ const AdminDashboard = () => {
                       <>
                         <td className="p-3 font-medium cursor-pointer hover:text-accent" onClick={() => startEditGuest(g)}>{g.first_name} {g.last_name} <Pencil size={10} className="inline ml-1 text-muted-foreground" /></td>
                         <td className="p-3 text-muted-foreground cursor-pointer hover:text-accent" onClick={() => startEditGuest(g)}>{g.group_name || '—'}</td>
+                        <td className="p-3">
+                          <select value={g.side || ''} onChange={async e => { const val = e.target.value || null; await supabase.from('guests').update({ side: val } as any).eq('id', g.id); setGuests(prev => prev.map(gg => gg.id === g.id ? { ...gg, side: val as any } : gg)); }} className="h-7 px-2 border border-border bg-card text-foreground font-sans text-xs rounded">
+                            <option value="">—</option>
+                            <option value="bride">Bride</option>
+                            <option value="groom">Groom</option>
+                          </select>
+                        </td>
                         <td className="p-3 text-muted-foreground">{g.email || '—'}</td>
                         <td className="p-3 text-muted-foreground">{g.phone || '—'}</td>
                         <td className="p-3"><button onClick={() => toggleGuestField(g.id, 'invited_to_ceremony', g.invited_to_ceremony)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.invited_to_ceremony ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.invited_to_ceremony ? '✓ Yes' : '✗ No'}</button></td>
@@ -476,7 +509,7 @@ const AdminDashboard = () => {
                   </tr>
                 ))}
                 {filteredGuests.length === 0 && (
-                  <tr><td colSpan={10} className="p-8 text-center text-muted-foreground font-sans text-sm">No guests yet. Import a CSV to get started.</td></tr>
+                  <tr><td colSpan={11} className="p-8 text-center text-muted-foreground font-sans text-sm">No guests yet. Import a CSV to get started.</td></tr>
                 )}
               </tbody>
             </table>
