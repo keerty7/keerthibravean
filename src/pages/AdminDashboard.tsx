@@ -413,6 +413,7 @@ const AdminDashboard = () => {
                 <tr className="font-sans text-[10px] tracking-[0.15em] uppercase text-muted-foreground">
                   <th className="p-3">Name</th>
                   <th className="p-3">Household</th>
+                  <th className="p-3">Side</th>
                   <th className="p-3">Email</th>
                   <th className="p-3">Phone</th>
                   <th className="p-3">Ceremony</th>
