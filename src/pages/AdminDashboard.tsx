@@ -465,6 +465,13 @@ const AdminDashboard = () => {
                           </div>
                         </td>
                         <td className="p-2"><Input value={editValues.group_name} onChange={e => setEditValues(p => ({ ...p, group_name: e.target.value }))} className="h-8 text-xs bg-card" /></td>
+                        <td className="p-2">
+                          <select value={g.side || ''} onChange={async e => { const val = e.target.value || null; await supabase.from('guests').update({ side: val } as any).eq('id', g.id); setGuests(prev => prev.map(gg => gg.id === g.id ? { ...gg, side: val as any } : gg)); }} className="h-8 px-2 border border-border bg-card text-foreground font-sans text-xs rounded w-full">
+                            <option value="">—</option>
+                            <option value="bride">Bride</option>
+                            <option value="groom">Groom</option>
+                          </select>
+                        </td>
                         <td className="p-3 text-muted-foreground">{g.email || '—'}</td>
                         <td className="p-3 text-muted-foreground">{g.phone || '—'}</td>
                         <td className="p-3"><button onClick={() => toggleGuestField(g.id, 'invited_to_ceremony', g.invited_to_ceremony)} className={`cursor-pointer px-2 py-1 rounded text-xs font-medium transition-colors ${g.invited_to_ceremony ? 'bg-accent/20 text-accent hover:bg-destructive/20 hover:text-destructive' : 'bg-muted text-muted-foreground hover:bg-accent/20 hover:text-accent'}`}>{g.invited_to_ceremony ? '✓ Yes' : '✗ No'}</button></td>
