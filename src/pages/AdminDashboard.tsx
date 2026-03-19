@@ -251,6 +251,10 @@ const AdminDashboard = () => {
     receptionAttending: rsvpMembers.filter(m => m.attending_reception === 'Attending').length,
     ceremonyInvitesSent: guests.filter(g => g.invited_to_ceremony).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
     receptionInvitesSent: guests.filter(g => g.invited_to_reception).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
+    brideCeremony: guests.filter(g => g.side === 'bride' && g.invited_to_ceremony).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
+    groomCeremony: guests.filter(g => g.side === 'groom' && g.invited_to_ceremony).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
+    brideReception: guests.filter(g => g.side === 'bride' && g.invited_to_reception).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
+    groomReception: guests.filter(g => g.side === 'groom' && g.invited_to_reception).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
   };
 
   if (loading) return <div className="min-h-screen bg-background flex items-center justify-center"><p className="text-muted-foreground">Loading...</p></div>;
