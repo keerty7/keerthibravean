@@ -434,6 +434,13 @@ const AdminDashboard = () => {
                       </div>
                     </td>
                     <td className="p-2"><Input value={newGuest.group_name} onChange={e => setNewGuest(p => ({ ...p, group_name: e.target.value }))} placeholder="Household" className="h-8 text-xs bg-card" /></td>
+                    <td className="p-2">
+                      <select value={newGuest.side} onChange={e => setNewGuest(p => ({ ...p, side: e.target.value as any }))} className="h-8 px-2 border border-border bg-card text-foreground font-sans text-xs rounded w-full">
+                        <option value="">—</option>
+                        <option value="bride">Bride</option>
+                        <option value="groom">Groom</option>
+                      </select>
+                    </td>
                     <td className="p-2"><Input value={newGuest.email} onChange={e => setNewGuest(p => ({ ...p, email: e.target.value }))} placeholder="Email" className="h-8 text-xs bg-card" /></td>
                     <td className="p-2"><Input value={newGuest.phone} onChange={e => setNewGuest(p => ({ ...p, phone: e.target.value }))} placeholder="Phone" className="h-8 text-xs bg-card" /></td>
                     <td className="p-2"><button onClick={() => setNewGuest(p => ({ ...p, invited_to_ceremony: !p.invited_to_ceremony }))} className={`px-2 py-1 rounded text-xs font-medium ${newGuest.invited_to_ceremony ? 'bg-accent/20 text-accent' : 'bg-muted text-muted-foreground'}`}>{newGuest.invited_to_ceremony ? '✓ Yes' : '✗ No'}</button></td>
