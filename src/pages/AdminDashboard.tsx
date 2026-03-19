@@ -186,12 +186,13 @@ const AdminDashboard = () => {
       invited_to_reception: newGuest.invited_to_reception,
       is_primary_contact: newGuest.is_primary_contact,
       max_additional_guests: newGuest.max_additional_guests,
+      side: newGuest.side || null,
     } as any);
     if (error) {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
     } else {
       toast({ title: 'Success', description: 'Guest added' });
-      setNewGuest({ first_name: '', last_name: '', email: '', phone: '', group_name: '', guest_type: 'wedding', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false, max_additional_guests: 0 });
+      setNewGuest({ first_name: '', last_name: '', email: '', phone: '', group_name: '', guest_type: 'wedding', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false, max_additional_guests: 0, side: '' });
       setShowAddRow(false);
       fetchData();
     }
