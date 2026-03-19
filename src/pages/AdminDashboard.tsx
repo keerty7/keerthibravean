@@ -127,6 +127,7 @@ const AdminDashboard = () => {
         invited_to_ceremony: row['invited_to_ceremony'] !== 'false' && row['ceremony'] !== 'false',
         invited_to_reception: row['invited_to_reception'] === 'true' || row['reception'] === 'true',
         notes: row['notes'] || null,
+        side: (row['side'] === 'bride' || row['side'] === 'groom') ? row['side'] : null,
       };
     }).filter(r => r.first_name && r.last_name);
 
