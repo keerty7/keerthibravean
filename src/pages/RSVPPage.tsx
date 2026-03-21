@@ -324,6 +324,7 @@ const RSVPPage = () => {
                     <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">
                       Correct Full Name <span className="normal-case tracking-normal text-muted-foreground">(apologies if we've spelt your name incorrectly!)</span>
                     </label>
+                    <p className="font-sans text-xs text-muted-foreground mb-2">Please enter your full name</p>
                     <Input
                       value={member.corrected_name || ''}
                       onChange={e => updateMember(i, 'corrected_name', e.target.value)}
