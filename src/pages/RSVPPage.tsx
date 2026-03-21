@@ -298,7 +298,8 @@ const RSVPPage = () => {
                 <div className="flex items-center justify-between">
                   {member.is_additional ? (
                     <div className="flex-1 mr-4">
-                      <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Guest Name</label>
+                      <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Guest Full Name</label>
+                      <p className="font-sans text-xs text-muted-foreground mb-2">Please enter the full name of this family member</p>
                       <Input
                         value={member.name}
                         onChange={e => updateMember(i, 'name', e.target.value)}
