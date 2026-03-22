@@ -47,6 +47,8 @@ const RSVPPage = () => {
       dietary_restrictions: '',
       is_additional: false,
       corrected_name: '',
+      invited_to_ceremony: g.invited_to_ceremony,
+      invited_to_reception: g.invited_to_reception,
     }));
     setMemberRsvps(initial);
     loadExistingRsvp(initial);
