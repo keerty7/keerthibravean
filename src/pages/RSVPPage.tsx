@@ -17,6 +17,8 @@ type MemberRsvp = {
   dietary_restrictions: string;
   is_additional: boolean;
   corrected_name?: string;
+  invited_to_ceremony: boolean;
+  invited_to_reception: boolean;
 };
 
 const RSVPPage = () => {
