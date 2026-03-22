@@ -17,6 +17,8 @@ type MemberRsvp = {
   dietary_restrictions: string;
   is_additional: boolean;
   corrected_name?: string;
+  invited_to_ceremony: boolean;
+  invited_to_reception: boolean;
 };
 
 const RSVPPage = () => {
@@ -45,6 +47,8 @@ const RSVPPage = () => {
       dietary_restrictions: '',
       is_additional: false,
       corrected_name: '',
+      invited_to_ceremony: g.invited_to_ceremony,
+      invited_to_reception: g.invited_to_reception,
     }));
     setMemberRsvps(initial);
     loadExistingRsvp(initial);
@@ -99,6 +103,8 @@ const RSVPPage = () => {
             attending_reception: em.attending_reception || '',
             dietary_restrictions: em.dietary_restrictions || '',
             is_additional: true,
+            invited_to_ceremony: isInvitedToCeremony,
+            invited_to_reception: isInvitedToReception,
           }));
 
           setMemberRsvps([...updatedInitial, ...additionalRsvps]);
@@ -126,6 +132,8 @@ const RSVPPage = () => {
       attending_reception: '',
       dietary_restrictions: '',
       is_additional: true,
+      invited_to_ceremony: isInvitedToCeremony,
+      invited_to_reception: isInvitedToReception,
     }]);
   };
 
@@ -334,7 +342,7 @@ const RSVPPage = () => {
                   </div>
                 )}
 
-                {isInvitedToCeremony && (
+                {member.invited_to_ceremony && (
                   <div>
                     <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Wedding Ceremony</label>
                     <div className="flex gap-2">
@@ -348,7 +356,7 @@ const RSVPPage = () => {
                   </div>
                 )}
 
-                {isInvitedToReception && (
+                {member.invited_to_reception && (
                   <div>
                     <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Wedding Reception</label>
                     <div className="flex gap-2">
