@@ -130,6 +130,8 @@ const RSVPPage = () => {
       attending_reception: '',
       dietary_restrictions: '',
       is_additional: true,
+      invited_to_ceremony: isInvitedToCeremony,
+      invited_to_reception: isInvitedToReception,
     }]);
   };
 
