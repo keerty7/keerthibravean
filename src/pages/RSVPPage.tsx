@@ -340,7 +340,7 @@ const RSVPPage = () => {
                   </div>
                 )}
 
-                {isInvitedToCeremony && (
+                {member.invited_to_ceremony && (
                   <div>
                     <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Wedding Ceremony</label>
                     <div className="flex gap-2">
