@@ -64,6 +64,8 @@ const HouseholdLookup = () => {
           first_name: g.first_name,
           last_name: g.last_name,
           guest_type: g.guest_type,
+          invited_to_ceremony: g.invited_to_ceremony,
+          invited_to_reception: g.invited_to_reception,
         })),
         invitedToCeremony: members.some(g => g.invited_to_ceremony),
         invitedToReception: members.some(g => g.invited_to_reception),

@@ -5,6 +5,8 @@ export type HouseholdGuest = {
   first_name: string;
   last_name: string;
   guest_type: 'wedding' | 'reception';
+  invited_to_ceremony: boolean;
+  invited_to_reception: boolean;
 };
 
 export type HouseholdData = {
