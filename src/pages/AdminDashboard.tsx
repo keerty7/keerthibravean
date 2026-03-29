@@ -416,6 +416,7 @@ const AdminDashboard = () => {
                 <tr className="font-sans text-[10px] tracking-[0.15em] uppercase text-muted-foreground">
                   <th className="p-3">Name</th>
                   <th className="p-3">Household</th>
+                  <th className="p-3">Code</th>
                   <th className="p-3">Side</th>
                   <th className="p-3">Email</th>
                   <th className="p-3">Phone</th>
@@ -437,6 +438,7 @@ const AdminDashboard = () => {
                       </div>
                     </td>
                     <td className="p-2"><Input value={newGuest.group_name} onChange={e => setNewGuest(p => ({ ...p, group_name: e.target.value }))} placeholder="Household" className="h-8 text-xs bg-card" /></td>
+                    <td className="p-2"><Input value={newGuest.invitation_code} onChange={e => setNewGuest(p => ({ ...p, invitation_code: e.target.value }))} placeholder="Code" className="h-8 text-xs bg-card w-20" /></td>
                     <td className="p-2">
                       <select value={newGuest.side} onChange={e => setNewGuest(p => ({ ...p, side: e.target.value as any }))} className="h-8 px-2 border border-border bg-card text-foreground font-sans text-xs rounded w-full">
                         <option value="">—</option>
