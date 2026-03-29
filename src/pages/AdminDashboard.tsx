@@ -470,6 +470,7 @@ const AdminDashboard = () => {
                           </div>
                         </td>
                         <td className="p-2"><Input value={editValues.group_name} onChange={e => setEditValues(p => ({ ...p, group_name: e.target.value }))} className="h-8 text-xs bg-card" /></td>
+                        <td className="p-2"><Input value={editValues.invitation_code} onChange={e => setEditValues(p => ({ ...p, invitation_code: e.target.value }))} placeholder="Code" className="h-8 text-xs bg-card w-20" /></td>
                         <td className="p-2">
                           <select value={g.side || ''} onChange={async e => { const val = e.target.value || null; await supabase.from('guests').update({ side: val } as any).eq('id', g.id); setGuests(prev => prev.map(gg => gg.id === g.id ? { ...gg, side: val as any } : gg)); }} className="h-8 px-2 border border-border bg-card text-foreground font-sans text-xs rounded w-full">
                             <option value="">—</option>
@@ -493,6 +494,7 @@ const AdminDashboard = () => {
                       <>
                         <td className="p-3 font-medium cursor-pointer hover:text-accent" onClick={() => startEditGuest(g)}>{g.first_name} {g.last_name} <Pencil size={10} className="inline ml-1 text-muted-foreground" /></td>
                         <td className="p-3 text-muted-foreground cursor-pointer hover:text-accent" onClick={() => startEditGuest(g)}>{g.group_name || '—'}</td>
+                        <td className="p-3 text-muted-foreground cursor-pointer hover:text-accent" onClick={() => startEditGuest(g)}>{g.invitation_code || '—'}</td>
                         <td className="p-3">
                           <select value={g.side || ''} onChange={async e => { const val = e.target.value || null; await supabase.from('guests').update({ side: val } as any).eq('id', g.id); setGuests(prev => prev.map(gg => gg.id === g.id ? { ...gg, side: val as any } : gg)); }} className="h-7 px-2 border border-border bg-card text-foreground font-sans text-xs rounded">
                             <option value="">—</option>
