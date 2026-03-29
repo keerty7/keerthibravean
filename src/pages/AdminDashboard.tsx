@@ -224,7 +224,7 @@ const AdminDashboard = () => {
     if (error) {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
     } else {
-      setGuests(prev => prev.map(g => g.id === id ? { ...g, first_name: editValues.first_name.trim(), last_name: editValues.last_name.trim(), group_name: editValues.group_name.trim() || null } : g));
+      setGuests(prev => prev.map(g => g.id === id ? { ...g, first_name: editValues.first_name.trim(), last_name: editValues.last_name.trim(), group_name: editValues.group_name.trim() || null, invitation_code: editValues.invitation_code.trim() || null, max_additional_guests: editValues.max_additional_guests } : g));
       setEditingGuest(null);
     }
   };
@@ -237,7 +237,7 @@ const AdminDashboard = () => {
   }, {});
 
   const filteredGuests = guests.filter(g => {
-    const matchesSearch = `${g.first_name} ${g.last_name} ${g.email || ''} ${g.group_name || ''}`.toLowerCase().includes(search.toLowerCase());
+    const matchesSearch = `${g.first_name} ${g.last_name} ${g.email || ''} ${g.group_name || ''} ${g.invitation_code || ''}`.toLowerCase().includes(search.toLowerCase());
     const matchesType = filterType === 'all' || g.guest_type === filterType;
     return matchesSearch && matchesType;
   });
