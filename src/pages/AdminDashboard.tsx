@@ -59,9 +59,9 @@ const AdminDashboard = () => {
   const [expandedRsvp, setExpandedRsvp] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [showAddRow, setShowAddRow] = useState(false);
-  const [newGuest, setNewGuest] = useState({ first_name: '', last_name: '', email: '', phone: '', group_name: '', guest_type: 'wedding' as 'wedding' | 'reception', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false, max_additional_guests: 0, side: '' as '' | 'bride' | 'groom' });
+  const [newGuest, setNewGuest] = useState({ first_name: '', last_name: '', email: '', phone: '', group_name: '', guest_type: 'wedding' as 'wedding' | 'reception', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false, max_additional_guests: 0, side: '' as '' | 'bride' | 'groom', invitation_code: '' });
   const [editingGuest, setEditingGuest] = useState<string | null>(null);
-  const [editValues, setEditValues] = useState<{ first_name: string; last_name: string; group_name: string; max_additional_guests: number }>({ first_name: '', last_name: '', group_name: '', max_additional_guests: 0 });
+  const [editValues, setEditValues] = useState<{ first_name: string; last_name: string; group_name: string; max_additional_guests: number; invitation_code: string }>({ first_name: '', last_name: '', group_name: '', max_additional_guests: 0, invitation_code: '' });
   const fileInputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -209,7 +209,7 @@ const AdminDashboard = () => {
 
   const startEditGuest = (g: Guest) => {
     setEditingGuest(g.id);
-    setEditValues({ first_name: g.first_name, last_name: g.last_name, group_name: g.group_name || '', max_additional_guests: g.max_additional_guests || 0 });
+    setEditValues({ first_name: g.first_name, last_name: g.last_name, group_name: g.group_name || '', max_additional_guests: g.max_additional_guests || 0, invitation_code: g.invitation_code || '' });
   };
 
   const saveEditGuest = async (id: string) => {
@@ -218,6 +218,7 @@ const AdminDashboard = () => {
       last_name: editValues.last_name.trim(),
       group_name: editValues.group_name.trim() || null,
       max_additional_guests: editValues.max_additional_guests,
+      invitation_code: editValues.invitation_code.trim() || null,
     } as any).eq('id', id);
     if (error) {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
