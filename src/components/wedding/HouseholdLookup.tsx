@@ -9,7 +9,7 @@ const HouseholdLookup = () => {
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
   const [searching, setSearching] = useState(false);
-  const [searchMode, setSearchMode] = useState<'name' | 'code'>('name');
+  const [searchMode, setSearchMode] = useState<'name' | 'phone'>('name');
   const { setHousehold } = useGuest();
 
   const resolveHousehold = async (members: any[]) => {
@@ -48,23 +48,24 @@ const HouseholdLookup = () => {
     setError('');
 
     try {
-      if (searchMode === 'code') {
+      if (searchMode === 'phone') {
         const trimmed = code.trim();
         if (!trimmed) { setSearching(false); return; }
 
         const { data } = await supabase
           .from('guests')
           .select('*')
-          .eq('invitation_code', trimmed);
+          .eq('phone', trimmed);
 
         if (!data || data.length === 0) {
-          setError('We couldn\'t find an invitation with that code. Please check and try again.');
+          setError('We couldn\'t find a guest with that phone number. Please check and try again.');
           setSearching(false);
           return;
         }
 
-        // All guests with this code are in the same household
-        await resolveHousehold(data);
+        // Resolve full household from the matched guest
+        const members = await fetchGroupMembers(data[0]);
+        await resolveHousehold(members);
       } else {
         const query = name.trim();
         if (!query) { setSearching(false); return; }
@@ -149,12 +150,12 @@ const HouseholdLookup = () => {
         </button>
         <button
           type="button"
-          onClick={() => { setSearchMode('code'); setError(''); }}
+          onClick={() => { setSearchMode('phone'); setError(''); }}
           className={`font-sans text-[11px] tracking-[0.2em] uppercase pb-1 border-b-2 transition-colors ${
-            searchMode === 'code' ? 'border-foreground text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'
+            searchMode === 'phone' ? 'border-foreground text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'
           }`}
         >
-          By Code
+          By Phone
         </button>
       </div>
 
@@ -169,8 +170,8 @@ const HouseholdLookup = () => {
           />
         ) : (
           <Input
-            type="text"
-            placeholder="Enter your invitation code"
+            type="tel"
+            placeholder="Enter your mobile number"
             value={code}
             onChange={e => setCode(e.target.value)}
             className="text-center bg-background border-gold-light/40 focus:border-gold font-sans tracking-[0.1em] h-12"
