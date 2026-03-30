@@ -61,7 +61,7 @@ const AdminDashboard = () => {
   const [showAddRow, setShowAddRow] = useState(false);
   const [newGuest, setNewGuest] = useState({ first_name: '', last_name: '', email: '', phone: '', group_name: '', guest_type: 'wedding' as 'wedding' | 'reception', invited_to_ceremony: true, invited_to_reception: false, is_primary_contact: false, max_additional_guests: 0, side: '' as '' | 'bride' | 'groom', invitation_code: '' });
   const [editingGuest, setEditingGuest] = useState<string | null>(null);
-  const [editValues, setEditValues] = useState<{ first_name: string; last_name: string; group_name: string; max_additional_guests: number; invitation_code: string }>({ first_name: '', last_name: '', group_name: '', max_additional_guests: 0, invitation_code: '' });
+  const [editValues, setEditValues] = useState<{ first_name: string; last_name: string; group_name: string; max_additional_guests: number; phone: string }>({ first_name: '', last_name: '', group_name: '', max_additional_guests: 0, phone: '' });
   const fileInputRef = useRef<HTMLInputElement>(null);
   const navigate = useNavigate();
   const { toast } = useToast();
@@ -210,7 +210,7 @@ const AdminDashboard = () => {
 
   const startEditGuest = (g: Guest) => {
     setEditingGuest(g.id);
-    setEditValues({ first_name: g.first_name, last_name: g.last_name, group_name: g.group_name || '', max_additional_guests: g.max_additional_guests || 0, invitation_code: g.invitation_code || '' });
+    setEditValues({ first_name: g.first_name, last_name: g.last_name, group_name: g.group_name || '', max_additional_guests: g.max_additional_guests || 0, phone: g.phone || '' });
   };
 
   const saveEditGuest = async (id: string) => {
@@ -219,12 +219,12 @@ const AdminDashboard = () => {
       last_name: editValues.last_name.trim(),
       group_name: editValues.group_name.trim() || null,
       max_additional_guests: editValues.max_additional_guests,
-      invitation_code: editValues.invitation_code.trim() || null,
+      phone: editValues.phone.trim() || null,
     } as any).eq('id', id);
     if (error) {
       toast({ title: 'Error', description: error.message, variant: 'destructive' });
     } else {
-      setGuests(prev => prev.map(g => g.id === id ? { ...g, first_name: editValues.first_name.trim(), last_name: editValues.last_name.trim(), group_name: editValues.group_name.trim() || null, invitation_code: editValues.invitation_code.trim() || null, max_additional_guests: editValues.max_additional_guests } : g));
+      setGuests(prev => prev.map(g => g.id === id ? { ...g, first_name: editValues.first_name.trim(), last_name: editValues.last_name.trim(), group_name: editValues.group_name.trim() || null, phone: editValues.phone.trim() || null, max_additional_guests: editValues.max_additional_guests } : g));
       setEditingGuest(null);
     }
   };
@@ -237,7 +237,7 @@ const AdminDashboard = () => {
   }, {});
 
   const filteredGuests = guests.filter(g => {
-    const matchesSearch = `${g.first_name} ${g.last_name} ${g.email || ''} ${g.group_name || ''} ${g.invitation_code || ''}`.toLowerCase().includes(search.toLowerCase());
+    const matchesSearch = `${g.first_name} ${g.last_name} ${g.email || ''} ${g.group_name || ''} ${g.phone || ''}`.toLowerCase().includes(search.toLowerCase());
     const matchesType = filterType === 'all' || g.guest_type === filterType;
     return matchesSearch && matchesType;
   });
@@ -416,7 +416,7 @@ const AdminDashboard = () => {
                 <tr className="font-sans text-[10px] tracking-[0.15em] uppercase text-muted-foreground">
                   <th className="p-3">Name</th>
                   <th className="p-3">Household</th>
-                  <th className="p-3">Code</th>
+                  <th className="p-3">Phone</th>
                   <th className="p-3">Side</th>
                   <th className="p-3">Email</th>
                   <th className="p-3">Phone</th>
@@ -438,7 +438,7 @@ const AdminDashboard = () => {
                       </div>
                     </td>
                     <td className="p-2"><Input value={newGuest.group_name} onChange={e => setNewGuest(p => ({ ...p, group_name: e.target.value }))} placeholder="Household" className="h-8 text-xs bg-card" /></td>
-                    <td className="p-2"><Input value={newGuest.invitation_code} onChange={e => setNewGuest(p => ({ ...p, invitation_code: e.target.value }))} placeholder="Code" className="h-8 text-xs bg-card w-20" /></td>
+                    <td className="p-2"><Input value={newGuest.phone} onChange={e => setNewGuest(p => ({ ...p, phone: e.target.value }))} placeholder="Phone" className="h-8 text-xs bg-card" /></td>
                     <td className="p-2">
                       <select value={newGuest.side} onChange={e => setNewGuest(p => ({ ...p, side: e.target.value as any }))} className="h-8 px-2 border border-border bg-card text-foreground font-sans text-xs rounded w-full">
                         <option value="">—</option>
@@ -470,7 +470,7 @@ const AdminDashboard = () => {
                           </div>
                         </td>
                         <td className="p-2"><Input value={editValues.group_name} onChange={e => setEditValues(p => ({ ...p, group_name: e.target.value }))} className="h-8 text-xs bg-card" /></td>
-                        <td className="p-2"><Input value={editValues.invitation_code} onChange={e => setEditValues(p => ({ ...p, invitation_code: e.target.value }))} placeholder="Code" className="h-8 text-xs bg-card w-20" /></td>
+                        <td className="p-2"><Input value={editValues.phone} onChange={e => setEditValues(p => ({ ...p, phone: e.target.value }))} placeholder="Phone" className="h-8 text-xs bg-card" /></td>
                         <td className="p-2">
                           <select value={g.side || ''} onChange={async e => { const val = e.target.value || null; await supabase.from('guests').update({ side: val } as any).eq('id', g.id); setGuests(prev => prev.map(gg => gg.id === g.id ? { ...gg, side: val as any } : gg)); }} className="h-8 px-2 border border-border bg-card text-foreground font-sans text-xs rounded w-full">
                             <option value="">—</option>
@@ -494,7 +494,7 @@ const AdminDashboard = () => {
                       <>
                         <td className="p-3 font-medium cursor-pointer hover:text-accent" onClick={() => startEditGuest(g)}>{g.first_name} {g.last_name} <Pencil size={10} className="inline ml-1 text-muted-foreground" /></td>
                         <td className="p-3 text-muted-foreground cursor-pointer hover:text-accent" onClick={() => startEditGuest(g)}>{g.group_name || '—'}</td>
-                        <td className="p-3 text-muted-foreground cursor-pointer hover:text-accent" onClick={() => startEditGuest(g)}>{g.invitation_code || '—'}</td>
+                        <td className="p-3 text-muted-foreground cursor-pointer hover:text-accent" onClick={() => startEditGuest(g)}>{g.phone || '—'}</td>
                         <td className="p-3">
                           <select value={g.side || ''} onChange={async e => { const val = e.target.value || null; await supabase.from('guests').update({ side: val } as any).eq('id', g.id); setGuests(prev => prev.map(gg => gg.id === g.id ? { ...gg, side: val as any } : gg)); }} className="h-7 px-2 border border-border bg-card text-foreground font-sans text-xs rounded">
                             <option value="">—</option>
