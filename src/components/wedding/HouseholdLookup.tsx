@@ -169,8 +169,8 @@ const HouseholdLookup = () => {
           />
         ) : (
           <Input
-            type="text"
-            placeholder="Enter your invitation code"
+            type="tel"
+            placeholder="Enter your mobile number"
             value={code}
             onChange={e => setCode(e.target.value)}
             className="text-center bg-background border-gold-light/40 focus:border-gold font-sans tracking-[0.1em] h-12"
