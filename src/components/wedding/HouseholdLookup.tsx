@@ -9,7 +9,7 @@ const HouseholdLookup = () => {
   const [code, setCode] = useState('');
   const [error, setError] = useState('');
   const [searching, setSearching] = useState(false);
-  const [searchMode, setSearchMode] = useState<'name' | 'code'>('name');
+  const [searchMode, setSearchMode] = useState<'name' | 'phone'>('name');
   const { setHousehold } = useGuest();
 
   const resolveHousehold = async (members: any[]) => {
