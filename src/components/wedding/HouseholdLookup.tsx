@@ -63,8 +63,9 @@ const HouseholdLookup = () => {
           return;
         }
 
-        // All guests with this code are in the same household
-        await resolveHousehold(data);
+        // Resolve full household from the matched guest
+        const members = await fetchGroupMembers(data[0]);
+        await resolveHousehold(members);
       } else {
         const query = name.trim();
         if (!query) { setSearching(false); return; }
