@@ -48,17 +48,17 @@ const HouseholdLookup = () => {
     setError('');
 
     try {
-      if (searchMode === 'code') {
+      if (searchMode === 'phone') {
         const trimmed = code.trim();
         if (!trimmed) { setSearching(false); return; }
 
         const { data } = await supabase
           .from('guests')
           .select('*')
-          .eq('invitation_code', trimmed);
+          .eq('phone', trimmed);
 
         if (!data || data.length === 0) {
-          setError('We couldn\'t find an invitation with that code. Please check and try again.');
+          setError('We couldn\'t find a guest with that phone number. Please check and try again.');
           setSearching(false);
           return;
         }
@@ -149,12 +149,12 @@ const HouseholdLookup = () => {
         </button>
         <button
           type="button"
-          onClick={() => { setSearchMode('code'); setError(''); }}
+          onClick={() => { setSearchMode('phone'); setError(''); }}
           className={`font-sans text-[11px] tracking-[0.2em] uppercase pb-1 border-b-2 transition-colors ${
-            searchMode === 'code' ? 'border-foreground text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'
+            searchMode === 'phone' ? 'border-foreground text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'
           }`}
         >
-          By Code
+          By Phone
         </button>
       </div>
 
