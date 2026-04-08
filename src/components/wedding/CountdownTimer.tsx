@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 
-const WEDDING_DATE = new Date(2026, 9, 27, 10, 0, 0).getTime();
+const WEDDING_DATE = new Date(2026, 9, 27, 9, 0, 0).getTime();
 
 const CountdownTimer = () => {
   const [timeLeft, setTimeLeft] = useState(getTimeLeft());

@@ -47,7 +47,7 @@ const EventsPage = () => {
                     icon: <Clock className="text-primary" size={16} />,
                     title: 'Date & Time',
                     main: 'Tuesday, 27th October 2026',
-                    sub: 'Ceremony begins at 10:00 AM',
+                    sub: 'Ceremony begins at 9:00 AM',
                   },
                   {
                     icon: <MapPin className="text-primary" size={16} />,
