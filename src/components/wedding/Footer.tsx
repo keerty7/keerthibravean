@@ -17,7 +17,7 @@ const Footer = () => (
 
       <p className="font-sans text-gold-light/40 text-sm tracking-widest mt-10">✦</p>
 
-      <p className="font-sans text-sm text-gold-light tracking-[0.2em] mt-6 font-medium">
+      <p className="font-sans text-xs text-gold-light tracking-[0.2em] mt-6">
         Made by Keerthi Jayaraajan © 2026
       </p>
       <p className="font-sans text-xs text-gold-light/50 mt-2 italic tracking-wider">
