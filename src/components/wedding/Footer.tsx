@@ -21,7 +21,7 @@ const Footer = () => (
         Made by Keerthi Jayaraajan © 2026
       </p>
       <p className="font-sans text-xs text-gold-light/50 mt-2 tracking-wider">
-        I make events websites so you can enjoy the party, not the planning.
+        I make bespoke events websites so you can enjoy the party, not the planning.
       </p>
     </motion.div>
   </footer>
