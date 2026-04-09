@@ -13,10 +13,10 @@ const Footer = () => (
       <p className="font-sans text-xs tracking-[0.5em] uppercase text-gold-light/60 font-medium">
         27th October 2026
       </p>
-      <p className="font-sans text-xs text-background/30 mt-10">
+      <p className="font-sans text-xs text-gold-light mt-10">
         Made by Keerthi Jayaraajan © 2026
       </p>
-      <p className="font-sans text-[10px] text-background/20 mt-2 italic">
+      <p className="font-sans text-[10px] text-background/30 mt-2 italic">
         I make events websites so you can enjoy the party, not the planning.
       </p>
     </motion.div>
