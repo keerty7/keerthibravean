@@ -49,13 +49,15 @@ const HouseholdLookup = () => {
 
     try {
       if (searchMode === 'phone') {
-        const trimmed = code.trim();
+        const trimmed = code.trim().replace(/\s+/g, '');
         if (!trimmed) { setSearching(false); return; }
 
+        // Search with +44 prefix and without
+        const withCode = trimmed.startsWith('+') ? trimmed : `+44${trimmed.replace(/^0+/, '')}`;
         const { data } = await supabase
           .from('guests')
           .select('*')
-          .eq('phone', trimmed);
+          .or(`phone.eq.${withCode},phone.eq.${trimmed},phone.eq.+44${trimmed}`);
 
         if (!data || data.length === 0) {
           setError('We couldn\'t find a guest with that phone number. Please check and try again.');
@@ -169,13 +171,16 @@ const HouseholdLookup = () => {
             className="text-center bg-background border-gold-light/40 focus:border-gold font-sans tracking-[0.1em] h-12"
           />
         ) : (
-          <Input
-            type="tel"
-            placeholder="Enter your mobile number"
-            value={code}
-            onChange={e => setCode(e.target.value)}
-            className="text-center bg-background border-gold-light/40 focus:border-gold font-sans tracking-[0.1em] h-12"
-          />
+          <div className="flex gap-2">
+            <span className="inline-flex items-center px-3 h-12 border border-gold-light/40 bg-background font-sans text-sm tracking-[0.1em] text-muted-foreground rounded-md">+44</span>
+            <Input
+              type="tel"
+              placeholder="7911 123456"
+              value={code}
+              onChange={e => setCode(e.target.value)}
+              className="text-center bg-background border-gold-light/40 focus:border-gold font-sans tracking-[0.1em] h-12 flex-1"
+            />
+          </div>
         )}
         {error && <p className="text-destructive text-sm font-sans leading-relaxed">{error}</p>}
         <Button
