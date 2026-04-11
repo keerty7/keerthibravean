@@ -437,7 +437,7 @@ const AdminDashboard = () => {
                       </div>
                     </td>
                     <td className="p-2"><Input value={newGuest.group_name} onChange={e => setNewGuest(p => ({ ...p, group_name: e.target.value }))} placeholder="Household" className="h-8 text-xs bg-card" /></td>
-                    <td className="p-2"><Input value={newGuest.phone} onChange={e => setNewGuest(p => ({ ...p, phone: e.target.value }))} placeholder="Phone" className="h-8 text-xs bg-card" /></td>
+                    <td className="p-2"><div className="flex gap-1 items-center"><span className="text-xs text-muted-foreground">+44</span><Input value={newGuest.phone} onChange={e => setNewGuest(p => ({ ...p, phone: e.target.value }))} placeholder="7911123456" className="h-8 text-xs bg-card flex-1" /></div></td>
                     <td className="p-2">
                       <select value={newGuest.side} onChange={e => setNewGuest(p => ({ ...p, side: e.target.value as any }))} className="h-8 px-2 border border-border bg-card text-foreground font-sans text-xs rounded w-full">
                         <option value="">—</option>
@@ -468,7 +468,7 @@ const AdminDashboard = () => {
                           </div>
                         </td>
                         <td className="p-2"><Input value={editValues.group_name} onChange={e => setEditValues(p => ({ ...p, group_name: e.target.value }))} className="h-8 text-xs bg-card" /></td>
-                        <td className="p-2"><Input value={editValues.phone} onChange={e => setEditValues(p => ({ ...p, phone: e.target.value }))} placeholder="Phone" className="h-8 text-xs bg-card" /></td>
+                        <td className="p-2"><div className="flex gap-1 items-center"><span className="text-xs text-muted-foreground">+44</span><Input value={editValues.phone} onChange={e => setEditValues(p => ({ ...p, phone: e.target.value }))} placeholder="7911123456" className="h-8 text-xs bg-card flex-1" /></div></td>
                         <td className="p-2">
                           <select value={g.side || ''} onChange={async e => { const val = e.target.value || null; await supabase.from('guests').update({ side: val } as any).eq('id', g.id); setGuests(prev => prev.map(gg => gg.id === g.id ? { ...gg, side: val as any } : gg)); }} className="h-8 px-2 border border-border bg-card text-foreground font-sans text-xs rounded w-full">
                             <option value="">—</option>
