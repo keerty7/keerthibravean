@@ -20,9 +20,6 @@ const Footer = () => (
       <p className="font-sans text-xs text-gold-light tracking-[0.2em] mt-6">
         Made by Keerthi Jayaraajan © 2026
       </p>
-      <p className="font-sans text-xs text-gold-light/50 mt-2 tracking-wider">
-        I make bespoke events websites so you can enjoy the party, not the planning.
-      </p>
     </motion.div>
   </footer>
 );
