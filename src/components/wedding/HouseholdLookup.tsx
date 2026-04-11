@@ -171,16 +171,13 @@ const HouseholdLookup = () => {
             className="text-center bg-background border-gold-light/40 focus:border-gold font-sans tracking-[0.1em] h-12"
           />
         ) : (
-          <div className="flex gap-2">
-            <span className="inline-flex items-center px-3 h-12 border border-gold-light/40 bg-background font-sans text-sm tracking-[0.1em] text-muted-foreground rounded-md">+44</span>
-            <Input
-              type="tel"
-              placeholder="7911 123456"
-              value={code}
-              onChange={e => setCode(e.target.value)}
-              className="text-center bg-background border-gold-light/40 focus:border-gold font-sans tracking-[0.1em] h-12 flex-1"
-            />
-          </div>
+          <Input
+            type="tel"
+            placeholder="e.g. 07911 123456"
+            value={code}
+            onChange={e => setCode(e.target.value)}
+            className="text-center bg-background border-gold-light/40 focus:border-gold font-sans tracking-[0.1em] h-12"
+          />
         )}
         {error && <p className="text-destructive text-sm font-sans leading-relaxed">{error}</p>}
         <Button
