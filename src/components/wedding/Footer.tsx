@@ -20,8 +20,8 @@ const Footer = () => (
       <p className="font-sans text-xs text-gold-light tracking-[0.2em] mt-6">
         Made by Keerthi © 2026
       </p>
-      <p className="font-sans text-xs text-gold-light/50 mt-2 tracking-wider">
-        · bespoke event websites
+      <p className="font-sans text-[10px] text-gold-light/40 mt-2 tracking-[0.3em] uppercase">
+        bespoke event websites
       </p>
     </motion.div>
   </footer>
