@@ -137,7 +137,7 @@ const HouseholdLookup = () => {
       <p className="font-sans text-xs tracking-[0.5em] uppercase text-gold mb-4 font-medium">Welcome</p>
       <h3 className="font-display text-2xl md:text-3xl text-foreground mb-3">Find Your Invitation</h3>
       <p className="font-sans text-sm text-muted-foreground mb-6 leading-relaxed font-normal">
-        Enter your full name, household name, or mobile phone number to unlock your personalised wedding details.
+        Enter your name as stated on the invite or your mobile phone number to unlock your personalised wedding details.
       </p>
 
       <div className="flex justify-center gap-4 mb-6">
