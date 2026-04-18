@@ -16,6 +16,7 @@ type MemberRsvp = {
   attending_reception: string;
   dietary_restrictions: string;
   is_additional: boolean;
+  owner_guest_id?: string | null;
   corrected_name?: string;
   invited_to_ceremony: boolean;
   invited_to_reception: boolean;
