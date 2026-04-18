@@ -84,6 +84,7 @@ export type Database = {
           id: string
           meal_preference: string | null
           name: string
+          owner_guest_id: string | null
           rsvp_id: string
         }
         Insert: {
@@ -95,6 +96,7 @@ export type Database = {
           id?: string
           meal_preference?: string | null
           name: string
+          owner_guest_id?: string | null
           rsvp_id: string
         }
         Update: {
@@ -106,12 +108,20 @@ export type Database = {
           id?: string
           meal_preference?: string | null
           name?: string
+          owner_guest_id?: string | null
           rsvp_id?: string
         }
         Relationships: [
           {
             foreignKeyName: "rsvp_members_guest_id_fkey"
             columns: ["guest_id"]
+            isOneToOne: false
+            referencedRelation: "guests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "rsvp_members_owner_guest_id_fkey"
+            columns: ["owner_guest_id"]
             isOneToOne: false
             referencedRelation: "guests"
             referencedColumns: ["id"]
