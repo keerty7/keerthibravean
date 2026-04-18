@@ -27,7 +27,7 @@ const HouseholdLookup = () => {
       invitedToCeremony: members.some(g => g.invited_to_ceremony),
       invitedToReception: members.some(g => g.invited_to_reception),
       primaryContactEmail: primary.email,
-      maxAdditionalGuests: primary.max_additional_guests || 0,
+      maxAdditionalGuests: members.reduce((sum, g) => sum + (g.max_additional_guests || 0), 0),
     });
   };
 
