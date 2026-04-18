@@ -23,6 +23,7 @@ const HouseholdLookup = () => {
         guest_type: g.guest_type,
         invited_to_ceremony: g.invited_to_ceremony,
         invited_to_reception: g.invited_to_reception,
+        max_additional_guests: g.max_additional_guests || 0,
       })),
       invitedToCeremony: members.some(g => g.invited_to_ceremony),
       invitedToReception: members.some(g => g.invited_to_reception),

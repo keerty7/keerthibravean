@@ -7,6 +7,7 @@ export type HouseholdGuest = {
   guest_type: 'wedding' | 'reception';
   invited_to_ceremony: boolean;
   invited_to_reception: boolean;
+  max_additional_guests: number;
 };
 
 export type HouseholdData = {

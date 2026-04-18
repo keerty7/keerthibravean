@@ -16,6 +16,7 @@ type MemberRsvp = {
   attending_reception: string;
   dietary_restrictions: string;
   is_additional: boolean;
+  owner_guest_id?: string | null;
   corrected_name?: string;
   invited_to_ceremony: boolean;
   invited_to_reception: boolean;
@@ -35,6 +36,8 @@ const RSVPPage = () => {
 
   const maxAdditional = household?.maxAdditionalGuests || 0;
   const additionalCount = memberRsvps.filter(m => m.is_additional).length;
+  const additionalCountByOwner = (ownerId: string) =>
+    memberRsvps.filter(m => m.is_additional && m.owner_guest_id === ownerId).length;
 
   useEffect(() => {
     if (!household) return;
@@ -103,6 +106,7 @@ const RSVPPage = () => {
             attending_reception: em.attending_reception || '',
             dietary_restrictions: em.dietary_restrictions || '',
             is_additional: true,
+            owner_guest_id: (em as any).owner_guest_id || null,
             invited_to_ceremony: isInvitedToCeremony,
             invited_to_reception: isInvitedToReception,
           }));
@@ -123,18 +127,28 @@ const RSVPPage = () => {
     setMemberRsvps(prev => prev.map((m, i) => i === index ? { ...m, [field]: value } : m));
   };
 
-  const addAdditionalGuest = () => {
-    if (additionalCount >= maxAdditional) return;
-    setMemberRsvps(prev => [...prev, {
-      guest_id: `additional-${Date.now()}`,
-      name: '',
-      attending_ceremony: '',
-      attending_reception: '',
-      dietary_restrictions: '',
-      is_additional: true,
-      invited_to_ceremony: isInvitedToCeremony,
-      invited_to_reception: isInvitedToReception,
-    }]);
+  const addAdditionalGuestFor = (ownerId: string, ownerMax: number) => {
+    if (additionalCountByOwner(ownerId) >= ownerMax) return;
+    setMemberRsvps(prev => {
+      // Insert directly after the owner's last existing card (owner + their additionals)
+      const lastIdx = prev.map((m, i) => ({ m, i }))
+        .filter(({ m }) => m.guest_id === ownerId || m.owner_guest_id === ownerId)
+        .map(({ i }) => i)
+        .pop();
+      const insertAt = (lastIdx ?? prev.length - 1) + 1;
+      const newGuest: MemberRsvp = {
+        guest_id: `additional-${Date.now()}`,
+        name: '',
+        attending_ceremony: '',
+        attending_reception: '',
+        dietary_restrictions: '',
+        is_additional: true,
+        owner_guest_id: ownerId,
+        invited_to_ceremony: isInvitedToCeremony,
+        invited_to_reception: isInvitedToReception,
+      };
+      return [...prev.slice(0, insertAt), newGuest, ...prev.slice(insertAt)];
+    });
   };
 
   const removeAdditionalGuest = (index: number) => {
@@ -179,6 +193,7 @@ const RSVPPage = () => {
           attending_ceremony: m.attending_ceremony || null,
           attending_reception: m.attending_reception || null,
           dietary_restrictions: m.dietary_restrictions || null,
+          owner_guest_id: m.is_additional ? m.owner_guest_id || null : null,
         } as any)));
       } else {
         const { data: rsvp, error } = await supabase.from('rsvps').insert({
@@ -202,6 +217,7 @@ const RSVPPage = () => {
           attending_ceremony: m.attending_ceremony || null,
           attending_reception: m.attending_reception || null,
           dietary_restrictions: m.dietary_restrictions || null,
+          owner_guest_id: m.is_additional ? m.owner_guest_id || null : null,
         } as any)));
 
         setExistingRsvpId(rsvp.id);
@@ -301,92 +317,122 @@ const RSVPPage = () => {
               <Input type="tel" value={contactPhone} onChange={e => setContactPhone(e.target.value)} placeholder="Your phone number" className="bg-card border-border h-11" />
             </div>
 
-            {memberRsvps.map((member, i) => (
-              <div key={member.guest_id} className="border border-border p-6 space-y-5">
-                <div className="flex items-center justify-between">
-                  {member.is_additional ? (
-                    <div className="flex-1 mr-4">
-                      <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Guest Full Name</label>
-                      <p className="font-sans text-xs text-muted-foreground mb-2">Please enter the full name of this family member</p>
-                      <Input
-                        value={member.name}
-                        onChange={e => updateMember(i, 'name', e.target.value)}
-                        placeholder="Full name"
-                        className="bg-card border-border h-11"
-                        required
-                      />
+            {memberRsvps.map((member, i) => {
+              const ownerHouseholdGuest = !member.is_additional
+                ? household.guests.find(g => g.id === member.guest_id)
+                : null;
+              const ownerMax = ownerHouseholdGuest?.max_additional_guests || 0;
+              const ownerUsed = !member.is_additional ? additionalCountByOwner(member.guest_id) : 0;
+              const isLastForOwner =
+                !member.is_additional
+                  ? (memberRsvps[i + 1]?.owner_guest_id !== member.guest_id)
+                  : (memberRsvps[i + 1]?.owner_guest_id !== member.owner_guest_id);
+
+              return (
+                <div key={member.guest_id}>
+                  <div className="border border-border p-6 space-y-5">
+                    <div className="flex items-center justify-between">
+                      {member.is_additional ? (
+                        <div className="flex-1 mr-4">
+                          <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Guest Full Name</label>
+                          <p className="font-sans text-xs text-muted-foreground mb-2">Please enter the full name of this family member</p>
+                          <Input
+                            value={member.name}
+                            onChange={e => updateMember(i, 'name', e.target.value)}
+                            placeholder="Full name"
+                            className="bg-card border-border h-11"
+                            required
+                          />
+                        </div>
+                      ) : (
+                        <h4 className="font-display text-lg text-foreground">{member.name}</h4>
+                      )}
+                      {member.is_additional && (
+                        <button type="button" onClick={() => removeAdditionalGuest(i)} className="text-muted-foreground hover:text-destructive mt-5">
+                          <X size={18} />
+                        </button>
+                      )}
                     </div>
-                  ) : (
-                    <h4 className="font-display text-lg text-foreground">{member.name}</h4>
-                  )}
-                  {member.is_additional && (
-                    <button type="button" onClick={() => removeAdditionalGuest(i)} className="text-muted-foreground hover:text-destructive mt-5">
-                      <X size={18} />
+
+                    {/* Name correction for all guests */}
+                    {!member.is_additional && (
+                      <div>
+                        <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">
+                          Correct Full Name <span className="normal-case tracking-normal text-muted-foreground">(apologies if we've spelt your name incorrectly!)</span>
+                        </label>
+                        <p className="font-sans text-xs text-muted-foreground mb-2">Please enter your full name</p>
+                        <Input
+                          value={member.corrected_name || ''}
+                          onChange={e => updateMember(i, 'corrected_name', e.target.value)}
+                          placeholder={member.name}
+                          className="bg-card border-border h-11"
+                        />
+                      </div>
+                    )}
+
+                    {member.invited_to_ceremony && (
+                      <div>
+                        <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Wedding Ceremony</label>
+                        <div className="flex gap-2">
+                          {['Attending', 'Not Attending'].map(opt => (
+                            <button key={opt} type="button" onClick={() => updateMember(i, 'attending_ceremony', opt)}
+                               className={`flex-1 py-2.5 border font-sans text-xs tracking-[0.1em] uppercase transition-all duration-300 font-medium ${
+                                member.attending_ceremony === opt ? 'bg-foreground text-background border-foreground' : 'bg-card border-border text-foreground hover:border-foreground'
+                              }`}>{opt}</button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {member.invited_to_reception && (
+                      <div>
+                        <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Wedding Reception</label>
+                        <div className="flex gap-2">
+                          {['Attending', 'Not Attending'].map(opt => (
+                            <button key={opt} type="button" onClick={() => updateMember(i, 'attending_reception', opt)}
+                              className={`flex-1 py-2.5 border font-sans text-xs tracking-[0.1em] uppercase transition-all duration-300 font-medium ${
+                                member.attending_reception === opt ? 'bg-foreground text-background border-foreground' : 'bg-card border-border text-foreground hover:border-foreground'
+                              }`}>{opt}</button>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    <div>
+                      <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Dietary Requirements</label>
+                      <Textarea value={member.dietary_restrictions} onChange={e => updateMember(i, 'dietary_restrictions', e.target.value)}
+                        placeholder="Allergies or dietary requirements" className="bg-card border-border" rows={2} />
+                    </div>
+                  </div>
+
+                  {/* Per-owner add-guest button: shown after the owner's last card (owner or their last additional) */}
+                  {!member.is_additional && ownerMax > 0 && ownerUsed < ownerMax && isLastForOwner && (
+                    <button
+                      type="button"
+                      onClick={() => addAdditionalGuestFor(member.guest_id, ownerMax)}
+                      className="w-full mt-4 py-4 border border-dashed border-border text-muted-foreground hover:text-foreground hover:border-foreground transition-colors font-sans text-xs tracking-[0.2em] uppercase font-medium flex items-center justify-center gap-2"
+                    >
+                      <Plus size={16} /> Add Guest for {member.name} ({ownerUsed}/{ownerMax})
                     </button>
                   )}
+                  {member.is_additional && isLastForOwner && member.owner_guest_id && (() => {
+                    const owner = household.guests.find(g => g.id === member.owner_guest_id);
+                    const ownerMaxA = owner?.max_additional_guests || 0;
+                    const used = additionalCountByOwner(member.owner_guest_id);
+                    if (!owner || used >= ownerMaxA) return null;
+                    return (
+                      <button
+                        type="button"
+                        onClick={() => addAdditionalGuestFor(member.owner_guest_id!, ownerMaxA)}
+                        className="w-full mt-4 py-4 border border-dashed border-border text-muted-foreground hover:text-foreground hover:border-foreground transition-colors font-sans text-xs tracking-[0.2em] uppercase font-medium flex items-center justify-center gap-2"
+                      >
+                        <Plus size={16} /> Add Guest for {owner.first_name} {owner.last_name} ({used}/{ownerMaxA})
+                      </button>
+                    );
+                  })()}
                 </div>
-
-                {/* Name correction for all guests */}
-                {!member.is_additional && (
-                  <div>
-                    <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">
-                      Correct Full Name <span className="normal-case tracking-normal text-muted-foreground">(apologies if we've spelt your name incorrectly!)</span>
-                    </label>
-                    <p className="font-sans text-xs text-muted-foreground mb-2">Please enter your full name</p>
-                    <Input
-                      value={member.corrected_name || ''}
-                      onChange={e => updateMember(i, 'corrected_name', e.target.value)}
-                      placeholder={member.name}
-                      className="bg-card border-border h-11"
-                    />
-                  </div>
-                )}
-
-                {member.invited_to_ceremony && (
-                  <div>
-                    <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Wedding Ceremony</label>
-                    <div className="flex gap-2">
-                      {['Attending', 'Not Attending'].map(opt => (
-                        <button key={opt} type="button" onClick={() => updateMember(i, 'attending_ceremony', opt)}
-                           className={`flex-1 py-2.5 border font-sans text-xs tracking-[0.1em] uppercase transition-all duration-300 font-medium ${
-                            member.attending_ceremony === opt ? 'bg-foreground text-background border-foreground' : 'bg-card border-border text-foreground hover:border-foreground'
-                          }`}>{opt}</button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {member.invited_to_reception && (
-                  <div>
-                    <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Wedding Reception</label>
-                    <div className="flex gap-2">
-                      {['Attending', 'Not Attending'].map(opt => (
-                        <button key={opt} type="button" onClick={() => updateMember(i, 'attending_reception', opt)}
-                          className={`flex-1 py-2.5 border font-sans text-xs tracking-[0.1em] uppercase transition-all duration-300 font-medium ${
-                            member.attending_reception === opt ? 'bg-foreground text-background border-foreground' : 'bg-card border-border text-foreground hover:border-foreground'
-                          }`}>{opt}</button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <div>
-                  <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Dietary Requirements</label>
-                  <Textarea value={member.dietary_restrictions} onChange={e => updateMember(i, 'dietary_restrictions', e.target.value)}
-                    placeholder="Allergies or dietary requirements" className="bg-card border-border" rows={2} />
-                </div>
-              </div>
-            ))}
-
-            {maxAdditional > 0 && additionalCount < maxAdditional && (
-              <button
-                type="button"
-                onClick={addAdditionalGuest}
-                className="w-full py-4 border border-dashed border-border text-muted-foreground hover:text-foreground hover:border-foreground transition-colors font-sans text-xs tracking-[0.2em] uppercase font-medium flex items-center justify-center gap-2"
-              >
-                <Plus size={16} /> Add Guest ({additionalCount}/{maxAdditional})
-              </button>
-            )}
+              );
+            })}
 
             <div>
               <label className="font-sans text-xs tracking-[0.2em] uppercase text-foreground mb-2 block font-medium">Additional Notes</label>

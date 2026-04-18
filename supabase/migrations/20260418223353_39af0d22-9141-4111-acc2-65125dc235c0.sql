@@ -1,0 +1,1 @@
+ALTER TABLE public.rsvp_members ADD COLUMN IF NOT EXISTS owner_guest_id uuid REFERENCES public.guests(id) ON DELETE SET NULL;
