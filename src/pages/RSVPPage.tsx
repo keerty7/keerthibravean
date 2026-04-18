@@ -193,6 +193,7 @@ const RSVPPage = () => {
           attending_ceremony: m.attending_ceremony || null,
           attending_reception: m.attending_reception || null,
           dietary_restrictions: m.dietary_restrictions || null,
+          owner_guest_id: m.is_additional ? m.owner_guest_id || null : null,
         } as any)));
       } else {
         const { data: rsvp, error } = await supabase.from('rsvps').insert({
