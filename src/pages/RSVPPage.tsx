@@ -36,6 +36,8 @@ const RSVPPage = () => {
 
   const maxAdditional = household?.maxAdditionalGuests || 0;
   const additionalCount = memberRsvps.filter(m => m.is_additional).length;
+  const additionalCountByOwner = (ownerId: string) =>
+    memberRsvps.filter(m => m.is_additional && m.owner_guest_id === ownerId).length;
 
   useEffect(() => {
     if (!household) return;
@@ -104,6 +106,7 @@ const RSVPPage = () => {
             attending_reception: em.attending_reception || '',
             dietary_restrictions: em.dietary_restrictions || '',
             is_additional: true,
+            owner_guest_id: (em as any).owner_guest_id || null,
             invited_to_ceremony: isInvitedToCeremony,
             invited_to_reception: isInvitedToReception,
           }));
@@ -124,18 +127,28 @@ const RSVPPage = () => {
     setMemberRsvps(prev => prev.map((m, i) => i === index ? { ...m, [field]: value } : m));
   };
 
-  const addAdditionalGuest = () => {
-    if (additionalCount >= maxAdditional) return;
-    setMemberRsvps(prev => [...prev, {
-      guest_id: `additional-${Date.now()}`,
-      name: '',
-      attending_ceremony: '',
-      attending_reception: '',
-      dietary_restrictions: '',
-      is_additional: true,
-      invited_to_ceremony: isInvitedToCeremony,
-      invited_to_reception: isInvitedToReception,
-    }]);
+  const addAdditionalGuestFor = (ownerId: string, ownerMax: number) => {
+    if (additionalCountByOwner(ownerId) >= ownerMax) return;
+    setMemberRsvps(prev => {
+      // Insert directly after the owner's last existing card (owner + their additionals)
+      const lastIdx = prev.map((m, i) => ({ m, i }))
+        .filter(({ m }) => m.guest_id === ownerId || m.owner_guest_id === ownerId)
+        .map(({ i }) => i)
+        .pop();
+      const insertAt = (lastIdx ?? prev.length - 1) + 1;
+      const newGuest: MemberRsvp = {
+        guest_id: `additional-${Date.now()}`,
+        name: '',
+        attending_ceremony: '',
+        attending_reception: '',
+        dietary_restrictions: '',
+        is_additional: true,
+        owner_guest_id: ownerId,
+        invited_to_ceremony: isInvitedToCeremony,
+        invited_to_reception: isInvitedToReception,
+      };
+      return [...prev.slice(0, insertAt), newGuest, ...prev.slice(insertAt)];
+    });
   };
 
   const removeAdditionalGuest = (index: number) => {
