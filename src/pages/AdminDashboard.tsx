@@ -268,9 +268,10 @@ const AdminDashboard = () => {
   };
 
   const stats = {
-    totalGuests: guests.length,
-    totalHouseholds: Object.keys(groupedGuests).length,
-    totalRsvps: rsvps.length,
+    brideCeremonyTotal: guests.filter(g => g.side === 'bride' && g.invited_to_ceremony).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
+    groomCeremonyTotal: guests.filter(g => g.side === 'groom' && g.invited_to_ceremony).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
+    brideReceptionTotal: guests.filter(g => g.side === 'bride' && g.invited_to_reception).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
+    groomReceptionTotal: guests.filter(g => g.side === 'groom' && g.invited_to_reception).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
     brideCeremonyInvites: guests.filter(g => g.side === 'bride' && g.invited_to_ceremony && g.invitation_sent).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
     groomCeremonyInvites: guests.filter(g => g.side === 'groom' && g.invited_to_ceremony && g.invitation_sent).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
     brideReceptionInvites: guests.filter(g => g.side === 'bride' && g.invited_to_reception && g.invitation_sent).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
@@ -305,11 +306,12 @@ const AdminDashboard = () => {
           ))}
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
-            { label: 'Total Guests', value: stats.totalGuests },
-            { label: 'Households', value: stats.totalHouseholds },
-            { label: 'RSVPs Received', value: stats.totalRsvps },
+            { label: "Bride Ceremony Guest List", value: stats.brideCeremonyTotal },
+            { label: "Groom Ceremony Guest List", value: stats.groomCeremonyTotal },
+            { label: "Bride Reception Guest List", value: stats.brideReceptionTotal },
+            { label: "Groom Reception Guest List", value: stats.groomReceptionTotal },
           ].map(s => (
             <div key={s.label} className="bg-card border border-border p-5 text-center">
               <p className="font-display text-3xl text-foreground">{s.value}</p>
