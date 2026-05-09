@@ -61,24 +61,18 @@ const RSVPPage = () => {
     if (!household) return;
     setLoadingExisting(true);
     try {
-      const { data: rsvps } = await supabase
-        .from('rsvps')
-        .select('*')
-        .eq('first_name', household.householdName)
-        .order('submitted_at', { ascending: false })
-        .limit(1);
+      const { data: result } = await supabase.functions.invoke('guest-portal', {
+        body: { action: 'load_rsvp', household_name: household.householdName },
+      });
 
-      if (rsvps && rsvps.length > 0) {
-        const rsvp = rsvps[0];
+      const rsvp = result?.rsvp;
+      const members = result?.members as any[] | undefined;
+
+      if (rsvp) {
         setExistingRsvpId(rsvp.id);
         setContactEmail(rsvp.email);
-        setContactPhone((rsvp as any).phone || '');
+        setContactPhone(rsvp.phone || '');
         setNotes(rsvp.notes || '');
-
-        const { data: members } = await supabase
-          .from('rsvp_members')
-          .select('*')
-          .eq('rsvp_id', rsvp.id);
 
         if (members && members.length > 0) {
           const updatedInitial = initial.map(m => {
@@ -169,60 +163,29 @@ const RSVPPage = () => {
     setSubmitting(true);
 
     try {
-      const attendingCount = memberRsvps.filter(m =>
-        m.attending_ceremony === 'Attending' || m.attending_reception === 'Attending'
-      ).length;
-
-      if (existingRsvpId) {
-        await supabase.from('rsvps').update({
+      const { data, error } = await supabase.functions.invoke('guest-portal', {
+        body: {
+          action: 'submit_rsvp',
+          household_name: household.householdName,
           email: contactEmail,
           phone: contactPhone || null,
-          guest_count: attendingCount,
-          attending_ceremony: memberRsvps.some(m => m.attending_ceremony === 'Attending') ? 'Attending' : 'Not Attending',
-          attending_reception: memberRsvps.some(m => m.attending_reception === 'Attending') ? 'Attending' : 'Not Attending',
           notes,
-        } as any).eq('id', existingRsvpId);
+          members: memberRsvps.map(m => ({
+            guest_id: m.is_additional ? null : m.guest_id,
+            name: m.name,
+            corrected_name: m.corrected_name || null,
+            attending_ceremony: m.attending_ceremony || null,
+            attending_reception: m.attending_reception || null,
+            dietary_restrictions: m.dietary_restrictions || null,
+            is_additional: m.is_additional,
+            owner_guest_id: m.is_additional ? m.owner_guest_id || null : null,
+          })),
+        },
+      });
 
-        await supabase.from('rsvp_members').delete().eq('rsvp_id', existingRsvpId);
+      if (error || !data || data.error) throw new Error(data?.error || error?.message || 'submit_failed');
 
-        await supabase.from('rsvp_members').insert(memberRsvps.map(m => ({
-          rsvp_id: existingRsvpId,
-          guest_id: m.is_additional ? null : m.guest_id,
-          name: m.corrected_name?.trim() || m.name,
-          corrected_name: m.corrected_name?.trim() || null,
-          attending_ceremony: m.attending_ceremony || null,
-          attending_reception: m.attending_reception || null,
-          dietary_restrictions: m.dietary_restrictions || null,
-          owner_guest_id: m.is_additional ? m.owner_guest_id || null : null,
-        } as any)));
-      } else {
-        const { data: rsvp, error } = await supabase.from('rsvps').insert({
-          first_name: household.householdName,
-          last_name: '',
-          email: contactEmail,
-          phone: contactPhone || null,
-          guest_count: attendingCount,
-          attending_ceremony: memberRsvps.some(m => m.attending_ceremony === 'Attending') ? 'Attending' : 'Not Attending',
-          attending_reception: memberRsvps.some(m => m.attending_reception === 'Attending') ? 'Attending' : 'Not Attending',
-          notes,
-        } as any).select().single();
-
-        if (error) throw error;
-
-        await supabase.from('rsvp_members').insert(memberRsvps.map(m => ({
-          rsvp_id: rsvp.id,
-          guest_id: m.is_additional ? null : m.guest_id,
-          name: m.corrected_name?.trim() || m.name,
-          corrected_name: m.corrected_name?.trim() || null,
-          attending_ceremony: m.attending_ceremony || null,
-          attending_reception: m.attending_reception || null,
-          dietary_restrictions: m.dietary_restrictions || null,
-          owner_guest_id: m.is_additional ? m.owner_guest_id || null : null,
-        } as any)));
-
-        setExistingRsvpId(rsvp.id);
-      }
-
+      setExistingRsvpId(data.rsvp_id);
       setStep('done');
       toast({ title: 'RSVP submitted successfully!' });
     } catch (err: any) {
