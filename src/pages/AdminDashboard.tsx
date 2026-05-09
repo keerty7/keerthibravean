@@ -248,18 +248,37 @@ const AdminDashboard = () => {
     `${r.first_name} ${r.last_name} ${r.email}`.toLowerCase().includes(search.toLowerCase())
   );
 
+  // Determine side for an RSVP by matching its household to a guest's side
+  const rsvpSide = (r: RSVP): 'bride' | 'groom' | null => {
+    const fullName = `${r.first_name} ${r.last_name}`.toLowerCase().trim();
+    const match = guests.find(g => {
+      if (g.group_name && g.group_name.toLowerCase().trim() === fullName) return true;
+      if (`${g.first_name} ${g.last_name}`.toLowerCase().trim() === fullName) return true;
+      return false;
+    });
+    return match?.side ?? null;
+  };
+
+  const sideMemberCount = (side: 'bride' | 'groom', event: 'ceremony' | 'reception') => {
+    const rsvpIds = new Set(rsvps.filter(r => rsvpSide(r) === side).map(r => r.id));
+    return rsvpMembers.filter(m =>
+      rsvpIds.has(m.rsvp_id) &&
+      (event === 'ceremony' ? m.attending_ceremony : m.attending_reception) === 'Attending'
+    ).length;
+  };
+
   const stats = {
     totalGuests: guests.length,
     totalHouseholds: Object.keys(groupedGuests).length,
     totalRsvps: rsvps.length,
-    ceremonyAttending: rsvpMembers.filter(m => m.attending_ceremony === 'Attending').length,
-    receptionAttending: rsvpMembers.filter(m => m.attending_reception === 'Attending').length,
-    ceremonyInvitesSent: guests.filter(g => g.invited_to_ceremony).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
-    receptionInvitesSent: guests.filter(g => g.invited_to_reception).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
-    brideCeremony: guests.filter(g => g.side === 'bride' && g.invited_to_ceremony).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
-    groomCeremony: guests.filter(g => g.side === 'groom' && g.invited_to_ceremony).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
-    brideReception: guests.filter(g => g.side === 'bride' && g.invited_to_reception).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
-    groomReception: guests.filter(g => g.side === 'groom' && g.invited_to_reception).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
+    brideCeremonyInvites: guests.filter(g => g.side === 'bride' && g.invited_to_ceremony && g.invitation_sent).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
+    groomCeremonyInvites: guests.filter(g => g.side === 'groom' && g.invited_to_ceremony && g.invitation_sent).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
+    brideReceptionInvites: guests.filter(g => g.side === 'bride' && g.invited_to_reception && g.invitation_sent).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
+    groomReceptionInvites: guests.filter(g => g.side === 'groom' && g.invited_to_reception && g.invitation_sent).reduce((sum, g) => sum + 1 + (g.max_additional_guests || 0), 0),
+    brideCeremonyYes: sideMemberCount('bride', 'ceremony'),
+    groomCeremonyYes: sideMemberCount('groom', 'ceremony'),
+    brideReceptionYes: sideMemberCount('bride', 'reception'),
+    groomReceptionYes: sideMemberCount('groom', 'reception'),
   };
 
   if (loading) return <div className="min-h-screen bg-background flex items-center justify-center"><p className="text-muted-foreground">Loading...</p></div>;
@@ -272,19 +291,11 @@ const AdminDashboard = () => {
       </header>
 
       <div className="max-w-6xl mx-auto p-6 space-y-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {[
             { label: 'Total Guests', value: stats.totalGuests },
             { label: 'Households', value: stats.totalHouseholds },
             { label: 'RSVPs Received', value: stats.totalRsvps },
-            { label: 'Ceremony Yes', value: stats.ceremonyAttending },
-            { label: 'Reception Yes', value: stats.receptionAttending },
-            { label: 'Ceremony Invites', value: stats.ceremonyInvitesSent },
-            { label: 'Reception Invites', value: stats.receptionInvitesSent },
-            { label: "Bride's Ceremony", value: stats.brideCeremony },
-            { label: "Groom's Ceremony", value: stats.groomCeremony },
-            { label: "Bride's Reception", value: stats.brideReception },
-            { label: "Groom's Reception", value: stats.groomReception },
           ].map(s => (
             <div key={s.label} className="bg-card border border-border p-5 text-center">
               <p className="font-display text-3xl text-foreground">{s.value}</p>
@@ -292,6 +303,43 @@ const AdminDashboard = () => {
             </div>
           ))}
         </div>
+
+        {[
+          {
+            title: 'Invites Sent — Ceremony',
+            bride: stats.brideCeremonyInvites,
+            groom: stats.groomCeremonyInvites,
+          },
+          {
+            title: 'Invites Sent — Reception',
+            bride: stats.brideReceptionInvites,
+            groom: stats.groomReceptionInvites,
+          },
+          {
+            title: 'RSVP Yes — Ceremony',
+            bride: stats.brideCeremonyYes,
+            groom: stats.groomCeremonyYes,
+          },
+          {
+            title: 'RSVP Yes — Reception',
+            bride: stats.brideReceptionYes,
+            groom: stats.groomReceptionYes,
+          },
+        ].map(g => (
+          <div key={g.title} className="bg-card border border-border">
+            <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-muted-foreground px-5 pt-4">{g.title}</p>
+            <div className="grid grid-cols-2 divide-x divide-border">
+              <div className="p-5 text-center">
+                <p className="font-display text-3xl text-foreground">{g.bride}</p>
+                <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-muted-foreground mt-1">Bride's Side</p>
+              </div>
+              <div className="p-5 text-center">
+                <p className="font-display text-3xl text-foreground">{g.groom}</p>
+                <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-muted-foreground mt-1">Groom's Side</p>
+              </div>
+            </div>
+          </div>
+        ))}
 
         <div className="flex gap-4 border-b border-border">
           {(['rsvps', 'guests'] as const).map(t => (
