@@ -291,61 +291,72 @@ const AdminDashboard = () => {
         <Button variant="ghost" size="sm" onClick={handleLogout}><LogOut size={16} className="mr-2" /> Logout</Button>
       </header>
 
-      <div className="max-w-6xl mx-auto p-6 space-y-8">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[
-            { label: "Bride Invites — Ceremony", value: stats.brideCeremonyInvites },
-            { label: "Groom Invites — Ceremony", value: stats.groomCeremonyInvites },
-            { label: "Bride Invites — Reception", value: stats.brideReceptionInvites },
-            { label: "Groom Invites — Reception", value: stats.groomReceptionInvites },
-          ].map(s => (
-            <div key={s.label} className="bg-card border border-border p-5 text-center">
-              <p className="font-display text-3xl text-foreground">{s.value}</p>
-              <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-muted-foreground mt-1">{s.label}</p>
-            </div>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          {[
-            { label: "Bride Ceremony Guest List", value: stats.brideCeremonyTotal },
-            { label: "Groom Ceremony Guest List", value: stats.groomCeremonyTotal },
-            { label: "Bride Reception Guest List", value: stats.brideReceptionTotal },
-            { label: "Groom Reception Guest List", value: stats.groomReceptionTotal },
-          ].map(s => (
-            <div key={s.label} className="bg-card border border-border p-5 text-center">
-              <p className="font-display text-3xl text-foreground">{s.value}</p>
-              <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-muted-foreground mt-1">{s.label}</p>
-            </div>
-          ))}
-        </div>
-
-        {[
+      <div className="max-w-6xl mx-auto p-6 space-y-10">
+        {([
           {
-            title: 'RSVP Yes — Ceremony',
-            bride: stats.brideCeremonyYes,
-            groom: stats.groomCeremonyYes,
+            title: 'Ceremony',
+            date: 'Oct 27, 2026',
+            bride: { list: stats.brideCeremonyTotal, sent: stats.brideCeremonyInvites, yes: stats.brideCeremonyYes },
+            groom: { list: stats.groomCeremonyTotal, sent: stats.groomCeremonyInvites, yes: stats.groomCeremonyYes },
           },
           {
-            title: 'RSVP Yes — Reception',
-            bride: stats.brideReceptionYes,
-            groom: stats.groomReceptionYes,
+            title: 'Reception',
+            date: 'Oct 31, 2026',
+            bride: { list: stats.brideReceptionTotal, sent: stats.brideReceptionInvites, yes: stats.brideReceptionYes },
+            groom: { list: stats.groomReceptionTotal, sent: stats.groomReceptionInvites, yes: stats.groomReceptionYes },
           },
-        ].map(g => (
-          <div key={g.title} className="bg-card border border-border">
-            <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-muted-foreground px-5 pt-4">{g.title}</p>
-            <div className="grid grid-cols-2 divide-x divide-border">
-              <div className="p-5 text-center">
-                <p className="font-display text-3xl text-foreground">{g.bride}</p>
-                <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-muted-foreground mt-1">Bride's Side</p>
+        ] as const).map(section => {
+          const totalList = section.bride.list + section.groom.list;
+          const totalSent = section.bride.sent + section.groom.sent;
+          const totalYes = section.bride.yes + section.groom.yes;
+          const rows = [
+            { label: "Bride's Side", data: section.bride },
+            { label: "Groom's Side", data: section.groom },
+            { label: 'Total', data: { list: totalList, sent: totalSent, yes: totalYes }, emphasize: true },
+          ];
+          return (
+            <section key={section.title} className="space-y-3">
+              <div className="flex items-baseline justify-between">
+                <h2 className="font-display text-2xl text-foreground">{section.title}</h2>
+                <span className="font-sans text-[10px] tracking-[0.2em] uppercase text-muted-foreground">{section.date}</span>
               </div>
-              <div className="p-5 text-center">
-                <p className="font-display text-3xl text-foreground">{g.groom}</p>
-                <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-muted-foreground mt-1">Groom's Side</p>
+              <div className="bg-card border border-border rounded overflow-hidden">
+                <div className="grid grid-cols-4 font-sans text-[10px] tracking-[0.2em] uppercase text-muted-foreground border-b border-border">
+                  <div className="p-3"></div>
+                  <div className="p-3 text-center">Guest List</div>
+                  <div className="p-3 text-center">Invites Sent</div>
+                  <div className="p-3 text-center">RSVP Yes</div>
+                </div>
+                {rows.map((row, i) => (
+                  <div key={row.label} className={`grid grid-cols-4 ${i < rows.length - 1 ? 'border-b border-border' : ''} ${row.emphasize ? 'bg-muted/30' : ''}`}>
+                    <div className="p-4 font-sans text-xs tracking-[0.15em] uppercase text-muted-foreground self-center">
+                      {row.label}
+                    </div>
+                    <div className="p-4 text-center">
+                      <p className="font-display text-2xl text-foreground">{row.data.list}</p>
+                    </div>
+                    <div className="p-4 text-center">
+                      <p className="font-display text-2xl text-foreground">{row.data.sent}</p>
+                      {row.data.list > 0 && (
+                        <p className="font-sans text-[10px] text-muted-foreground mt-1">
+                          {Math.round((row.data.sent / row.data.list) * 100)}%
+                        </p>
+                      )}
+                    </div>
+                    <div className="p-4 text-center">
+                      <p className="font-display text-2xl text-foreground">{row.data.yes}</p>
+                      {row.data.sent > 0 && (
+                        <p className="font-sans text-[10px] text-muted-foreground mt-1">
+                          {Math.round((row.data.yes / row.data.sent) * 100)}%
+                        </p>
+                      )}
+                    </div>
+                  </div>
+                ))}
               </div>
-            </div>
-          </div>
-        ))}
+            </section>
+          );
+        })}
 
         <div className="flex gap-4 border-b border-border">
           {(['rsvps', 'guests'] as const).map(t => (
