@@ -291,6 +291,20 @@ const AdminDashboard = () => {
       </header>
 
       <div className="max-w-6xl mx-auto p-6 space-y-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[
+            { label: "Bride Invites — Ceremony", value: stats.brideCeremonyInvites },
+            { label: "Groom Invites — Ceremony", value: stats.groomCeremonyInvites },
+            { label: "Bride Invites — Reception", value: stats.brideReceptionInvites },
+            { label: "Groom Invites — Reception", value: stats.groomReceptionInvites },
+          ].map(s => (
+            <div key={s.label} className="bg-card border border-border p-5 text-center">
+              <p className="font-display text-3xl text-foreground">{s.value}</p>
+              <p className="font-sans text-[10px] tracking-[0.2em] uppercase text-muted-foreground mt-1">{s.label}</p>
+            </div>
+          ))}
+        </div>
+
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {[
             { label: 'Total Guests', value: stats.totalGuests },
@@ -305,16 +319,6 @@ const AdminDashboard = () => {
         </div>
 
         {[
-          {
-            title: 'Invites Sent — Ceremony',
-            bride: stats.brideCeremonyInvites,
-            groom: stats.groomCeremonyInvites,
-          },
-          {
-            title: 'Invites Sent — Reception',
-            bride: stats.brideReceptionInvites,
-            groom: stats.groomReceptionInvites,
-          },
           {
             title: 'RSVP Yes — Ceremony',
             bride: stats.brideCeremonyYes,
