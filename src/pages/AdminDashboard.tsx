@@ -306,16 +306,6 @@ const AdminDashboard = () => {
 
         {[
           {
-            title: 'Invites Sent — Ceremony',
-            bride: stats.brideCeremonyInvites,
-            groom: stats.groomCeremonyInvites,
-          },
-          {
-            title: 'Invites Sent — Reception',
-            bride: stats.brideReceptionInvites,
-            groom: stats.groomReceptionInvites,
-          },
-          {
             title: 'RSVP Yes — Ceremony',
             bride: stats.brideCeremonyYes,
             groom: stats.groomCeremonyYes,
