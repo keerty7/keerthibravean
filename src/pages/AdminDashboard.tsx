@@ -56,6 +56,7 @@ const AdminDashboard = () => {
   const [tab, setTab] = useState<'rsvps' | 'guests'>('rsvps');
   const [search, setSearch] = useState('');
   const [filterType, setFilterType] = useState<'all' | 'wedding' | 'reception'>('all');
+  const [filterSide, setFilterSide] = useState<'all' | 'bride' | 'groom'>('all');
   const [expandedRsvp, setExpandedRsvp] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [showAddRow, setShowAddRow] = useState(false);
@@ -239,7 +240,8 @@ const AdminDashboard = () => {
   const filteredGuests = guests.filter(g => {
     const matchesSearch = `${g.first_name} ${g.last_name} ${g.email || ''} ${g.group_name || ''} ${g.phone || ''}`.toLowerCase().includes(search.toLowerCase());
     const matchesType = filterType === 'all' || g.guest_type === filterType;
-    return matchesSearch && matchesType;
+    const matchesSide = filterSide === 'all' || g.side === filterSide;
+    return matchesSearch && matchesType && matchesSide;
   });
 
   const filteredRsvps = rsvps.filter(r =>
@@ -315,6 +317,12 @@ const AdminDashboard = () => {
                   <option value="all">All Types</option>
                   <option value="wedding">Wedding</option>
                   <option value="reception">Reception</option>
+                </select>
+                <select value={filterSide} onChange={e => setFilterSide(e.target.value as any)}
+                  className="h-10 px-3 border border-border bg-card text-foreground font-sans text-xs rounded">
+                  <option value="all">Both Sides</option>
+                  <option value="bride">Bride's Side</option>
+                  <option value="groom">Groom's Side</option>
                 </select>
                 <Button variant="outline" size="sm" onClick={() => fileInputRef.current?.click()}>
                   <Upload size={14} className="mr-1" /> Import CSV
