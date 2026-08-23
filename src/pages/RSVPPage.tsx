@@ -263,9 +263,6 @@ const RSVPPage = () => {
           <div className="text-center mb-14">
             <p className="font-sans text-xs tracking-[0.5em] uppercase text-muted-foreground mb-4 font-medium">Respond</p>
             <h2 className="font-display text-4xl md:text-5xl text-foreground mb-4">RSVP</h2>
-            <p className="font-sans text-sm text-muted-foreground">
-              Kindly respond by 31st July 2026
-            </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-8">
