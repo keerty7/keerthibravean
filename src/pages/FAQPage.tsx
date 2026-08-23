@@ -15,10 +15,6 @@ const getDressCodeAnswer = (invitedToReception: boolean) => {
 
 const baseFaqs = [
   {
-    question: "When's the RSVP deadline?",
-    answer: "Please RSVP by 31st July so we can have an accurate headcount. We can't wait to celebrate together!",
-  },
-  {
     question: 'Can I bring a plus one?',
     answer: "Due to limited space, we're only able to accommodate the guests listed on the invitation. Thank you so much for understanding!",
   },
