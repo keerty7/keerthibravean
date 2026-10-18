@@ -5,7 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import ReceptionFloorPlan from '@/components/wedding/ReceptionFloorPlan';
-import { SEATING_ACCESS_KEY, tableMeaning, tableMeaning as _m, tableName, tableTamil } from '@/lib/reception-seating';
+import { SEATING_ACCESS_KEY, tableMeaning, tableName, tableTamil } from '@/lib/reception-seating';
 
 type Match = { guest_name: string; table_number: number };
 const ReceptionSeatingPage = () => {
