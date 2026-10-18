@@ -21,7 +21,7 @@ describe('Reception seating rules', () => {
   });
   it('gives every table an English meaning in the same order', () => {
     expect(RECEPTION_TABLES.map(t => `${t.number}: ${t.name} (${t.meaning})`)).toEqual([
-      '1: Anbu (Love)', '2: Nila (Moon)', '3: Natchathiram (Star)', '4: Kanavu (Dream)', '5: Vennila (Moonlight)', '6: Thendral (Breeze)', '7: Kaadhal (Devotion)', '8: Vaanam (Sky)', '9: Nithiyam (Eternity)', '10: Inimai (Sweetness)', '11: Uyire (My Life)', '12: Idhayam (Heart)', '13: Alai (Wave)', '14: Amudham (Nectar)', '15: Inbam (Bliss)', '16: Oli (Light)', '17: Malar (Flower)', '18: Saaral (Shade)', '19: Innisai (Music)', '20: Maayil (Peacock)',
+      '1: Anbu (Love)', '2: Nila (Moon)', '3: Natchathiram (Star)', '4: Kanavu (Dream)', '5: Vennila (Moonlight)', '6: Thendral (Breeze)', '7: Kaadhal (Love)', '8: Vaanam (Sky)', '9: Nithiyam (Eternity)', '10: Inimai (Sweetness)', '11: Uyire (Life)', '12: Idhayam (Heart)', '13: Alai (Wave)', '14: Amudham (Nectar)', '15: Inbam (Bliss)', '16: Oli (Light)', '17: Malar (Flower)', '18: Saaral (Drizzle)', '19: Innisai (Music)', '20: Maayil (Peacock)',
     ]);
     expect(RECEPTION_TABLES.every(t => t.meaning.length > 0)).toBe(true);
     expect(tableMeaning(1)).toBe('Love');
