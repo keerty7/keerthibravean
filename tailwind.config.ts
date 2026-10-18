@@ -17,6 +17,7 @@ export default {
         serif: ['Playfair Display', 'Cormorant Garamond', 'Georgia', 'serif'],
         sans: ['Montserrat', 'system-ui', 'sans-serif'],
         display: ['Cormorant Garamond', 'Playfair Display', 'Georgia', 'serif'],
+        tamil: ['"Noto Serif Tamil"', 'serif'],
       },
       colors: {
         border: "hsl(var(--border))",
