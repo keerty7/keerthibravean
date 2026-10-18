@@ -7,6 +7,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { GuestProvider, useGuest } from "@/contexts/GuestContext";
 import WeddingNav from "@/components/wedding/WeddingNav";
 import HomePage from "./pages/HomePage";
+import ReceptionSeatingPage from "./pages/ReceptionSeatingPage";
 import EventsPage from "./pages/EventsPage";
 import TravelPage from "./pages/TravelPage";
 import RegistryPage from "./pages/RegistryPage";
@@ -32,12 +33,15 @@ const ScrollToTop = () => {
   return null;
 };
 
-const WeddingRoutes = () => (
+const WeddingRoutes = () => {
+  const { pathname } = useLocation();
+  return (
   <>
     <ScrollToTop />
-    <WeddingNav />
+    {!pathname.startsWith('/reception-seating') && <WeddingNav />}
     <Routes>
       <Route path="/" element={<HomePage />} />
+      <Route path="/reception-seating/:accessKey" element={<ReceptionSeatingPage />} />
       <Route path="/events" element={<ProtectedRoute><EventsPage /></ProtectedRoute>} />
       <Route path="/travel" element={<ProtectedRoute><TravelPage /></ProtectedRoute>} />
       <Route path="/registry" element={<ProtectedRoute><RegistryPage /></ProtectedRoute>} />
@@ -50,7 +54,8 @@ const WeddingRoutes = () => (
       <Route path="*" element={<NotFound />} />
     </Routes>
   </>
-);
+  );
+};
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
