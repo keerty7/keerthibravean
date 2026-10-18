@@ -74,6 +74,33 @@ export type Database = {
         }
         Relationships: []
       }
+      reception_seating: {
+        Row: {
+          guest_name: string
+          id: string
+          normalized_name: string
+          source_key: string
+          table_number: number
+          updated_at: string
+        }
+        Insert: {
+          guest_name: string
+          id?: string
+          normalized_name: string
+          source_key: string
+          table_number: number
+          updated_at?: string
+        }
+        Update: {
+          guest_name?: string
+          id?: string
+          normalized_name?: string
+          source_key?: string
+          table_number?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       rsvp_members: {
         Row: {
           attending_ceremony: string | null
