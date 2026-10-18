@@ -4,15 +4,18 @@ const ReceptionFloorPlan = ({ selectedTables = [] }: { selectedTables?: number[]
   <section aria-label="Reception floor plan" className="mt-12">
     <h2 className="font-display text-2xl text-center mb-6">The Reception</h2>
     <div className="overflow-x-auto pb-3">
-      <div className="min-w-[840px] aspect-[1.8] border border-gold-light bg-card p-5 grid grid-cols-[repeat(3,minmax(0,1fr))_150px_repeat(3,minmax(0,1fr))] grid-rows-[48px_1fr_48px] gap-4">
+      <div className="min-w-[980px] aspect-[1.7] border border-gold-light bg-card p-5 grid grid-cols-[repeat(3,minmax(0,1fr))_150px_repeat(3,minmax(0,1fr))] grid-rows-[48px_1fr_48px] gap-4">
         <div className="col-start-4 border border-gold bg-champagne text-center flex flex-col justify-center text-xs">
-          <span className="font-display text-lg">Head table</span><span>Bride, groom & parents</span>
+          <span className="font-display text-lg">Head table</span><span>Bride, groom &amp; parents</span>
         </div>
         {RECEPTION_TABLE_COLUMNS.map((column, index) => (
           <div key={column[0]?.number} className={`row-start-2 flex flex-col justify-evenly gap-2 ${['col-start-1', 'col-start-2', 'col-start-3', 'col-start-5', 'col-start-6', 'col-start-7'][index]}`}>
             {column.map(t => (
-              <div key={t.number} aria-label={`Table ${t.number}, ${t.name}, ${t.meaning}`} className={`h-16 shrink-0 rounded-full border flex flex-col items-center justify-center px-1 text-xs ${selectedTables.includes(t.number) ? 'bg-accent text-accent-foreground border-accent ring-2 ring-gold' : 'bg-background border-gold-light text-foreground'}`}>
-                <span className="font-sans font-semibold">{t.number}</span><span className="font-display text-sm leading-tight break-words max-w-full text-center">{t.name}</span><span className="text-[10px] leading-tight text-muted-foreground break-words max-w-full text-center">({t.meaning})</span>
+              <div key={t.number} aria-label={`Table ${t.number}, ${t.name}, ${t.tamil}, ${t.meaning}`} className={`h-20 shrink-0 rounded-full border flex flex-col items-center justify-center px-1 text-xs ${selectedTables.includes(t.number) ? 'bg-accent text-accent-foreground border-accent ring-2 ring-gold' : 'bg-background border-gold-light text-foreground'}`}>
+                <span className="font-sans font-semibold text-[11px] leading-none">{t.number}</span>
+                <span className="font-tamil text-base leading-tight break-words max-w-full text-center">{t.tamil}</span>
+                <span className="font-display text-sm leading-tight break-words max-w-full text-center">{t.name}</span>
+                <span className="text-[10px] leading-tight text-muted-foreground break-words max-w-full text-center">({t.meaning})</span>
               </div>
             ))}
           </div>
