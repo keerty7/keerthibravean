@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
-import { Download, ExternalLink, Plus, Trash2 } from 'lucide-react';
+import { Download, ExternalLink, Plus } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -23,6 +23,9 @@ const AdminReceptionSeating = () => {
   const qrRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
   const url = `https://keerthibravean.site${SEATING_PATH}`;
+  const palette = getComputedStyle(document.documentElement);
+  const qrBackground = `hsl(${palette.getPropertyValue('--background').trim()})`;
+  const qrForeground = `hsl(${palette.getPropertyValue('--foreground').trim()})`;
 
   useEffect(() => {
     let active = true;
@@ -91,7 +94,7 @@ const AdminReceptionSeating = () => {
         <div className="flex flex-wrap gap-2 mt-4"><Button variant="outline" onClick={downloadQr}><Download /> Download QR</Button><Button variant="outline" asChild><a href={SEATING_PATH} target="_blank" rel="noopener noreferrer"><ExternalLink /> Open seating page</a></Button></div>
         <p className="text-xs text-muted-foreground mt-3 max-w-sm">The seating page is not linked in the wedding menu. Anyone with the QR link can open it.</p>
       </div>
-      <div ref={qrRef} className="shrink-0 self-start"><QRCodeSVG value={url} size={160} marginSize={4} bgColor="hsl(40, 33%, 96%)" fgColor="hsl(30, 10%, 20%)" title="Reception seating QR code" /></div>
+      <div ref={qrRef} className="shrink-0 self-start"><QRCodeSVG value={url} size={160} marginSize={4} bgColor={qrBackground} fgColor={qrForeground} title="Reception seating QR code" /></div>
     </div>
     <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2">
       {RECEPTION_TABLES.map(t => { const count = assignments.filter(a => a.table_number === t.number).length; return <div key={t.number} className="border border-border rounded p-3 bg-card"><p className="font-display text-lg break-words">{t.number}. {t.name}</p><p className={`text-xs mt-1 ${count > 12 ? 'text-destructive' : 'text-muted-foreground'}`}>{count} / 10–12 guests{count > 12 ? ' · Over capacity' : ''}</p></div>; })}
