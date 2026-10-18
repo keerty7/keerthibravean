@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RECEPTION_TABLES, TABLE_NAMES, normalizeGuestName } from './reception-seating';
+import { RECEPTION_TABLE_COLUMNS, RECEPTION_TABLES, TABLE_NAMES, normalizeGuestName } from './reception-seating';
 
 describe('Reception seating rules', () => {
   it('numbers all twenty table names in the requested order', () => {
@@ -12,6 +12,12 @@ describe('Reception seating rules', () => {
     expect(RECEPTION_TABLES.filter(t => t.side === 'left')).toHaveLength(10);
     expect(RECEPTION_TABLES.filter(t => t.side === 'right')).toHaveLength(10);
     expect(RECEPTION_TABLES.every(t => t.seats === '10–12')).toBe(true);
+  });
+  it('groups columns as 3–3–4, dance floor, 4–3–3 in table order', () => {
+    expect(RECEPTION_TABLE_COLUMNS.map(column => column.map(table => table.number))).toEqual([
+      [1, 2, 3], [4, 5, 6], [7, 8, 9, 10],
+      [11, 12, 13, 14], [15, 16, 17], [18, 19, 20],
+    ]);
   });
   it('matches full names regardless of case and extra spaces', () => {
     expect(normalizeGuestName('  Jane   Smith ')).toBe('jane smith');
