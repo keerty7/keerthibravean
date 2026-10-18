@@ -59,6 +59,8 @@ const ReceptionSeatingPage = () => {
             <h2 className="font-display text-4xl text-gold mt-1">{tableName(match.table_number)} <span className="text-2xl text-muted-foreground">({tableMeaning(match.table_number)})</span></h2>
           </div>)}
         </div>
+      </div>
+      <div className="mx-auto max-w-[1040px]">
         <ReceptionFloorPlan selectedTables={matches.map(m => m.table_number)} />
       </div>
     </main>
