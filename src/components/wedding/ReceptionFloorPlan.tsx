@@ -4,9 +4,9 @@ const ReceptionFloorPlan = ({ selectedTables = [] }: { selectedTables?: number[]
   <section aria-label="Reception floor plan" className="mt-12">
     <h2 className="font-display text-2xl text-center mb-6">The Reception</h2>
     <div className="overflow-x-auto pb-3">
-      <div className="min-w-[980px] aspect-[1.7] border border-gold-light bg-card p-5 grid grid-cols-[repeat(3,minmax(0,1fr))_130px_repeat(3,minmax(0,1fr))] grid-rows-[48px_1fr_48px] gap-3">
-        <div className="col-start-4 border border-gold bg-champagne text-center flex flex-col justify-center text-xs">
-          <span className="font-display text-lg">Head table</span><span>Bride, groom &amp; parents</span>
+      <div className="min-w-[980px] aspect-[1.7] border border-gold-light bg-card p-5 grid grid-cols-[repeat(3,minmax(0,1fr))_130px_repeat(3,minmax(0,1fr))] grid-rows-[64px_1fr_48px] gap-3">
+        <div className="col-start-4 row-start-1 border border-gold bg-champagne text-center flex flex-col items-center justify-center text-xs px-1">
+          <span className="font-display text-base leading-tight">Head table</span><span className="leading-tight">Bride, groom &amp; parents</span>
         </div>
         {RECEPTION_TABLE_COLUMNS.map((column, index) => (
           <div key={column[0]?.number} className={`row-start-2 flex flex-col justify-evenly gap-2 ${['col-start-1', 'col-start-2', 'col-start-3', 'col-start-5', 'col-start-6', 'col-start-7'][index]}`}>
