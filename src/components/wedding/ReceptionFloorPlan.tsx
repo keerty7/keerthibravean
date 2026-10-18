@@ -11,8 +11,8 @@ const ReceptionFloorPlan = ({ selectedTables = [] }: { selectedTables?: number[]
         {RECEPTION_TABLE_COLUMNS.map((column, index) => (
           <div key={column[0]?.number} className={`row-start-2 flex flex-col justify-evenly gap-2 ${['col-start-1', 'col-start-2', 'col-start-3', 'col-start-5', 'col-start-6', 'col-start-7'][index]}`}>
             {column.map(t => (
-              <div key={t.number} aria-label={`Table ${t.number}, ${t.name}`} className={`h-14 shrink-0 rounded-full border flex flex-col items-center justify-center px-1 text-xs ${selectedTables.includes(t.number) ? 'bg-accent text-accent-foreground border-accent ring-2 ring-gold' : 'bg-background border-gold-light text-foreground'}`}>
-                <span className="font-sans font-semibold">{t.number}</span><span className="font-display text-sm break-words max-w-full text-center">{t.name}</span>
+              <div key={t.number} aria-label={`Table ${t.number}, ${t.name}, ${t.meaning}`} className={`h-16 shrink-0 rounded-full border flex flex-col items-center justify-center px-1 text-xs ${selectedTables.includes(t.number) ? 'bg-accent text-accent-foreground border-accent ring-2 ring-gold' : 'bg-background border-gold-light text-foreground'}`}>
+                <span className="font-sans font-semibold">{t.number}</span><span className="font-display text-sm leading-tight break-words max-w-full text-center">{t.name}</span><span className="text-[10px] leading-tight text-muted-foreground break-words max-w-full text-center">({t.meaning})</span>
               </div>
             ))}
           </div>
