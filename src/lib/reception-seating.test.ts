@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RECEPTION_TABLE_COLUMNS, RECEPTION_TABLES, TABLE_NAMES, normalizeGuestName } from './reception-seating';
+import { RECEPTION_TABLE_COLUMNS, RECEPTION_TABLES, TABLE_NAMES, normalizeGuestName, tableMeaning } from './reception-seating';
 
 describe('Reception seating rules', () => {
   it('numbers all twenty table names in the requested order', () => {
