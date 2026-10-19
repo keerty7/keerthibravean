@@ -13,7 +13,7 @@ const ReceptionFloorPlan = ({ selectedTables = [] }: { selectedTables?: number[]
             {column.map(t => (
               <div key={t.number} aria-label={`Table ${t.number}, ${t.name}, ${t.tamil}, ${t.meaning}`} className={`h-[72px] sm:h-20 shrink-0 rounded-full border flex flex-col items-center justify-center px-1 text-xs ${selectedTables.includes(t.number) ? 'bg-accent text-accent-foreground border-accent ring-2 ring-gold' : 'bg-background border-gold-light text-foreground'}`}>
                 <span className="font-sans font-semibold text-[11px] leading-none">{t.number}</span>
-                <span className="font-tamil text-[10px] sm:text-sm leading-tight break-words max-w-full text-center">{t.tamil}</span>
+                <span className="font-tamil text-[10px] sm:text-sm leading-tight whitespace-nowrap text-center">{t.tamil}</span>
                 <span className="font-display text-xs sm:text-sm leading-tight break-words max-w-full text-center">{t.name}</span>
                 <span className="text-[9px] sm:text-[10px] leading-tight text-muted-foreground break-words max-w-full text-center">({t.meaning})</span>
               </div>
