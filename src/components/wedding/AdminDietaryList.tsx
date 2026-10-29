@@ -39,12 +39,12 @@ const AdminDietaryList = ({ rsvps, rsvpMembers }: { rsvps: RsvpRow[]; rsvpMember
       const household = r.first_name;
       const members = rsvpMembers.filter(m => m.rsvp_id === r.id && m.attending_reception === 'Attending');
       attending += members.length || 1;
-      const withDietary = members.filter(m => m.dietary_restrictions?.trim());
+      const withDietary = members.filter(m => hasDietary(m.dietary_restrictions));
       for (const m of withDietary) {
         list.push({ name: m.corrected_name || m.name, household, dietary: m.dietary_restrictions!.trim() });
       }
-      if (withDietary.length === 0 && r.dietary_restrictions?.trim()) {
-        list.push({ name: `${r.first_name} ${r.last_name}`.trim(), household, dietary: r.dietary_restrictions.trim() });
+      if (withDietary.length === 0 && hasDietary(r.dietary_restrictions)) {
+        list.push({ name: `${r.first_name} ${r.last_name}`.trim(), household, dietary: r.dietary_restrictions!.trim() });
       }
     }
     list.sort((a, b) => a.dietary.localeCompare(b.dietary) || a.name.localeCompare(b.name));
