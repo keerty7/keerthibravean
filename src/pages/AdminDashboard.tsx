@@ -361,17 +361,17 @@ const AdminDashboard = () => {
         })}
 
         <div className="flex gap-4 border-b border-border">
-          {(['rsvps', 'guests', 'seating'] as const).map(t => (
+          {(['rsvps', 'guests', 'seating', 'dietary'] as const).map(t => (
             <Button variant="ghost" key={t} onClick={() => setTab(t)}
               className={`pb-3 font-sans text-[11px] tracking-[0.2em] uppercase transition-colors border-b-2 ${
                 tab === t ? 'border-foreground text-foreground' : 'border-transparent text-muted-foreground hover:text-foreground'
               }`}>
-              {t === 'rsvps' ? 'RSVP Responses' : t === 'guests' ? 'Guest List' : 'Seating'}
+              {t === 'rsvps' ? 'RSVP Responses' : t === 'guests' ? 'Guest List' : t === 'seating' ? 'Seating' : 'Dietary'}
             </Button>
           ))}
         </div>
 
-        {tab === 'seating' ? <AdminReceptionSeating /> : <>
+        {tab === 'seating' ? <AdminReceptionSeating /> : tab === 'dietary' ? <AdminDietaryList rsvps={rsvps} rsvpMembers={rsvpMembers} /> : <>
         <div className="flex flex-col md:flex-row gap-3 items-start md:items-center justify-between">
           <div className="relative flex-1 max-w-sm">
             <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
