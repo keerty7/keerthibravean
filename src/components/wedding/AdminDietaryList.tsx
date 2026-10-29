@@ -22,6 +22,12 @@ type MemberRow = {
 
 type DietaryEntry = { name: string; household: string; dietary: string };
 
+const PLACEHOLDERS = new Set(['n/a', 'na', 'nil', 'none', 'no', '-', '—', 'n.a.', 'n/a.', 'no allergies', 'none.', 'nil.']);
+const hasDietary = (value: string | null | undefined) => {
+  const v = value?.trim();
+  return !!v && !PLACEHOLDERS.has(v.toLowerCase());
+};
+
 const AdminDietaryList = ({ rsvps, rsvpMembers }: { rsvps: RsvpRow[]; rsvpMembers: MemberRow[] }) => {
   const [search, setSearch] = useState('');
 
