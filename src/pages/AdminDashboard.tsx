@@ -4,6 +4,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import AdminReceptionSeating from '@/components/wedding/AdminReceptionSeating';
+import AdminDietaryList from '@/components/wedding/AdminDietaryList';
 import { useToast } from '@/hooks/use-toast';
 import { LogOut, Upload, Download, Trash2, Search, ChevronDown, ChevronRight, Plus, Pencil } from 'lucide-react';
 
@@ -54,7 +55,7 @@ const AdminDashboard = () => {
   const [guests, setGuests] = useState<Guest[]>([]);
   const [rsvps, setRsvps] = useState<RSVP[]>([]);
   const [rsvpMembers, setRsvpMembers] = useState<RsvpMember[]>([]);
-  const [tab, setTab] = useState<'rsvps' | 'guests' | 'seating'>('rsvps');
+  const [tab, setTab] = useState<'rsvps' | 'guests' | 'seating' | 'dietary'>('rsvps');
   const [search, setSearch] = useState('');
   const [filterType, setFilterType] = useState<'all' | 'wedding' | 'reception'>('all');
   const [filterSide, setFilterSide] = useState<'all' | 'bride' | 'groom'>('all');
