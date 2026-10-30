@@ -82,7 +82,11 @@ const AdminReceptionSeating = () => {
     URL.revokeObjectURL(objectUrl);
   };
 
-  const allPeople = [...people, ...assignments.filter(a => !people.some(p => p.key === a.source_key)).map(a => ({ key: a.source_key, name: a.guest_name, household: 'Additional / saved guest', side: null }))];
+  const seatedPeople = people.map(person => {
+    const imported = assignments.filter(a => a.source_key.startsWith('placecard:') && a.normalized_name === normalizeGuestName(person.name));
+    return imported.length === 1 ? { ...person, key: imported[0].source_key, name: imported[0].guest_name } : person;
+  });
+  const allPeople = [...seatedPeople, ...assignments.filter(a => !seatedPeople.some(p => p.key === a.source_key)).map(a => ({ key: a.source_key, name: a.guest_name, household: a.source_key.startsWith('placecard:') ? 'Place card' : 'Additional / saved guest', side: null }))];
   const visible = allPeople.filter(p => {
     const assignment = assignments.find(a => a.source_key === p.key);
     return `${p.name} ${p.household}`.toLowerCase().includes(search.toLowerCase()) && (filter === 'all' || (filter === 'unassigned' ? !assignment : assignment?.table_number === Number(filter)));
