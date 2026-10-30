@@ -5,7 +5,7 @@ const ReceptionFloorPlan = ({ selectedTables = [] }: { selectedTables?: number[]
     <h2 className="font-display text-2xl text-center mb-6">The Reception</h2>
     <div className="overflow-x-auto pb-3">
       <div className="min-w-[640px] sm:min-w-[980px] aspect-[1.45] sm:aspect-[1.7] border border-gold-light bg-card p-3 sm:p-5 grid gap-2 sm:gap-3 grid-cols-[repeat(3,minmax(0,1fr))_60px_repeat(3,minmax(0,1fr))] sm:grid-cols-[repeat(3,minmax(0,1fr))_130px_repeat(3,minmax(0,1fr))] grid-rows-[72px_1fr_40px] sm:grid-rows-[64px_1fr_48px]">
-        <div className="col-start-4 row-start-1 border border-gold bg-champagne text-center flex flex-col items-center justify-center text-xs px-1 overflow-hidden">
+        <div className={`col-start-4 row-start-1 border border-gold text-center flex flex-col items-center justify-center text-xs px-1 overflow-hidden ${selectedTables.includes(0) ? 'bg-accent text-accent-foreground ring-2 ring-gold' : 'bg-champagne'}`}>
           <span className="font-display text-xs sm:text-base leading-tight">Head table</span><span className="leading-tight text-[9px] sm:text-xs">Bride, groom & parents</span>
         </div>
         {RECEPTION_TABLE_COLUMNS.map((column, index) => (

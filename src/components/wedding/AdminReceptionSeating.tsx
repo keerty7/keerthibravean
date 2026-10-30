@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { normalizeGuestName, RECEPTION_TABLES, SEATING_PATH } from '@/lib/reception-seating';
+import { normalizeGuestName, RECEPTION_TABLES, SEATING_OPTIONS, SEATING_PATH } from '@/lib/reception-seating';
 import ReceptionFloorPlan from './ReceptionFloorPlan';
 
 type Assignment = { id: string; source_key: string; guest_name: string; table_number: number; normalized_name: string };

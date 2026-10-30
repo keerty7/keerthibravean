@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { RECEPTION_TABLE_COLUMNS, RECEPTION_TABLES, TABLE_NAMES, TABLE_TAMIL, normalizeGuestName, tableMeaning, tableTamil } from './reception-seating';
+import { HEAD_TABLE_NUMBER, SEATING_OPTIONS, RECEPTION_TABLE_COLUMNS, RECEPTION_TABLES, TABLE_NAMES, TABLE_TAMIL, normalizeGuestName, tableMeaning, tableTamil } from './reception-seating';
 
 describe('Reception seating rules', () => {
+  it('supports the head table separately from all twenty numbered tables', () => {
+    expect(HEAD_TABLE_NUMBER).toBe(0);
+    expect(SEATING_OPTIONS[0]).toEqual({ number: 0, name: 'Head table', tamil: '', meaning: 'Bride, groom & parents' });
+    expect(SEATING_OPTIONS.slice(1).map(t => t.number)).toEqual(Array.from({ length: 20 }, (_, i) => i + 1));
+  });
   it('numbers all twenty table names in the requested order', () => {
     expect(RECEPTION_TABLES.map(t => `${t.number}: ${t.name}`)).toEqual([
       '1: Anbu', '2: Nila', '3: Natchathiram', '4: Kanavu', '5: Vennila', '6: Thendral', '7: Amudham', '8: Vaanam', '9: Nithiyam', '10: Inimai', '11: Uyire', '12: Idhayam', '13: Alai', '14: Kaadhal', '15: Inbam', '16: Oli', '17: Malar', '18: Saaral', '19: Innisai', '20: Maayil',

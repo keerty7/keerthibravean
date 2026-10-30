@@ -5,7 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import ReceptionFloorPlan from '@/components/wedding/ReceptionFloorPlan';
-import { SEATING_ACCESS_KEY, tableMeaning, tableName, tableTamil } from '@/lib/reception-seating';
+import { HEAD_TABLE_NUMBER, SEATING_ACCESS_KEY, tableMeaning, tableName, tableTamil } from '@/lib/reception-seating';
 
 type Match = { guest_name: string; table_number: number };
 const ReceptionSeatingPage = () => {
@@ -54,9 +54,9 @@ const ReceptionSeatingPage = () => {
           {matches.length > 1 && <p className="text-sm text-muted-foreground mt-5">More than one guest shares this name. Please confirm your table with our reception team.</p>}
           {matches.map((match, i) => <div key={i} className="mt-6 border-y border-gold-light py-6">
             <p className="text-sm mb-2">{match.guest_name}</p>
-            <p className="text-xs uppercase text-muted-foreground">Table {match.table_number}</p>
+            <p className="text-xs uppercase text-muted-foreground">{match.table_number === HEAD_TABLE_NUMBER ? 'Head table' : `Table ${match.table_number}`}</p>
             <p className="font-tamil text-3xl text-gold mt-2">{tableTamil(match.table_number)}</p>
-            <h2 className="font-display text-4xl text-gold mt-1">{tableName(match.table_number)} <span className="text-2xl text-muted-foreground">({tableMeaning(match.table_number)})</span></h2>
+            <h2 className="font-display text-4xl text-gold mt-1">{match.table_number === HEAD_TABLE_NUMBER ? 'Bride, groom & parents' : <>{tableName(match.table_number)} <span className="text-2xl text-muted-foreground">({tableMeaning(match.table_number)})</span></>}</h2>
           </div>)}
         </div>
       </div>
