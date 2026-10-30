@@ -45,8 +45,8 @@ const ReceptionSeatingPage = () => {
           <h1 className="font-display text-4xl md:text-5xl">Find Your Table</h1>
         </header>
         <form onSubmit={search} className="max-w-md mx-auto mt-8 space-y-3">
-          <label htmlFor="seating-name" className="font-sans text-sm block">Your full name</label>
-          <Input id="seating-name" placeholder="First and last name" autoComplete="name" value={name} maxLength={200} onChange={e => { setName(e.target.value); setMatches([]); setMessage(''); }} required minLength={2} className="h-12 bg-card" />
+          <label htmlFor="seating-name" className="font-sans text-sm block">Your name</label>
+          <Input id="seating-name" placeholder="First name or full name" autoComplete="name" value={name} maxLength={200} onChange={e => { setName(e.target.value); setMatches([]); setMessage(''); }} required minLength={2} className="h-12 bg-card" />
           <Button type="submit" disabled={searching || name.trim().length < 2} className="w-full h-12 bg-foreground text-background hover:bg-foreground/90"><Search size={16} />{searching ? 'Finding your table…' : 'Find my table'}</Button>
         </form>
         <div aria-live="polite" className="max-w-md mx-auto text-center">
