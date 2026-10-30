@@ -4,4 +4,4 @@
 - [x] Import place-card assignments into QR seating lookup.
 - [x] Create and visually check matching floral printable seating chart.
 - [x] Verify imported seating results through the guest page.
-- [ ] Correct Gavin’s group to Table 17 and verify the QR lookup and revised printable chart.
+- [x] Correct Gavin’s group to Table 17 and verify the QR lookup and revised printable chart.
