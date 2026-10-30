@@ -30,7 +30,7 @@ const ReceptionSeatingPage = () => {
       const { data, error } = await supabase.functions.invoke('reception-seating', { body: { access_key: accessKey, name: name.trim() } });
       if (error || data?.error) { setMessage('We couldn’t check your table just now. Please try again.'); return; }
       setMatches(data?.matches || []);
-      if (!data?.matches?.length) setMessage('No table found for that name. Please check your full name or ask our reception team.');
+      if (!data?.matches?.length) setMessage('No table found for that name. Try your first name, or ask our reception team.');
     } catch { setMessage('We couldn’t check your table just now. Please try again.'); }
     finally { setSearching(false); }
   };
@@ -45,8 +45,8 @@ const ReceptionSeatingPage = () => {
           <h1 className="font-display text-4xl md:text-5xl">Find Your Table</h1>
         </header>
         <form onSubmit={search} className="max-w-md mx-auto mt-8 space-y-3">
-          <label htmlFor="seating-name" className="font-sans text-sm block">Your full name</label>
-          <Input id="seating-name" placeholder="First and last name" autoComplete="name" value={name} maxLength={200} onChange={e => { setName(e.target.value); setMatches([]); setMessage(''); }} required minLength={2} className="h-12 bg-card" />
+          <label htmlFor="seating-name" className="font-sans text-sm block">Your name</label>
+          <Input id="seating-name" placeholder="First name or full name" autoComplete="name" value={name} maxLength={200} onChange={e => { setName(e.target.value); setMatches([]); setMessage(''); }} required minLength={2} className="h-12 bg-card" />
           <Button type="submit" disabled={searching || name.trim().length < 2} className="w-full h-12 bg-foreground text-background hover:bg-foreground/90"><Search size={16} />{searching ? 'Finding your table…' : 'Find my table'}</Button>
         </form>
         <div aria-live="polite" className="max-w-md mx-auto text-center">
