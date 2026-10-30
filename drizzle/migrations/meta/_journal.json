@@ -8,6 +8,13 @@
       "when": 1792358401865,
       "tag": "0000_add_reception_seating",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793345260524,
+      "tag": "0001_support_reception_head_table",
+      "breakpoints": true
     }
   ]
 }

@@ -1,3 +1,6 @@
 - [x] Add protected admin reception seating assignments and QR download.
 - [x] Add unlisted guest name lookup and landscape floor plan.
 - [x] Verify assignment-to-lookup flow and table rules.
+- [x] Import place-card assignments into QR seating lookup.
+- [x] Create and visually check matching floral printable seating chart.
+- [x] Verify imported seating results through the guest page.
