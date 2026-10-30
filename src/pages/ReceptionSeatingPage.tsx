@@ -30,7 +30,7 @@ const ReceptionSeatingPage = () => {
       const { data, error } = await supabase.functions.invoke('reception-seating', { body: { access_key: accessKey, name: name.trim() } });
       if (error || data?.error) { setMessage('We couldn’t check your table just now. Please try again.'); return; }
       setMatches(data?.matches || []);
-      if (!data?.matches?.length) setMessage('No table found for that name. Please check your full name or ask our reception team.');
+      if (!data?.matches?.length) setMessage('No table found for that name. Try your first name, or ask our reception team.');
     } catch { setMessage('We couldn’t check your table just now. Please try again.'); }
     finally { setSearching(false); }
   };

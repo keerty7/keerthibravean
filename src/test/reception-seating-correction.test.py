@@ -12,12 +12,19 @@ class ReceptionSeatingCorrectionTest(unittest.TestCase):
                          "Navneetha Naveendra", "Joshua Arulpragasam", "Zain Mirza",
                          "Abilash Sivathasan", "Thabina Mohan", "Sam Pararajasingam",
                          "Simon Pararajasingam"]:
-                page.get_by_label("Your full name", exact=True).fill(name)
+                 page.get_by_label("Your name", exact=True).fill(name)
+                 with page.expect_response(lambda response: "/functions/v1/reception-seating" in response.url and response.request.method == "POST") as lookup:
+                     page.get_by_role("button", name="Find my table").click()
+                 self.assertEqual([match["table_number"] for match in lookup.value.json()["matches"]], [17], name)
+                 result = page.get_by_text("Table 17", exact=True)
+                 result.wait_for()
+            # First names and partial names also resolve to the same table.
+            for name in ["Gavin", "Reshaba", "Thushan"]:
+                page.get_by_label("Your name", exact=True).fill(name)
                 with page.expect_response(lambda response: "/functions/v1/reception-seating" in response.url and response.request.method == "POST") as lookup:
                     page.get_by_role("button", name="Find my table").click()
                 self.assertEqual([match["table_number"] for match in lookup.value.json()["matches"]], [17], name)
-                result = page.get_by_text("Table 17", exact=True)
-                result.wait_for()
+                page.get_by_text("Table 17", exact=True).wait_for()
             browser.close()
 
 
